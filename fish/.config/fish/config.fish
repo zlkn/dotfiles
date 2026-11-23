@@ -1,12 +1,10 @@
-fish_add_path --prepend /opt/pipx/venvs/ansible/bin
+status is-interactive; or return
 
-if status is-interactive
-# Commands to run in interactive sessions can go here
+if not set -q VAULT_ADDR
+    fish -c 'set -l addr (pass show sw/services/vault/address 2>/dev/null); and set -Ux VAULT_ADDR $addr' &
+    disown
 end
 
-
-SETUVAR --export VAULT_ADDR:$(pass show sw/services/vault/address)
-
-
+fish_add_path --prepend /opt/pipx/venvs/ansible/bin
 fish_add_path --prepend "/home/yzolkin/.local/bin"
 fish_add_path --prepend "/home/yzolkin/.local/npm-bin/bin"
