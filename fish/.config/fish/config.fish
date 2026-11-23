@@ -5,5 +5,8 @@ if status is-interactive
 end
 
 
+SETUVAR --export VAULT_ADDR:$(pass show sw/services/vault/address)
+
+
 fish_add_path --prepend "/home/yzolkin/.local/bin"
 fish_add_path --prepend "/home/yzolkin/.local/npm-bin/bin"
