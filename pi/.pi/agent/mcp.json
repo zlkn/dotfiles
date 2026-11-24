@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "quickwit": {
+      "url": "https://quickwit-mcp.gcp.totalbattle.tech/mcp"
+    },
+    "teamcity": {
+      "url": "https://teamcity-mcp.gcp.totalbattle.tech/mcp",
+      "headers": {
+        "X-TeamCity-Token": "!pass tokens/teamcity"
+      }
+    },
+    "linear": {
+      "url": "https://mcp.linear.app/mcp"
+    }
+  }
+}
