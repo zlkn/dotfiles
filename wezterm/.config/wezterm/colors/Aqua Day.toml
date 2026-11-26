@@ -14,7 +14,7 @@ selection_fg = "#4a4a4a"
 selection_bg = "#d1d1d1"
 
 scrollbar_thumb = "#4a4a4a"
-split = "#dfdfe1"
+split = "#e1dfdf"
 
 # Before 16 colors, there were 8 colors: black, red, green, yellow, blue,
 # magenta, cyan, and white. The other 8 were added as their bright variants.

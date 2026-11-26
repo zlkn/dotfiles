@@ -5,5 +5,6 @@ vim.pack.add({
 MiniMisc.safely("later", function()
     vim.g.zenbones_compat = 1
     -- vim.cmd.colorscheme("zenbones")
-    vim.cmd.colorscheme("aqua")
+    -- vim.cmd.colorscheme("aqua")
+    vim.cmd.colorscheme("manuscript")
 end)
