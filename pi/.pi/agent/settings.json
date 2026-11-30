@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.7.0",
   "defaultProvider": "anthropic",
   "defaultModel": "claude-haiku-4-5",
   "images": {
