@@ -44,7 +44,7 @@ M.all_highlights = {
             TermCursor = { reverse = true },
             Cursor = { fg = palette.normal, bg = palette.cursor },
             CursorLineNr = { bg = palette.selection },
-            CursorLineSign = { bg = palette.extra.gray0 },
+            CursorLineSign = { link = "CursorLine" },
             CursorLineFold = { link = "FoldColumn" },
             CursorColumn = { link = "CursorLine" },
             CursorLine = { bg = palette.selection },
