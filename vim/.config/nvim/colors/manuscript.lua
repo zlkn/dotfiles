@@ -38,11 +38,11 @@ M.all_highlights = {
 
     ansilbe = {
         lsp = {
-            ["@lsp.type.method.yaml.ansible"] = { fg = palette.brights.white },
-            ["@lsp.type.keyword.yaml.ansible"] = { fg = palette.ansi.white, bold = true },
+            ["@lsp.type.method.yaml.ansible"] = { fg = palette.brights.cyan },
+            -- ["@lsp.type.keyword.yaml.ansible"] = { fg = palette.ansi.white, bold = true },
             ["@lsp.type.class.yaml.ansible"] = { fg = palette.ansi.yellow },
-            ["@lsp.mod.definition.yaml.ansible"] = { fg = palette.ansi.yellow },
-            ["@lsp.typemod.property.definition.yaml.ansible"] = { fg = palette.brights.white },
+            -- ["@lsp.mod.definition.yaml.ansible"] = { fg = palette.ansi.yellow },
+            -- ["@lsp.typemod.property.definition.yaml.ansible"] = { fg = palette.brights.white },
             ["@boolean.yaml"] = { fg = palette.ansi.blue, bold = true },
         },
     },
@@ -357,7 +357,7 @@ M.all_highlights = {
         },
 
         treesitter = {
-            ["@tag"] = { fg = palette.brights.white },
+            ["@tag"] = { link = "Tag" },
             ["@markup"] = { link = "Special" },
             ["@markup.strong"] = { bold = true, fg = palette.normal },
             ["@markup.italic"] = { italic = true, fg = palette.normal },
