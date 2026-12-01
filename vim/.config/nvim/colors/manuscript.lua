@@ -36,26 +36,6 @@ M.all_highlights = {
         },
     },
 
-    ansilbe = {
-        lsp = {
-            ["@lsp.type.method.yaml.ansible"] = { fg = palette.brights.cyan },
-            -- ["@lsp.type.keyword.yaml.ansible"] = { fg = palette.ansi.white, bold = true },
-            ["@lsp.type.class.yaml.ansible"] = { fg = palette.ansi.yellow },
-            -- ["@lsp.mod.definition.yaml.ansible"] = { fg = palette.ansi.yellow },
-            -- ["@lsp.typemod.property.definition.yaml.ansible"] = { fg = palette.brights.white },
-            ["@boolean.yaml"] = { fg = palette.ansi.blue, bold = true },
-        },
-    },
-
-    golang = {
-        lsp = {
-            ["@lsp.typemod.variable.readonly.go"] = { bold = true },
-        },
-        treesitter = {
-            ["@module.go"] = {},
-        },
-    },
-
     defaults = {
         vim = {
             Identifier = { fg = palette.normal },
@@ -390,7 +370,6 @@ M.all_highlights = {
             ["@character"] = { link = "Character" },
             ["@character.special"] = { link = "SpecialChar" },
             ["@boolean"] = { link = "Boolean" },
-            ["@boolean.lua"] = { bold = true, fg = palette.ansi.blue },
             ["@number"] = { link = "Number" },
             ["@number.float"] = { link = "Float" },
             ["@type"] = { link = "Type" },
@@ -435,16 +414,11 @@ M.all_highlights = {
 
     diff = {
         treesitter = {
+            ["@diff"] = {},
             ["@diff.delta"] = { link = "Changed" },
             ["@diff.minus"] = { link = "Removed" },
             ["@diff.plus"] = { link = "Added" },
         },
-    },
-
-    lua = {
-        vim = {},
-        treesitter = {},
-        lsp = {},
     },
 
     mini = {
@@ -538,8 +512,8 @@ M.all_highlights = {
 
     treesitter_context = {
         vim = {
-            TreesitterContext = { link = "Cursorline" },
-            TreesitterContextBottom = { link = "Cursorline" },
+            TreesitterContext = { link = "CursorLine" },
+            TreesitterContextBottom = { link = "CursorLine" },
             TreesitterContextLineNumber = { link = "CursorLine" },
             TreesitterContextLineNumberBottom = { sp = palette.ansi.black },
             TreesitterContextSeparator = { link = "FloatBorder" },
@@ -548,12 +522,6 @@ M.all_highlights = {
 
     lsp = {
         lsp = {
-            ["@lsp.mod.defaultLibrary.terraform"] = { fg = palette.normal, bold = true },
-            ["@lsp.mod.global.lua"] = { bold = true, fg = palette.normal },
-            ["@lsp.typemod.function.defaultLibrary.lua"] = { fg = palette.normal },
-            ["@lsp.typemod.class.builtin.python"] = { italic = true, fg = palette.normal },
-            ["@lsp.type.class.python"] = { fg = palette.normal },
-            ["@lsp.type.variable.lua"] = {},
             ["@lsp.typemod.method.defaultLibrary"] = { link = "@function.builtin" },
             ["@lsp.typemod.function.defaultLibrary"] = { link = "@function.builtin" },
             ["@lsp.typemod.operator.injected"] = { link = "@operator" },
@@ -561,15 +529,11 @@ M.all_highlights = {
             ["@lsp.typemod.variable.injected"] = { link = "@variable" },
         },
     },
+
     treesitter = {
         treesitter = {
-            ["@module.builtin.lua"] = { fg = palette.normal },
             ["@constant.macro"] = { link = "Macro" },
             ["@type.qualifier"] = { link = "StorageClass" },
-            ["@diff"] = {},
-            ["@keyword.directive.jinja"] = { link = "PreProc" },
-            ["@keyword.conditional.ternary.c"] = { link = "Operator" },
-            ["@constant.builtin.c"] = { link = "Number", bold = true },
             ["@namespace"] = {},
             ["@interface"] = {},
             ["@string.special.symbol"] = { link = "@constant" },
@@ -585,66 +549,226 @@ M.all_highlights = {
             ["@markup.list.checked"] = { fg = palette.normal },
             ["@markup.list.unchecked"] = { fg = palette.normal },
             ["@variable.member"] = { fg = palette.normal },
+            ["@variable.parameter"] = { fg = palette.normal },
             ["@tag.attribute"] = { link = "@variable.member" },
             ["@tag.delimiter"] = {},
             ["@none"] = {},
             ["@conceal"] = { link = "Conceal" },
+            ["@keyword.exception"] = { link = "Keyword" },
+            -- ["@keyword.function"] = { bold = true, fg = palette.brights.white },
+            ["@keyword.operator"] = { link = "Keyword" },
+        },
+    },
+
+    ansible = {
+        lsp = {
+            ["@lsp.type.method.yaml.ansible"] = { fg = palette.brights.cyan },
+            -- ["@lsp.type.keyword.yaml.ansible"] = { fg = palette.ansi.white, bold = true },
+            ["@lsp.type.class.yaml.ansible"] = { fg = palette.ansi.yellow },
+            -- ["@lsp.mod.definition.yaml.ansible"] = { fg = palette.ansi.yellow },
+            -- ["@lsp.typemod.property.definition.yaml.ansible"] = { fg = palette.brights.white },
+        },
+    },
+
+    bash = {
+        treesitter = {
             ["@operator.bash"] = { fg = palette.normal },
             ["@function.builtin.bash"] = { link = "Function" },
             ["@function.call.bash"] = { link = "Function" },
-            ["@function.call.c"] = { fg = palette.normal },
             ["@number.bash"] = {},
             ["@punctuation.delimiter.bash"] = { fg = palette.normal },
             ["@markup.list.bash"] = { link = "@punctuation.bash" },
-            ["@type.css"] = { link = "@tag" },
+        },
+    },
+
+    c = {
+        treesitter = {
+            ["@keyword.conditional.ternary.c"] = { link = "Operator" },
+            ["@constant.builtin.c"] = { link = "Number", bold = true },
+            ["@function.call.c"] = { fg = palette.normal },
+        },
+    },
+
+    c_sharp = {
+        treesitter = {
             ["@module.c_sharp"] = { fg = palette.normal },
+        },
+    },
+
+    css = {
+        treesitter = {
+            ["@type.css"] = { link = "@tag" },
+        },
+    },
+
+    elixir = {
+        treesitter = {
+            ["@module.elixir"] = { link = "@type" },
+        },
+    },
+
+    gitignore = {
+        treesitter = {
             ["@string.special.path.gitignore"] = { fg = palette.normal },
+        },
+    },
+
+    golang = {
+        lsp = {
+            ["@lsp.typemod.variable.readonly.go"] = { bold = true },
+        },
+        treesitter = {
+            ["@module.go"] = {},
+        },
+    },
+
+    html = {
+        treesitter = {
             ["@markup.heading.html"] = { fg = palette.normal },
             ["@constant.html"] = { link = "@tag" },
+        },
+    },
+
+    javascript = {
+        treesitter = {
             ["@tag.javascript"] = { link = "@type.javascript" },
-            ["@tag.tsx"] = { link = "@type.tsx" },
             ["@tag.delimiter.javascript"] = { link = "@tag.attribute.javascript" },
-            ["@tag.delimiter.tsx"] = { link = "@tag.attribute.tsx" },
+        },
+    },
+
+    jinja = {
+        treesitter = {
+            ["@keyword.directive.jinja"] = { link = "PreProc" },
+        },
+    },
+
+    json = {
+        treesitter = {
             ["@property.json"] = { link = "@tag" },
+        },
+    },
+
+    lua = {
+        lsp = {
+            ["@lsp.mod.global.lua"] = { bold = true, fg = palette.normal },
+            ["@lsp.typemod.function.defaultLibrary.lua"] = { fg = palette.normal },
+            ["@lsp.type.variable.lua"] = {},
+        },
+        treesitter = {
+            ["@boolean.lua"] = { bold = true, fg = palette.ansi.blue },
+            ["@module.builtin.lua"] = { fg = palette.normal },
             ["@operator.lua"] = { fg = palette.normal },
             ["@property.lua"] = { fg = palette.normal },
             ["@function.builtin.lua"] = { link = "Function" },
+        },
+    },
+
+    luadoc = {
+        treesitter = {
             ["@property.luadoc"] = { link = "@property.lua" },
             ["@variable.member.luadoc"] = { link = "@property.luadoc" },
             ["@operator.luadoc"] = { fg = palette.normal },
             ["@markup.list.luadoc"] = { fg = palette.normal },
+        },
+    },
+
+    make = {
+        treesitter = {
             ["@string.special.symbol.make"] = { link = "@function" },
             ["@function.builtin.make"] = { link = "@constant" },
+        },
+    },
+
+    markdown = {
+        treesitter = {
             ["@punctuation.delimiter.markdown"] = { fg = palette.normal },
             ["@punctuation.delimiter.markdown_inline"] = { fg = palette.normal },
             ["@markup.quote.markdown"] = { fg = palette.normal },
+        },
+    },
+
+    nix = {
+        treesitter = {
             ["@variable.member.nix"] = { link = "@variable.member" },
             ["@variable.parameter.nix"] = { link = "@variable.parameter" },
             ["@string.special.path.nix"] = { link = "@string" },
+        },
+    },
+
+    php = {
+        treesitter = {
             ["@module.php"] = { link = "@constructor.php" },
+        },
+    },
+
+    python = {
+        lsp = {
+            ["@lsp.typemod.class.builtin.python"] = { italic = true, fg = palette.normal },
+            ["@lsp.type.class.python"] = { fg = palette.normal },
+        },
+        treesitter = {
             ["@variable.member.python"] = { fg = palette.normal },
             ["@type.builtin.python"] = { link = "@constant" },
             ["@module.python"] = {},
+        },
+    },
+
+    ruby = {
+        treesitter = {
             ["@label.ruby"] = { fg = palette.normal },
             ["@string.special.symbol.ruby"] = { link = "@constant" },
-            ["@module.elixir"] = { link = "@type" },
+        },
+    },
+
+    rust = {
+        treesitter = {
             ["@constant.builtin.rust"] = { link = "Number" },
             ["@module.rust"] = {},
             ["@keyword.directive.rust"] = { link = "PreProc" },
             ["@keyword.storage.lifetime.rust"] = { link = "@tag.rust" },
             ["@keyword.storage.lifetime.punctuation.rust"] = { link = "@markup.list.rust" },
+        },
+    },
+
+    scss = {
+        treesitter = {
             ["@property.scss"] = { link = "@constant" },
             ["@variable.scss"] = { link = "@variable.parameter" },
+        },
+    },
+
+    sql = {
+        treesitter = {
             ["@variable.member.sql"] = { link = "@constant" },
             ["@type.sql"] = { link = "@variable" },
             ["@variable.sql"] = { link = "@constant" },
+        },
+    },
+
+    terraform = {
+        lsp = {
+            ["@lsp.mod.defaultLibrary.terraform"] = { fg = palette.normal, bold = true },
+        },
+    },
+
+    tsx = {
+        treesitter = {
+            ["@tag.tsx"] = { link = "@type.tsx" },
+            ["@tag.delimiter.tsx"] = { link = "@tag.attribute.tsx" },
+        },
+    },
+
+    vimdoc = {
+        treesitter = {
             ["@variable.parameter.vimdoc"] = { fg = palette.normal },
             ["@label.vimdoc"] = { link = "@keyword" },
+        },
+    },
+
+    yaml = {
+        treesitter = {
+            ["@boolean.yaml"] = { fg = palette.ansi.blue, bold = true },
             ["@property.yaml"] = { link = "@tag" },
-            ["@variable.parameter"] = { fg = palette.normal },
-            ["@keyword.exception"] = { link = "Keyword" },
-            -- ["@keyword.function"] = { bold = true, fg = palette.brights.white },
-            ["@keyword.operator"] = { link = "Keyword" },
         },
     },
 }
