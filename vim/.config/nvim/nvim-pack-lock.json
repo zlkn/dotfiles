@@ -1,7 +1,7 @@
 {
   "plugins": {
     "SchemaStore.nvim": {
-      "rev": "b3025386000bbaacb3d63565011f33e726084116",
+      "rev": "e533fc80d4c206788935344f572f4db40846fad7",
       "src": "https://github.com/b0o/SchemaStore.nvim"
     },
     "brygga.nvim": {
@@ -22,11 +22,11 @@
       "src": "https://github.com/nvim-lualine/lualine.nvim"
     },
     "markview.nvim": {
-      "rev": "a6dbc5a4a4828b474c81fbcec11546cbd9000e3b",
+      "rev": "e22d67e951b38c8b1ec7bc3cf619296794c57cb0",
       "src": "https://github.com/OXY2DEV/markview.nvim"
     },
     "mini.nvim": {
-      "rev": "39334e0f4dec24ef159945067e222318392a65c5",
+      "rev": "e20f228837f8c18e5df54305f801d85f18142b73",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "no-clown-fiesta.nvim": {
@@ -34,7 +34,7 @@
       "src": "https://github.com/aktersnurra/no-clown-fiesta.nvim"
     },
     "nvim-lspconfig": {
-      "rev": "76f4cafc49677a34dc8ad8142b773d78ab4a041e",
+      "rev": "588dd9e8b239e67d5bbf91eaeb112d6d77c74ace",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-treesitter": {
@@ -43,7 +43,7 @@
       "version": "'main'"
     },
     "nvim-treesitter-context": {
-      "rev": "8decd73460d26ef0a0befb745d022dd1fc2c38b8",
+      "rev": "67f432e59ebddc2a65535b81750cb68e73d11e01",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
     },
     "rainbow-delimiters.nvim": {
