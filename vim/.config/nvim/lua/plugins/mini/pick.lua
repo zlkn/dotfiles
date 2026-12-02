@@ -24,14 +24,13 @@ MiniMisc.safely("later", function()
     map("n", "<leader><leader>", registry.files, { desc = "Files in rootdir" })
     map("n", "<leader>/", registry.grep_live, { desc = "Live grep" })
     map("n", "<leader>,", registry.buffers, { desc = "Open buffers" })
-    map("n", "<leader>pg", registry.files, { desc = "Changed files " })
-
-    -- vim.keymap.set("n", "<leader>pgh", ":Pick git_hunks", { desc = "Git hunks" })
+    map("n", "<leader>pgm", function()
+        MiniExtra.pickers.git_files({ scope = "modified" })
+    end, { desc = "Git modified files" })
     map("n", "<leader>pgh", registry.git_hunks, { desc = "Git hunks" })
+    map("n", "<leader>pgc", ":Pick git_commits<CR>", { desc = "Git commits" })
     map("n", "<leader>pr", registry.resume, { desc = "Resume last search" })
     map("n", "<leader>pd", ":Pick diagnostic<CR>", { desc = "Diagnostics" })
-
-    map("n", "<leader>gg", ":Pick git_commits<CR>", { desc = "Git commits" })
 
     map("n", "gD", ":Pick lsp scope='declaration'<CR>", { desc = "Goto declaration" })
     map("n", "gd", ":Pick lsp scope='definition'<CR>", { desc = "Goto definition" })
