@@ -52,15 +52,11 @@ end
 
 local function git_root()
     return function()
-        local git_dir = vim.fn.finddir(".git", ".;")
-        if git_dir == "" then
+        local root = (vim.b.minigit_summary or {}).root
+        if not root then
             return ""
         end
-
-        git_dir = vim.fn.fnamemodify(git_dir, ":p:h:h")
-        git_dir = vim.fn.fnamemodify(git_dir, ":t")
-
-        return "󱉭 " .. git_dir
+        return "󱉭 " .. vim.fs.basename(root)
     end
 end
 
