@@ -100,8 +100,8 @@ M.all_highlights = {
             ModeMsg = { bold = true, fg = palette.normal },
             MoreMsg = { bold = true, fg = palette.normal },
             Question = { link = "MoreMsg" },
-            WarningMsg = { fg = palette.normal },
-            ErrorMsg = { fg = palette.normal },
+            WarningMsg = { fg = palette.ansi.yellow, bold = true },
+            ErrorMsg = { fg = palette.ansi.red, bold = true },
 
             Pmenu = { fg = palette.normal, bg = palette.extra.gray1 },
             PmenuSel = { fg = palette.normal, bg = palette.extra.gray5 },
@@ -115,13 +115,13 @@ M.all_highlights = {
             PmenuThumb = { bg = none },
             WildMenu = { link = "Pmenu" },
 
-            Added = { fg = palette.normal, bg = palette.ansi.white },
-            Changed = { fg = palette.normal, bg = palette.extra.gray1 },
-            Removed = { fg = palette.normal, bg = palette.extra.bg2 },
+            Added = { fg = palette.ansi.green, bg = palette.extra.gray4 },
+            Changed = { fg = palette.ansi.yellow, bg = palette.extra.gray1 },
+            Removed = { fg = palette.ansi.red, bg = palette.extra.bg2 },
             DiffAdd = { link = "Added" },
             DiffChange = { link = "Changed" },
             DiffDelete = { link = "Removed" },
-            DiffText = { fg = palette.normal, bg = palette.extra.gray5 },
+            DiffText = { fg = palette.normal, bg = palette.extra.gray5, bold = true },
 
             SpellBad = { undercurl = true, sp = palette.ansi.red },
             SpellCap = { undercurl = true, sp = palette.ansi.yellow },
@@ -178,12 +178,12 @@ M.all_highlights = {
             LspReferenceWrite = { bg = palette.extra.gray4 },
             LspSignatureActiveParameter = { fg = palette.normal },
 
-            DiagnosticError = { fg = palette.normal },
-            DiagnosticWarn = { fg = palette.normal },
-            DiagnosticInfo = { fg = palette.normal },
-            DiagnosticHint = { fg = palette.normal },
-            DiagnosticOk = { fg = palette.normal },
-            DiagnosticDeprecated = { strikethrough = true, sp = "NvimDarkRed" },
+            DiagnosticError = { fg = palette.ansi.red },
+            DiagnosticWarn = { fg = palette.ansi.yellow },
+            DiagnosticInfo = { fg = palette.ansi.blue },
+            DiagnosticHint = { fg = palette.ansi.cyan },
+            DiagnosticOk = { fg = palette.ansi.green },
+            DiagnosticDeprecated = { strikethrough = true, sp = palette.ansi.red },
             DiagnosticUnnecessary = { link = "Comment" },
 
             DiagnosticFloatingError = { link = "DiagnosticError" },
@@ -198,16 +198,16 @@ M.all_highlights = {
             DiagnosticSignHint = { link = "DiagnosticHint" },
             DiagnosticSignOk = { link = "DiagnosticOk" },
 
-            DiagnosticUnderlineError = { undercurl = true, sp = palette.brights.red },
+            DiagnosticUnderlineError = { undercurl = true, sp = palette.ansi.red },
             DiagnosticUnderlineWarn = { undercurl = true, sp = palette.ansi.yellow },
-            DiagnosticUnderlineInfo = { undercurl = true, sp = palette.ansi.cyan },
+            DiagnosticUnderlineInfo = { undercurl = true, sp = palette.ansi.blue },
             DiagnosticUnderlineHint = { undercurl = true, sp = palette.ansi.cyan },
-            DiagnosticUnderlineOk = { underline = true, sp = "NvimDarkGreen" },
+            DiagnosticUnderlineOk = { underline = true, sp = palette.ansi.green },
 
-            DiagnosticVirtualTextError = { fg = palette.normal },
-            DiagnosticVirtualTextWarn = { fg = palette.normal },
-            DiagnosticVirtualTextInfo = { fg = palette.normal },
-            DiagnosticVirtualTextHint = { fg = palette.normal },
+            DiagnosticVirtualTextError = { link = "DiagnosticError" },
+            DiagnosticVirtualTextWarn = { link = "DiagnosticWarn" },
+            DiagnosticVirtualTextInfo = { link = "DiagnosticInfo" },
+            DiagnosticVirtualTextHint = { link = "DiagnosticHint" },
             DiagnosticVirtualTextOk = { link = "DiagnosticOk" },
 
             DiagnosticVirtualLinesError = { link = "DiagnosticError" },
@@ -491,7 +491,7 @@ M.all_highlights = {
             MiniDiffSignDelete = { fg = palette.ansi.red, bold = true },
             MiniDiffSignChange = { fg = palette.ansi.yellow, bold = true },
             MiniDiffOverContext = { fg = palette.normal, bg = palette.ansi.black },
-            MiniDiffOverChange = { fg = palette.normal, bg = palette.extra.gray1 },
+            MiniDiffOverChange = { link = "DiffChange" },
             MiniDiffOverDelete = { link = "DiffDelete" },
             MiniDiffOverAdd = { link = "DiffAdd" },
 
@@ -705,7 +705,6 @@ M.all_highlights = {
         lsp = {
             ["@lsp.mod.global.lua"] = { bold = true, fg = palette.normal },
             ["@lsp.type.variable.lua"] = {},
-            ["@lsp.typemod.function.defaultLibrary.lua"] = { link = "Normal" },
         },
         treesitter = {
             ["@boolean.lua"] = { link = "Boolean" },

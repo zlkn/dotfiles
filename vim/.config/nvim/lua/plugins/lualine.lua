@@ -25,8 +25,12 @@ end
 
 local function keytrail_in_yaml()
     return function()
+        local ft = vim.bo.filetype
+        if ft ~= "yaml" and ft ~= "json" and ft ~= "helm" then
+            return ""
+        end
         local path = require("yaml").get_treesitter_path()
-        if path == "" or path == "nil" then
+        if not path or path == "" then
             return ""
         end
         return " " .. path
@@ -74,12 +78,6 @@ MiniMisc.safely("later", function()
             },
             ignore_focus = {
                 "minipick",
-                "neo-tree",
-                "toggleterm",
-                "netrw",
-                "TelescopePrompt",
-                "mason",
-                "lazy",
             },
         },
         sections = {
@@ -109,21 +107,21 @@ MiniMisc.safely("later", function()
                 },
                 -- get_lsp(),
                 {
-                  'lsp_status',
-                  icon =  "󱔸 ", -- f013
-                  symbols = {
-                    -- Standard unicode symbols to cycle through for LSP progress:
-                    spinner = { '⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏' },
-                    -- Standard unicode symbol for when LSP is done:
-                    done = '✓',
-                    -- Delimiter inserted between LSP names:
-                    separator = ' ',
-                  },
-                  -- List of LSP names to ignore (e.g., `null-ls`):
-                  ignore_lsp = {},
-                  -- Display the LSP name
-                  show_name = true,
-            }
+                    'lsp_status',
+                    icon = "󱔸 ", -- f013
+                    symbols = {
+                        -- Standard unicode symbols to cycle through for LSP progress:
+                        spinner = { '⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏' },
+                        -- Standard unicode symbol for when LSP is done:
+                        done = '✓',
+                        -- Delimiter inserted between LSP names:
+                        separator = ' ',
+                    },
+                    -- List of LSP names to ignore (e.g., `null-ls`):
+                    ignore_lsp = {},
+                    -- Display the LSP name
+                    show_name = true,
+                }
             },
             lualine_z = { "progress", "filetype", "fileformat" },
         },
