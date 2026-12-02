@@ -8,8 +8,11 @@ MiniMisc.safely("later", function()
         },
     })
     vim.keymap.set({ "n", "x", "o" }, "<CR>", function()
-        require("flash").jump()
-    end, { desc = "Start flash jump mode", noremap = true, silent = true })
+        if vim.bo.buftype ~= "" or vim.fn.getcmdwintype() ~= "" then
+            return "<CR>"
+        end
+        return "<Cmd>lua require('flash').jump()<CR>"
+    end, { desc = "Start flash jump mode", expr = true, silent = true })
 
     -- vim.keymap.set({ "n", "x", "o" }, "<c-space>", function()
     --     require("flash").treesitter({
