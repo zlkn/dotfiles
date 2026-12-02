@@ -28,7 +28,7 @@ MiniMisc.safely("now", function()
         basedpyright = {
             settings = { basedpyright = { analysis = { typeCheckingMode = "standard" } } },
         },
-        luals = {
+        lua_ls = {
             cmd = { "lua-language-server" },
             filetypes = { "lua" },
             on_init = function(client)
@@ -91,9 +91,12 @@ MiniMisc.safely("now", function()
                     },
                     schemas = vim.tbl_deep_extend("force", require("schemastore").yaml.schemas(), {
                         ["https://json.schemastore.org/kustomization.json"] = "kustomization.{yml,yaml}",
-                        ["https://raw.githubusercontent.com/docker/compose/master/compose/config/compose_spec.json"] = "docker-compose*.{yml,yaml}",
-                        ["https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/argoproj.io/application_v1alpha1.json"] = "*.Application.yaml",
-                        ["https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/argoproj.io/applicationset_v1alpha1.json"] = "*.ApplicationSet.yaml",
+                        ["https://raw.githubusercontent.com/docker/compose/master/compose/config/compose_spec.json"] =
+                        "docker-compose*.{yml,yaml}",
+                        ["https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/argoproj.io/application_v1alpha1.json"] =
+                        "*.Application.yaml",
+                        ["https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/argoproj.io/applicationset_v1alpha1.json"] =
+                        "*.ApplicationSet.yaml",
                         ["http://json.schemastore.org/ansible-stable-2.9"] = "roles/tasks/**/*.{yml,yaml}",
                         kubernetes = {
                             "*.DaemonSet.yaml",
@@ -128,15 +131,13 @@ MiniMisc.safely("now", function()
     -- `additionalTextEdits` resolve (auto-import)
     vim.lsp.config("*", { capabilities = require("mini.completion").get_lsp_capabilities() })
 
-    local enabled_lsp = {"yamlls", "helm_ls", "luals", "dockerls", "ruff", "basedpyright", "gopls", "ansiblels"}
+    local enabled_lsp = { "yamlls", "helm_ls", "lua_ls", "dockerls", "ruff", "basedpyright", "gopls", "ansiblels" }
 
     for _, lsp in ipairs(enabled_lsp) do
-
         local opts = options[lsp] or options.default
         -- print("options: " .. vim.inspect(opts))
 
         vim.lsp.config(lsp, opts)
         vim.lsp.enable(lsp)
     end
-
 end)

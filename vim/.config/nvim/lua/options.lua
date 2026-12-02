@@ -36,7 +36,6 @@ vim.o.smartindent = true                            -- Make indenting smart
 
 vim.o.completeopt = "menuone,noselect,fuzzy,nosort" -- Customize completions
 vim.o.virtualedit = "block"                         -- Allow going past the end of line in visual block mode
-vim.o.formatoptions = "qjl1"                        -- Don't autoformat comments
 
 vim.opt.guicursor = {
     "n-v-c:block-Cursor/lCursor-blinkwait6000-blinkon800-blinkoff200",
