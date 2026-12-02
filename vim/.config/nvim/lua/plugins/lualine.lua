@@ -26,7 +26,7 @@ end
 local function keytrail_in_yaml()
     return function()
         local ft = vim.bo.filetype
-        if ft ~= "yaml" and ft ~= "json" and ft ~= "helm" then
+        if ft ~= "yaml" and ft ~= "json" then
             return ""
         end
         local path = require("yaml").get_treesitter_path()

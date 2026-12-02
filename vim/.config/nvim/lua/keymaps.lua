@@ -4,12 +4,12 @@ map("n", "<S-Enter>", "<C-d>", { noremap = true, silent = true })
 map("n", "<C-Enter>", "<C-u>", { noremap = true, silent = true })
 
 -- Permanent delete without copy in buffer
-map({ "n", "v" }, "x", '"_x')
-map({ "n", "v" }, "X", '"_X')
+map({ "n", "x" }, "x", '"_x')
+map({ "n", "x" }, "X", '"_X')
 
 -- Keymaps for run lua code in selection
 map("n", "<leader>rx", "<cmd>source %<CR>", { desc = "Execute lua code" })
-map("v", "<leader>rx", ":.lua<CR>", { desc = "Execute lua code" })
+map("x", "<leader>rx", ":.lua<CR>", { desc = "Execute lua code" })
 
 -- Split window
 map("n", "<leader>\\", "<cmd>vsplit<CR>", { desc = "Split vertical" })
@@ -36,8 +36,8 @@ map("n", "]d", function()
 end)
 
 -- make < > shifts keep selection
-map("v", "<", "<gv", { noremap = true, silent = true })
-map("v", ">", ">gv", { noremap = true, silent = true })
+map("x", "<", "<gv", { noremap = true, silent = true })
+map("x", ">", ">gv", { noremap = true, silent = true })
 
 vim.keymap.set("n", "<C-Space>", "van", { remap = true, desc = "Select treesitter node" })
 vim.keymap.set("x", "<C-Space>", "an", { remap = true, desc = "Expand to parent treesitter node" })

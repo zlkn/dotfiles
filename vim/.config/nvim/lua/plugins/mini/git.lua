@@ -8,8 +8,8 @@ MiniMisc.safely("later", function()
         local buf = vim.api.nvim_get_current_buf()
         if vim.bo[buf].buftype ~= "" then return end
 
-        local fname = vim.api.nvim_buf_get_name(buf)
-        if fname == "" then return end
+        local fname = vim.uv.fs_realpath(vim.api.nvim_buf_get_name(buf))
+        if not fname then return end
 
         local data = git.get_buf_data(buf)
         if not data or not data.root then return end

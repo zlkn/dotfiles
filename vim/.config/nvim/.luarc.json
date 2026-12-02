@@ -19,7 +19,9 @@
       "MiniMisc",
       "MiniPick",
       "MiniFiles",
-      "MiniExtra"
+      "MiniExtra",
+      "MiniDiff",
+      "MiniPairs"
     ]
   }
 }

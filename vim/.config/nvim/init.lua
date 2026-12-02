@@ -1,4 +1,5 @@
 vim.api.nvim_create_autocmd("PackChanged", {
+    group = vim.api.nvim_create_augroup("ag_vimpack", { clear = true }),
     callback = function(ev)
         local data = ev.data
         if data.spec.name == "nvim-treesitter" and (data.kind == "install" or data.kind == "update") then

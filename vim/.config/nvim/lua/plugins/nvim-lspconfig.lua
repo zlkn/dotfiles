@@ -28,7 +28,7 @@ MiniMisc.safely("now", function()
             on_init = function(client)
                 if client.workspace_folders then
                     local path = client.workspace_folders[1].name
-                    if path ~= vim.fn.stdpath("config") and vim.uv.fs_stat(path .. "/.luarc.json") then
+                    if vim.uv.fs_realpath(path) ~= vim.uv.fs_realpath(vim.fn.stdpath("config")) and vim.uv.fs_stat(path .. "/.luarc.json") then
                         return
                     end
                 end
