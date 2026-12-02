@@ -35,6 +35,7 @@ AQUA_DAY: Palette = {
     "extra_gray3": "#57606a",
     "extra_gray4": "#d1dfe1",
     "extra_gray5": "#b4b4b6",
+    "extra_gray6": "#c7d1d7",
     "extra_white": "#6f8396",
 }
 
@@ -68,6 +69,7 @@ AQUA_NIGHT: Palette = {
     "extra_gray3": "#adb5bf",
     "extra_gray4": "#3c4748",
     "extra_gray5": "#5c5f62",
+    "extra_gray6": "#4e585d",
     "extra_white": "#7d8e9f",
 }
 

@@ -35,6 +35,7 @@ local palette = {
         gray3      = "#adb5bf",
         gray4      = "#3c4748",
         gray5      = "#5c5f62",
+        gray6      = "#4e585d",
         white      = "#7d8e9f",
     },
 }

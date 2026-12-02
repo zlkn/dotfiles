@@ -13,7 +13,7 @@ SURFACES = {
     "extra_gray4",
     "extra_gray5",
 }
-NON_TEXT = {"extra_pencil_gray", "extra_gray2"}
+NON_TEXT = {"extra_pencil_gray", "extra_gray2", "extra_gray6"}
 
 
 def rows(palette: Palette) -> list[tuple[str, str, Role]]:

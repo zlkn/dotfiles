@@ -113,8 +113,9 @@ end, { desc = "Toggle hlsearch" })
 
 -- Toggle inlay_hint
 map("n", "<leader>ti", function()
-    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ 0 }), { 0 })
-    print((vim.lsp.inlay_hint.is_enabled and "Enable" or "Disable") .. " inlay hints")
+    local enabled = not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })
+    vim.lsp.inlay_hint.enable(enabled, { bufnr = 0 })
+    print((enabled and "Enable" or "Disable") .. " inlay hints")
 end, { desc = "Toggle inlay hint" })
 
 map("n", "<leader>gd", function()
@@ -131,33 +132,3 @@ end, { desc = "Update plugins (vim.pack)" })
 map("n", "<leader>vl", function()
     vim.pack.update(nil, { offline = true })
 end, { desc = "List installed plugins (vim.pack)" })
-
--- Save original semanticTokens handler (for older Neovim)
-local original_semantic_handler = vim.lsp.handlers["textDocument/semanticTokens/full"]
-
-local function set_semantic_tokens_enabled(enabled)
-    -- Neovim 0.10+ has vim.lsp.semantic_tokens.start/stop
-    if vim.lsp.semantic_tokens and (vim.lsp.semantic_tokens.start or vim.lsp.semantic_tokens.stop) then
-        local st = vim.lsp.semantic_tokens
-        local bufnr = 0
-
-        for _, client in pairs(vim.lsp.get_clients({ bufnr = bufnr })) do
-            if enabled then
-                if st.start then
-                    pcall(st.start, bufnr, client.id)
-                end
-            else
-                if st.stop then
-                    pcall(st.stop, bufnr, client.id)
-                end
-            end
-        end
-    else
-        -- Fallback: toggle handler to noop / restore
-        if enabled then
-            vim.lsp.handlers["textDocument/semanticTokens/full"] = original_semantic_handler
-        else
-            vim.lsp.handlers["textDocument/semanticTokens/full"] = function() end
-        end
-    end
-end

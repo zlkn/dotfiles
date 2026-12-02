@@ -1,4 +1,4 @@
-MiniMisc.safely("later", function()
+MiniMisc.safely("now", function()
     local files = require("mini.files")
     files.setup({
         windows = {

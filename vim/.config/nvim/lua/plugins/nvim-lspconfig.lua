@@ -17,13 +17,7 @@ MiniMisc.safely("now", function()
             },
             filetypes = { "yaml.ansible" },
             root_markers = { "ansible.cfg", ".ansible-lint" },
-            single_file_support = false,
 
-        },
-        terraformls = {
-            cmd = { "terraform-ls", "serve" },
-            filetypes = { "terraform", "tf" },
-            root_markers = { ".terraform", ".git" },
         },
         basedpyright = {
             settings = { basedpyright = { analysis = { typeCheckingMode = "standard" } } },

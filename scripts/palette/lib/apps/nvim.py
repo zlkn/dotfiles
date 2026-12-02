@@ -42,6 +42,7 @@ local palette = {
         gray3      = "${extra_gray3}",
         gray4      = "${extra_gray4}",
         gray5      = "${extra_gray5}",
+        gray6      = "${extra_gray6}",
         white      = "${extra_white}",
     },
 }

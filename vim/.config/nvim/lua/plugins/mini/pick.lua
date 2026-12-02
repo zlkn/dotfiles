@@ -68,7 +68,7 @@ M.yaml_jump_to_node = function(buf_id, path)
     local state = MiniPick.get_picker_state()
     local win = state.windows.target
     if win == nil or vim.api.nvim_win_get_buf(win) ~= buf_id then
-        vim.api.nvim_err_writeln("Target window not showing buffer " .. buf_id)
+        vim.notify("Target window not showing buffer " .. buf_id, vim.log.levels.ERROR)
         return
     end
 

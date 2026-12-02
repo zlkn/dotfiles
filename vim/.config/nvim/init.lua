@@ -49,9 +49,6 @@ safely_require("plugins.smart-splits")
 safely_require("plugins.lualine")
 safely_require("plugins.flash")
 
--- git ingegration
--- require("plugins.gitsigns")
-
 -- Syntax highlight
 safely_require("plugins.nvim-treesitter")
 safely_require("plugins.nvim-treesitter-context")
@@ -61,4 +58,3 @@ safely_require("plugins.nvim-lspconfig")
 safely_require("plugins.completion")
 safely_require("plugins.brygga")
 safely_require("plugins.conform")
--- require("plugins.hover")

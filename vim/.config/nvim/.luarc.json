@@ -5,20 +5,21 @@
   },
   "workspace": {
     "library": [
-      "runtime/lua",
+      "$VIMRUNTIME/lua",
       "${3rd}/busted/library",
       "${3rd}/luv/library"
     ],
     "checkThirdParty": "Disable"
   },
   "diagnostics": {
-    "global": [
+    "globals": [
       "none",
       "luv",
       "vim",
       "MiniMisc",
       "MiniPick",
-      "MiniFiles"
+      "MiniFiles",
+      "MiniExtra"
     ]
   }
 }
