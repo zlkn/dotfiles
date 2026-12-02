@@ -120,7 +120,7 @@ map("n", "<leader>gd", function()
     MiniDiff.toggle_overlay()
 end, { desc = "Toggle diff overlay" })
 
-map("n", "<leader>gg", "<cmd>Git diff<CR>", { desc = "Toggle diff overlay" })
+map("n", "<leader>gg", "<cmd>Git diff<CR>", { desc = "Git diff" })
 
 -- vim.pack plugin manager
 map("n", "<leader>vp", function()
