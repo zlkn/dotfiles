@@ -137,7 +137,7 @@ M.all_highlights = {
             String = { fg = palette.ansi.green },
             Character = { link = "String" },
             Number = { fg = palette.ansi.blue },
-            Boolean = { link = "Number", bold = true },
+            Boolean = { fg = palette.ansi.blue, bold = true },
             Float = { link = "Number" },
 
             Identifier = { fg = palette.normal },
@@ -382,8 +382,8 @@ M.all_highlights = {
             ["@character"] = { link = "Character" },
             ["@character.special"] = { link = "SpecialChar" },
             ["@string"] = { link = "String" },
-            ["@string.escape"] = { fg = palette.normal },
-            ["@string.regexp"] = { fg = palette.normal },
+            ["@string.escape"] = { link = "Normal" },
+            ["@string.regexp"] = { link = "Normal" },
             ["@string.special"] = { link = "SpecialChar" },
             ["@string.special.url"] = { underline = true, italic = true, fg = palette.normal },
 
@@ -396,7 +396,7 @@ M.all_highlights = {
             ["@constant"] = { link = "Constant" },
             ["@constant.builtin"] = { link = "Number" },
 
-            ["@constructor"] = { fg = palette.normal },
+            ["@constructor"] = { link = "Normal" },
             ["@function"] = { link = "Function" },
             ["@function.builtin"] = { link = "Function" },
 
@@ -413,10 +413,10 @@ M.all_highlights = {
             ["@markup.link"] = { underline = true, fg = palette.normal },
             ["@markup.strikethrough"] = { strikethrough = true, fg = palette.normal },
             ["@markup.strong"] = { bold = true, fg = palette.normal },
-            ["@markup.underline"] = { underline = true },
+            ["@markup.underline"] = { link = "Underlined" },
 
-            ["@module"] = { fg = palette.normal },
-            ["@module.builtin"] = { fg = palette.normal },
+            ["@module"] = { link = "Normal" },
+            ["@module.builtin"] = { link = "@module" },
 
             ["@operator"] = { link = "Operator" },
             ["@punctuation"] = { link = "Delimiter" },
@@ -424,16 +424,16 @@ M.all_highlights = {
             ["@punctuation.special"] = { link = "Special" },
 
             ["@property"] = { link = "@variable.member" },
-            ["@variable"] = { fg = palette.normal },
+            ["@variable"] = { link = "Identifier" },
             ["@variable.builtin"] = { link = "Number" },
-            ["@variable.parameter.builtin"] = { fg = palette.normal },
+            ["@variable.parameter.builtin"] = { link = "@variable" },
 
             ["@type"] = { link = "Type" },
             ["@type.builtin"] = { link = "Type" },
         },
 
         lsp = {
-            ["@lsp.type.class"]         = { fg = palette.normal },
+            ["@lsp.type.class"]         = { link = "Normal" },
             ["@lsp.type.comment"]       = { link = "@comment" },
             ["@lsp.type.decorator"]     = { link = "@attribute" },
             ["@lsp.type.enum"]          = { link = "@type" },
@@ -576,8 +576,8 @@ M.all_highlights = {
 
     treesitter = {
         treesitter = {
-            ["@comment.hint"] = { fg = palette.normal, bg = palette.extra.gray4 },
-            ["@comment.info"] = { fg = palette.normal, bg = palette.ansi.cyan },
+            ["@comment.hint"] = { link = "@comment.todo" },
+            ["@comment.info"] = { link = "Todo" },
 
             ["@conceal"] = { link = "Conceal" },
             ["@none"] = {},
@@ -591,13 +591,13 @@ M.all_highlights = {
             -- ["@keyword.function"] = { bold = true, fg = palette.brights.white },
             ["@keyword.operator"] = { link = "Keyword" },
 
-            ["@markup.environment"] = { fg = palette.normal },
-            ["@markup.environment.name"] = { fg = palette.normal },
+            ["@markup.environment"] = { link = "Normal" },
+            ["@markup.environment.name"] = { link = "Normal" },
             ["@markup.link.label"] = { link = "Special" },
-            ["@markup.link.uri"] = { underline = true, italic = true, fg = palette.normal },
-            ["@markup.list"] = { fg = palette.normal },
-            ["@markup.list.checked"] = { fg = palette.normal },
-            ["@markup.list.unchecked"] = { fg = palette.normal },
+            ["@markup.link.uri"] = { link = "@string.special.url" },
+            ["@markup.list"] = { link = "Normal" },
+            ["@markup.list.checked"] = { link = "@markup.list" },
+            ["@markup.list.unchecked"] = { link = "@markup.list" },
             ["@markup.raw"] = { italic = true, fg = palette.normal },
 
             -- ["@punctuation.bracket"] = { fg = palette.normal },
@@ -608,17 +608,17 @@ M.all_highlights = {
 
             ["@type.qualifier"] = { link = "StorageClass" },
 
-            ["@variable.member"] = { fg = palette.normal },
-            ["@variable.parameter"] = { fg = palette.normal },
+            ["@variable.member"] = { link = "@variable" },
+            ["@variable.parameter"] = { link = "@variable" },
         },
     },
 
     ansible = {
         lsp = {
             -- ["@lsp.mod.definition.yaml.ansible"] = { fg = palette.ansi.yellow },
-            ["@lsp.type.class.yaml.ansible"] = { fg = palette.ansi.yellow },
+            ["@lsp.type.class.yaml.ansible"] = { link = "Function" },
             -- ["@lsp.type.keyword.yaml.ansible"] = { fg = palette.ansi.white, bold = true },
-            ["@lsp.type.method.yaml.ansible"] = { fg = palette.brights.cyan },
+            ["@lsp.type.method.yaml.ansible"] = { link = "StorageClass" },
             -- ["@lsp.typemod.property.definition.yaml.ansible"] = { fg = palette.brights.white },
         },
     },
@@ -629,22 +629,22 @@ M.all_highlights = {
             ["@function.call.bash"] = { link = "Function" },
             ["@markup.list.bash"] = { link = "@punctuation.bash" },
             ["@number.bash"] = {},
-            ["@operator.bash"] = { fg = palette.normal },
-            ["@punctuation.delimiter.bash"] = { fg = palette.normal },
+            ["@operator.bash"] = { link = "Operator" },
+            ["@punctuation.delimiter.bash"] = { link = "Normal" },
         },
     },
 
     c = {
         treesitter = {
-            ["@constant.builtin.c"] = { link = "Number", bold = true },
-            ["@function.call.c"] = { fg = palette.normal },
+            ["@constant.builtin.c"] = { link = "Boolean" },
+            ["@function.call.c"] = { link = "Normal" },
             ["@keyword.conditional.ternary.c"] = { link = "Operator" },
         },
     },
 
     c_sharp = {
         treesitter = {
-            ["@module.c_sharp"] = { fg = palette.normal },
+            ["@module.c_sharp"] = { link = "@module" },
         },
     },
 
@@ -662,7 +662,7 @@ M.all_highlights = {
 
     gitignore = {
         treesitter = {
-            ["@string.special.path.gitignore"] = { fg = palette.normal },
+            ["@string.special.path.gitignore"] = { link = "Normal" },
         },
     },
 
@@ -678,7 +678,7 @@ M.all_highlights = {
     html = {
         treesitter = {
             ["@constant.html"] = { link = "@tag" },
-            ["@markup.heading.html"] = { fg = palette.normal },
+            ["@markup.heading.html"] = { link = "Normal" },
         },
     },
 
@@ -705,21 +705,21 @@ M.all_highlights = {
         lsp = {
             ["@lsp.mod.global.lua"] = { bold = true, fg = palette.normal },
             ["@lsp.type.variable.lua"] = {},
-            ["@lsp.typemod.function.defaultLibrary.lua"] = { fg = palette.normal },
+            ["@lsp.typemod.function.defaultLibrary.lua"] = { link = "Normal" },
         },
         treesitter = {
-            ["@boolean.lua"] = { bold = true, fg = palette.ansi.blue },
+            ["@boolean.lua"] = { link = "Boolean" },
             ["@function.builtin.lua"] = { link = "Function" },
-            ["@module.builtin.lua"] = { fg = palette.normal },
-            ["@operator.lua"] = { fg = palette.normal },
-            ["@property.lua"] = { fg = palette.normal },
+            ["@module.builtin.lua"] = { link = "@module.builtin" },
+            ["@operator.lua"] = { link = "Operator" },
+            ["@property.lua"] = { link = "@property" },
         },
     },
 
     luadoc = {
         treesitter = {
-            ["@markup.list.luadoc"] = { fg = palette.normal },
-            ["@operator.luadoc"] = { fg = palette.normal },
+            ["@markup.list.luadoc"] = { link = "@markup.list" },
+            ["@operator.luadoc"] = { link = "Operator" },
             ["@property.luadoc"] = { link = "@property.lua" },
             ["@variable.member.luadoc"] = { link = "@property.luadoc" },
         },
@@ -734,9 +734,9 @@ M.all_highlights = {
 
     markdown = {
         treesitter = {
-            ["@markup.quote.markdown"] = { fg = palette.normal },
-            ["@punctuation.delimiter.markdown"] = { fg = palette.normal },
-            ["@punctuation.delimiter.markdown_inline"] = { fg = palette.normal },
+            ["@markup.quote.markdown"] = { link = "Normal" },
+            ["@punctuation.delimiter.markdown"] = { link = "Normal" },
+            ["@punctuation.delimiter.markdown_inline"] = { link = "Normal" },
         },
     },
 
@@ -756,19 +756,19 @@ M.all_highlights = {
 
     python = {
         lsp = {
-            ["@lsp.type.class.python"] = { fg = palette.normal },
+            ["@lsp.type.class.python"] = { link = "@lsp.type.class" },
             ["@lsp.typemod.class.builtin.python"] = { italic = true, fg = palette.normal },
         },
         treesitter = {
             ["@module.python"] = {},
             ["@type.builtin.python"] = { link = "@constant" },
-            ["@variable.member.python"] = { fg = palette.normal },
+            ["@variable.member.python"] = { link = "@variable.member" },
         },
     },
 
     ruby = {
         treesitter = {
-            ["@label.ruby"] = { fg = palette.normal },
+            ["@label.ruby"] = { link = "Normal" },
             ["@string.special.symbol.ruby"] = { link = "@constant" },
         },
     },
@@ -814,13 +814,13 @@ M.all_highlights = {
     vimdoc = {
         treesitter = {
             ["@label.vimdoc"] = { link = "@keyword" },
-            ["@variable.parameter.vimdoc"] = { fg = palette.normal },
+            ["@variable.parameter.vimdoc"] = { link = "@variable.parameter" },
         },
     },
 
     yaml = {
         treesitter = {
-            ["@boolean.yaml"] = { fg = palette.ansi.blue, bold = true },
+            ["@boolean.yaml"] = { link = "Boolean" },
             ["@property.yaml"] = { link = "@tag" },
         },
     },
