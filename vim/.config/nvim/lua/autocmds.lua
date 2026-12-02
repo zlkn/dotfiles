@@ -93,21 +93,30 @@ autocmd("BufReadPost", {
 --     end,
 -- })
 
--- Create an autocommand to show diagnostics in virtual lines
-vim.api.nvim_create_autocmd("CursorHold", {
+-- Show diagnostics in virtual lines only after cursor pause
+local diag_shown = false
+local diag_group = augroup("diagnostic_virtual_lines")
+
+autocmd("CursorHold", {
+    group = diag_group,
     callback = function()
-        vim.diagnostic.config({
-            virtual_lines = { current_line = true },
-            virtual_text = false, -- Optional: Disable standard virtual text to avoid clutter
-        })
+        if diag_shown then
+            return
+        end
+        local lnum = vim.api.nvim_win_get_cursor(0)[1] - 1
+        if #vim.diagnostic.get(0, { lnum = lnum }) > 0 then
+            vim.diagnostic.config({ virtual_lines = { current_line = true } })
+            diag_shown = true
+        end
     end,
 })
 
--- Optional: Clear or reset when the cursor moves again
-vim.api.nvim_create_autocmd("CursorMoved", {
+autocmd({ "CursorMoved", "InsertEnter", "BufLeave" }, {
+    group = diag_group,
     callback = function()
-        vim.diagnostic.config({
-            virtual_lines = false,
-        })
+        if diag_shown then
+            vim.diagnostic.config({ virtual_lines = false })
+            diag_shown = false
+        end
     end,
 })

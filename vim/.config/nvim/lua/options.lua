@@ -38,19 +38,6 @@ vim.o.completeopt = "menuone,noselect,fuzzy,nosort" -- Customize completions
 vim.o.virtualedit = "block"                         -- Allow going past the end of line in visual block mode
 vim.o.formatoptions = "qjl1"                        -- Don't autoformat comments
 
--- -- stolen from tjdevries
--- vim.o.formatoptions = {
---     - "a" -- Auto formatting is BAD.
---     - "t" -- Don't auto format my code. I got linters for that.
---     + "c" -- In general, I like it when comments respect textwidth
---     + "q" -- Allow formatting comments w/ gq
---     - "o" -- O and o, don't continue comments
---     - "r" -- But do continue when pressing enter.
---     + "n" -- Indent past the formatlistpat, not underneath it.
---     + "j" -- Auto-remove comments if possible.
---     - "2" -- I'm not in gradeschool anymore
---     }
-
 vim.opt.guicursor = {
     "n-v-c:block-Cursor/lCursor-blinkwait6000-blinkon800-blinkoff200",
     "i-ci:ver25-Cursor/lCursor-blinkwait6000-blinkon800-blinkoff200",
@@ -66,6 +53,7 @@ vim.g.symbols = {
 
 vim.diagnostic.config({
     virtual_lines = false,
+    virtual_text = false,
     underline = false,
     float = {
         -- UI.
@@ -91,12 +79,7 @@ vim.opt.list = true
 
 -- Configure the characters used for tabs and leading spaces
 vim.opt.listchars:append({
-    -- For tabs: A pipe followed by a space
     tab = "▏ ",
-
-    -- For spaces: A pipe followed by spaces.
-    -- NOTE: Adjust the spaces after the pipe to match your indent size!
-    -- e.g., "▏ " for an indent of 2, or "▏   " for an indent of 4.
     leadmultispace = "▏   ",
     trail = "·",
 })
