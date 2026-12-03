@@ -24,10 +24,19 @@ MiniMisc.safely("now", function()
         require("nvim-treesitter").install(missing)
     end
 
-    -- Automatically attach Neovim's built-in treesitter highlighting
+    -- 1 MB max filesize limit for treesitter
+    local max_filesize = 1024 * 1024
+
     vim.api.nvim_create_autocmd("FileType", {
         group = vim.api.nvim_create_augroup("TreesitterStart", { clear = true }),
         callback = function(args)
+            local fname = vim.api.nvim_buf_get_name(args.buf)
+            if fname ~= "" then
+                local ok, stats = pcall((vim.uv or vim.loop).fs_stat, fname)
+                if ok and stats and stats.size > max_filesize then
+                    return
+                end
+            end
             pcall(vim.treesitter.start, args.buf)
         end,
     })
