@@ -1,6 +1,15 @@
 vim.filetype.add({
+    filename = {
+        ["Debfile"] = "debfile",
+    },
+    extension = {
+        Debfile = "debfile",
+        service = "systemd",
+    },
     pattern = {
         [".*/templates/.*%.ya?ml"] = "helm",
+        [".*/templates/.*%.tpl"] = "helm",
+        ["helmfile.*%.ya?ml"] = "helm",
         -- snitched https://github.com/mfussenegger/nvim-ansible/blob/main/ftdetect/ansible.lua
         [".*/defaults/.*%.ya?ml"] = "yaml.ansible",
         [".*/host_vars/.*%.ya?ml"] = "yaml.ansible",
@@ -12,21 +21,5 @@ vim.filetype.add({
         [".*/roles/.*/handlers/.*%.ya?ml"] = "yaml.ansible",
         [".*/tasks/.*%.ya?ml"] = "yaml.ansible",
         [".*/molecule/.*%.ya?ml"] = "yaml.ansible",
-        [".*.service"] = "systemd",
     },
-})
-
-vim.filetype.add({
-    pattern = {
-        ["Debfile"] = "debfile",
-        ["*.Debfile"] = "debfile",
-    },
-})
-
-vim.filetype.add({
-    pattern = {
-        ['.*/templates/.*%.yaml'] = 'helm',
-        ['.*/templates/.*%.tpl'] = 'helm',
-        ['helmfile.*%.yaml'] = 'helm',
-      },
 })
