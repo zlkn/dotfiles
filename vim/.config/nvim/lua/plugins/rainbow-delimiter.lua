@@ -1,7 +1,6 @@
 vim.pack.add({ "https://github.com/HiPhish/rainbow-delimiters.nvim" })
 MiniMisc.safely("later", function()
     local suite_rainbow = {
-        "RainbowDelimiterBlack",
         "RainbowDelimiterRed",
         "RainbowDelimiterYellow",
         "RainbowDelimiterBlue",
@@ -11,6 +10,7 @@ MiniMisc.safely("later", function()
         "RainbowDelimiterCyan",
     }
 
+    -- Enable rainbow delimeters on demand
     vim.g.rainbow_delimiters_enabled = false
 
     require("rainbow-delimiters.setup").setup({
@@ -21,10 +21,9 @@ MiniMisc.safely("later", function()
     })
 
     local toggle_rainbow_delimiter = function()
-        vim.g.rainbow_delimiters_enabled = not vim.g.rainbow_delimiters_enabled
-        require("rainbow-delimiters").toggle(0)
-        print((vim.g.rainbow_delimiters_enabled and "Enable" or "Disable") .. " rainbow delimiters")
+        local rd = require("rainbow-delimiters")
+        rd.toggle(0)
+        vim.notify((rd.is_enabled(0) and "Enable" or "Disable") .. " rainbow delimiters")
     end
-    -- Toogle rainbow_delimiters
-    vim.keymap.set("n", "<leader>tr", toggle_rainbow_delimiter, { desc = "toggle rainbow delimiters" })
+    vim.keymap.set("n", "<leader>tr", toggle_rainbow_delimiter, { desc = "Toggle rainbow delimiters" })
 end)
