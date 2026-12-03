@@ -1,4 +1,3 @@
-MiniMisc.safely("now", function()
-    local extra = require("mini.extra")
-    extra.setup()
+MiniMisc.safely("later", function()
+    require("mini.extra").setup()
 end)
