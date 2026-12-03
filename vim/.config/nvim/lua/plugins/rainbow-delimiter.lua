@@ -1,5 +1,5 @@
 vim.pack.add({ "https://github.com/HiPhish/rainbow-delimiters.nvim" })
-MiniMisc.safely("now", function()
+MiniMisc.safely("later", function()
     local suite_rainbow = {
         "RainbowDelimiterBlack",
         "RainbowDelimiterRed",
@@ -11,14 +11,14 @@ MiniMisc.safely("now", function()
         "RainbowDelimiterCyan",
     }
 
+    vim.g.rainbow_delimiters_enabled = false
+
     require("rainbow-delimiters.setup").setup({
         highlight = suite_rainbow,
         condition = function()
             return false
         end,
     })
-    -- vim.g.rainbow_delimiters = { highlight = suite_rainbow }
-    vim.g.rainbow_delimiters_enabled = false
 
     local toggle_rainbow_delimiter = function()
         vim.g.rainbow_delimiters_enabled = not vim.g.rainbow_delimiters_enabled

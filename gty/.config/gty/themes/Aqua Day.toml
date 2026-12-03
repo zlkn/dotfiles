@@ -1,12 +1,12 @@
 # !!! Generated do not edit manually !!!
 background = "#ebebeb"
-foreground = "#4a4a4a"
+foreground = "#544c46"
 selection = "#d1d1d1"
 cursor = "#15609f"
 
 ansi = [
   "#d7d0c7", "#a53467", "#1e763c", "#895026",
-  "#2b5a8f", "#794091", "#007474", "#4a4a4a",
+  "#2b5a8f", "#794091", "#007474", "#544c46",
 ]
 
 bright = [

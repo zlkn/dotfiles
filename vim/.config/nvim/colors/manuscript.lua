@@ -600,7 +600,7 @@ M.all_highlights = {
             ["@markup.list.unchecked"] = { link = "@markup.list" },
             ["@markup.raw"] = { italic = true, fg = palette.normal },
 
-            -- ["@punctuation.bracket"] = { fg = palette.normal },
+            -- ["@punctuation.bracket"] = { fg = palette.brights.black },
             ["@string.special.symbol"] = { link = "@constant" },
 
             ["@tag.attribute"] = { link = "@variable.member" },

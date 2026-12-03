@@ -1,3 +1,5 @@
+_G.none = "NONE"
+
 vim.g.mapleader = " "
 
 vim.o.mouse = "a" -- Enable mouse support
@@ -8,7 +10,7 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
 -- Don't spawn trash on fs
-vim.o.undofile = true     -- Enable persistent undo (see also `:h undodir`)
+vim.o.undofile = false    -- Enable persistent undo (see also `:h undodir`)
 vim.o.backup = false      -- Don't store backup while overwriting the file
 vim.o.writebackup = false -- Don't store backup while overwriting the file
 
@@ -54,9 +56,8 @@ vim.diagnostic.config({
     virtual_text = false,
     underline = false,
     float = {
-        -- UI.
         header = false,
-        border = "single",
+        border = "rounded",
         focusable = true,
     },
 

@@ -1,3 +1,5 @@
+M = {}
+
 MiniMisc.safely("later", function()
     require("mini.pick").setup({
         window = {
@@ -16,10 +18,11 @@ MiniMisc.safely("later", function()
             end,
         },
     })
-    MiniPick.registry.yaml_keytrail = M.yaml_keytrail
 
     local map = vim.keymap.set
     local registry = MiniPick.registry
+
+    registry.yaml_keytrail = M.yaml_keytrail
 
     map("n", "<leader><leader>", registry.files, { desc = "Files in rootdir" })
     map("n", "<leader>/", registry.grep_live, { desc = "Live grep" })
@@ -40,15 +43,15 @@ MiniMisc.safely("later", function()
 
     map("n", "<leader>*", function()
         local word = vim.fn.expand('<cword>')
-          if word == '' then return end
+        if word == '' then return end
 
-          -- Defers query setting until after the picker window opens
-          vim.schedule(function()
+        -- Defers query setting until after the picker window opens
+        vim.schedule(function()
             MiniPick.set_picker_query(vim.split(word, ''))
-          end)
+        end)
 
-          MiniPick.builtin.grep_live()
-    end, {desc = "Live grep word under cursor"})
+        MiniPick.builtin.grep_live()
+    end, { desc = "Live grep word under cursor" })
 
     map("n", "<leader>py", ":Pick yaml_keytrail<CR>", { desc = "Fzf over yaml file" })
 
@@ -57,7 +60,6 @@ MiniMisc.safely("later", function()
     end, { desc = "Merge conflicts" })
 end)
 
-M = {}
 
 -- Jump to a given row:col in buf_id, in the window that triggered the picker
 M.yaml_jump_to_node = function(buf_id, path)

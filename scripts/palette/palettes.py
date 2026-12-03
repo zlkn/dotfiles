@@ -4,11 +4,11 @@
 type Palette = dict[str, str]
 
 AQUA_DAY: Palette = {
-    "normal": "#4a4a4a",
+    "normal": "#544c46",
     "cursor": "#15609f",
     "background": "#ebebeb",
     # "selection": "#dfdfe1",
-    "selection": "#e1dfdf",
+    "selection": "#cbd9e3",
     "ansi_black": "#d7d0c7",
     "ansi_red": "#a53467",
     "ansi_green": "#1e763c",
@@ -16,7 +16,7 @@ AQUA_DAY: Palette = {
     "ansi_blue": "#2b5a8f",
     "ansi_magenta": "#794091",
     "ansi_cyan": "#007474",
-    "ansi_white": "#4a4a4a",
+    "ansi_white": "#544c46",
     "bright_black": "#5d6976",
     "bright_red": "#a53467",
     "bright_green": "#1e763c",

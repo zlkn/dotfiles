@@ -375,7 +375,7 @@ M.all_highlights = {
             ["@boolean"] = { link = "Boolean" },
             ["@number"] = { link = "Number" },
             ["@number.float"] = { link = "Float" },
-            ["@type"] = { link = "Type", type = bold },
+            ["@type"] = { link = "Type", bold = true },
             ["@attribute"] = { link = "Constant" },
             ["@attribute.builtin"] = { link = "Special" },
             ["@property"] = { link = "@variable.member" },

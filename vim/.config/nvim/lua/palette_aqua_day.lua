@@ -1,10 +1,10 @@
 -- !!! Generated do not edit manually !!!
 local palette = {
     variant = "aquaday",
-    normal = "#4a4a4a",
+    normal = "#544c46",
     cursor = "#15609f",
     background = "#ebebeb",
-    selection = "#e1dfdf",
+    selection = "#cbd9e3",
     ansi = {
         black   = "#d7d0c7",
         red     = "#a53467",
@@ -13,7 +13,7 @@ local palette = {
         blue    = "#2b5a8f",
         magenta = "#794091",
         cyan    = "#007474",
-        white   = "#4a4a4a",
+        white   = "#544c46",
     },
     brights = {
         black   = "#5d6976",
@@ -29,8 +29,7 @@ local palette = {
         bg1        = "#f2f2f2",
         bg2        = "#e7e7e7",
         pencilGray = "#9d9d9d",
-        -- gray0      = "#dfdfe1",
-        gray0      = "#d7d0c7",
+        gray0      = "#dfdfe1",
         gray1      = "#d1d1d1",
         gray2      = "#a1a1a1",
         gray3      = "#57606a",
