@@ -51,16 +51,17 @@ vim.api.nvim_create_user_command("YamlCurrentPosition", function()
 end, {})
 -- vim.cmd([[command! YamlGetAllPaths lua print(require('yaml').get_all_paths()) ]])
 vim.api.nvim_create_user_command("YamlGetAllPaths", function()
-    print(require("yaml").get_all_paths())
+    vim.print(require("yaml").get_all_paths())
 end, {})
 
 vim.api.nvim_create_user_command("YamlSchemas", function()
-    local clients = vim.lsp.get_clients()
-    for _, client in ipairs(clients) do
-        if client.name == "yamlls" then
-            print(vim.inspect(client.config.settings.yaml.schemas))
-        end
+    local client = vim.lsp.get_clients({ bufnr = 0, name = "yamlls" })[1]
+    if not client then
+        vim.notify("No yamlls client attached to current buffer", vim.log.levels.WARN)
+        return
     end
+    local schemas = client.config.settings and client.config.settings.yaml and client.config.settings.yaml.schemas
+    vim.print(schemas or {})
 end, {})
 
 vim.api.nvim_create_user_command("Yaml", function()
