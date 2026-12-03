@@ -1,4 +1,41 @@
-M = {}
+local M = {}
+
+-- Jump to a given row:col in buf_id, in the window that triggered the picker
+M.yaml_jump_to_node = function(buf_id, path)
+    local sr, sc = path:match("^(%d+):(%d+)|")
+    if not sr or not sc then
+        return
+    end
+    local row, col = tonumber(sr), math.max(0, tonumber(sc) - 1) -- col is 0-based
+
+    -- get the window that launched the picker
+    local state = MiniPick.get_picker_state()
+    local win = state and state.windows and state.windows.target
+    if not win or not vim.api.nvim_win_is_valid(win) or vim.api.nvim_win_get_buf(win) ~= buf_id then
+        vim.notify("Target window not showing buffer " .. buf_id, vim.log.levels.ERROR)
+        return
+    end
+
+    -- focus and set cursor there
+    vim.api.nvim_set_current_win(win)
+    vim.api.nvim_win_set_cursor(win, { row, col })
+end
+
+M.yaml_keytrail = function(_, opts)
+    local items = require("yaml").get_all_paths()
+    local buf_id = vim.api.nvim_get_current_buf()
+
+    local source = {
+        name = "YamlKeytrail",
+        items = items,
+        choose = function(item)
+            M.yaml_jump_to_node(buf_id, item)
+        end,
+    }
+
+    opts = vim.tbl_deep_extend("force", { source = source }, opts or {})
+    return MiniPick.start(opts)
+end
 
 MiniMisc.safely("later", function()
     require("mini.pick").setup({
@@ -30,7 +67,9 @@ MiniMisc.safely("later", function()
     map("n", "<leader>pgm", function()
         MiniExtra.pickers.git_files({ scope = "modified" })
     end, { desc = "Git modified files" })
-    map("n", "<leader>pgh", registry.git_hunks, { desc = "Git hunks" })
+    map("n", "<leader>pgh", function()
+        MiniExtra.pickers.git_hunks()
+    end, { desc = "Git hunks" })
     map("n", "<leader>pgc", ":Pick git_commits<CR>", { desc = "Git commits" })
     map("n", "<leader>pr", registry.resume, { desc = "Resume last search" })
     map("n", "<leader>pd", ":Pick diagnostic<CR>", { desc = "Diagnostics" })
@@ -59,46 +98,3 @@ MiniMisc.safely("later", function()
         MiniPick.builtin.grep({ pattern = "^<<<<<<<" })
     end, { desc = "Merge conflicts" })
 end)
-
-
--- Jump to a given row:col in buf_id, in the window that triggered the picker
-M.yaml_jump_to_node = function(buf_id, path)
-    local sr, sc = path:match("^(%d+):(%d+)|")
-    local row, col = tonumber(sr), tonumber(sc) - 1 -- col is 0-based
-
-    -- get the window that launched the picker
-    local state = MiniPick.get_picker_state()
-    local win = state.windows.target
-    if win == nil or vim.api.nvim_win_get_buf(win) ~= buf_id then
-        vim.notify("Target window not showing buffer " .. buf_id, vim.log.levels.ERROR)
-        return
-    end
-
-    -- focus and set cursor there
-    vim.api.nvim_set_current_win(win)
-    vim.api.nvim_win_set_cursor(win, { row, col })
-end
-
-M.yaml_keytrail = function(_, opts)
-    local items = require("yaml").get_all_paths()
-    local buf_id = vim.api.nvim_get_current_buf()
-    table.sort(items)
-
-    local function choose(item)
-        M.yaml_jump_to_node(buf_id, item)
-    end
-
-    local function preview(buf_id, item)
-        return nil
-    end
-
-    local source = {
-        name = "YamlKeytrail",
-        items = items,
-        choose = choose,
-        preview = preview,
-    }
-
-    opts = vim.tbl_deep_extend("force", { source = source }, opts or {})
-    return MiniPick.start(opts)
-end
