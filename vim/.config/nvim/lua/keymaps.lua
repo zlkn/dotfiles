@@ -85,6 +85,10 @@ function CopyRelativePathToClipboard()
 end
 
 map("n", "<leader>cp", CopyRelativePathToClipboard, { desc = "Copy relative path to clipboard" })
+map("n", "<leader>ct", function()
+    MiniTrailspace.trim()
+    MiniTrailspace.trim_last_lines()
+end, { desc = "Trim trailing whitespace" })
 vim.keymap.set('n', '<leader>cd', function()
     local line = vim.api.nvim_win_get_cursor(0)[1] - 1
     local diagnostics = vim.diagnostic.get(0, { lnum = line })
