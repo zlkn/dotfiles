@@ -10,9 +10,9 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
 -- Don't spawn trash on fs
-vim.o.undofile = false    -- Enable persistent undo (see also `:h undodir`)
-vim.o.backup = false      -- Don't store backup while overwriting the file
-vim.o.writebackup = false -- Don't store backup while overwriting the file
+vim.o.undofile = false
+vim.o.backup = false
+vim.o.writebackup = false
 
 -- UI options
 vim.o.number = true
