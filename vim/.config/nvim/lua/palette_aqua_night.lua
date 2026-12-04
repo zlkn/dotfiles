@@ -1,7 +1,7 @@
 -- !!! Generated do not edit manually !!!
 local palette = {
     variant = "aquanight",
-    normal = "#dde2e4",
+    normal = "#c9c8c7",
     cursor = "#6accff",
     background = "#3d3b41",
     selection = "#404446",
@@ -13,7 +13,7 @@ local palette = {
         blue    = "#91c6fe",
         magenta = "#deb1f7",
         cyan    = "#87cece",
-        white   = "#dde2e4",
+        white   = "#c9c8c7",
     },
     brights = {
         black   = "#adb5bf",
