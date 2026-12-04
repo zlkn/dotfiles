@@ -98,7 +98,8 @@ MiniMisc.safely("now", function()
                         "*.Application.yaml",
                         ["https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/argoproj.io/applicationset_v1alpha1.json"] =
                         "*.ApplicationSet.yaml",
-                        ["http://json.schemastore.org/ansible-stable-2.9"] = "roles/tasks/**/*.{yml,yaml}",
+                        ["https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/playbook"] =
+                        "playbooks/**/*.{yml,yaml}",
                         kubernetes = {
                             "*.DaemonSet.yaml",
                             "*.Deployment.yaml",

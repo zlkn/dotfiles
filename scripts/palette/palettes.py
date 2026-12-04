@@ -40,7 +40,7 @@ AQUA_DAY: Palette = {
 }
 
 AQUA_NIGHT: Palette = {
-    "normal": "#c9c8c7",
+    "normal": "#c7c8c9",
     "cursor": "#6accff",
     "background": "#3d3b41",
     "selection": "#404446",
@@ -51,7 +51,7 @@ AQUA_NIGHT: Palette = {
     "ansi_blue": "#91c6fe",
     "ansi_magenta": "#deb1f7",
     "ansi_cyan": "#87cece",
-    "ansi_white": "#c9c8c7",
+    "ansi_white": "#c7c8c9",
     "bright_black": "#adb5bf",
     "bright_red": "#fea9c7",
     "bright_green": "#8ad298",
