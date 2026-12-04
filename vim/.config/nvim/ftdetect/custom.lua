@@ -7,7 +7,11 @@ vim.filetype.add({
         service = "systemd",
     },
     pattern = {
-        [".*/templates/.*%.ya?ml"] = "helm",
+        [".*/templates/.*%.ya?ml"] = function(path)
+            if vim.fs.find("Chart.yaml", { upward = true, path = vim.fs.dirname(path) })[1] then
+                return "helm"
+            end
+        end,
         [".*/templates/.*%.tpl"] = "helm",
         ["helmfile.*%.ya?ml"] = "helm",
         -- snitched https://github.com/mfussenegger/nvim-ansible/blob/main/ftdetect/ansible.lua
