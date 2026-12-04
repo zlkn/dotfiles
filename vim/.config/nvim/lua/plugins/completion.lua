@@ -1,6 +1,3 @@
--- NOTE: `now`, not `later`. `lsp_completion.auto_setup` only installs a BufEnter
--- autocmd and doesn't touch the already-entered buffer, so a `later` setup
--- leaves 'completefunc' unset in the first file opened via `nvim <file>`.
 MiniMisc.safely("now", function()
     local mc = require("mini.completion")
 
