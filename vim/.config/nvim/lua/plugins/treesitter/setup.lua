@@ -32,7 +32,7 @@ MiniMisc.safely("now", function()
         callback = function(args)
             local fname = vim.api.nvim_buf_get_name(args.buf)
             if fname ~= "" then
-                local ok, stats = pcall((vim.uv or vim.loop).fs_stat, fname)
+                local ok, stats = pcall(vim.uv.fs_stat, fname)
                 if ok and stats and stats.size > max_filesize then
                     return
                 end
