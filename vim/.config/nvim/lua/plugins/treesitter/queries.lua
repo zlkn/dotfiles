@@ -1,0 +1,36 @@
+MiniMisc.safely("later", function()
+    local function get_prev_line_lang(source, node)
+        local row = node:start()
+        if row == 0 then
+            return nil
+        end
+        local line
+        if type(source) == "number" then
+            line = vim.api.nvim_buf_get_lines(source, row - 1, row, false)[1]
+        elseif type(source) == "string" then
+            line = vim.split(source, "\n", { plain = true })[row]
+        end
+        return line and line:match("^%s*#%s*language=%s*([%w%p]+)")
+    end
+
+    vim.treesitter.query.add_predicate("has-prev-lang-comment?", function(match, _, source, pred)
+        local nodes = match[pred[2]]
+        local node = type(nodes) == "table" and nodes[1] or nodes
+        if not node then
+            return false
+        end
+        return get_prev_line_lang(source, node) ~= nil
+    end, { force = true })
+
+    vim.treesitter.query.add_directive("set-lang-from-prev-comment!", function(match, _, source, pred, metadata)
+        local nodes = match[pred[2]]
+        local node = type(nodes) == "table" and nodes[1] or nodes
+        if not node then
+            return
+        end
+        local lang = get_prev_line_lang(source, node)
+        if lang then
+            metadata["injection.language"] = lang
+        end
+    end, { force = true })
+end)

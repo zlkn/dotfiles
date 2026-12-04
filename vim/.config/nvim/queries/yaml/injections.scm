@@ -1,7 +1,7 @@
 ; extends
 
 ; Support Idea-style injection: # language=<lang>
-; Uses custom predicate/directive from lua/plugins/nvim-treesitter.lua so comments
+; Uses custom predicate/directive from lua/plugins/treesitter/queries.lua so comments
 ; absorbed by tree-sitter-yaml into a preceding nested block/list still match.
 ((block_mapping_pair
   value: (block_node

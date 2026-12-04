@@ -44,7 +44,7 @@ require("plugins.lualine")
 require("plugins.flash")
 
 -- Syntax highlight
-require("plugins.nvim-treesitter")
+require("plugins.treesitter")
 require("plugins.nvim-treesitter-context")
 
 -- LSP/completion/autoformat/docs
