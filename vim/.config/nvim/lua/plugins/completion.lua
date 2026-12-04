@@ -4,11 +4,36 @@
 MiniMisc.safely("now", function()
     local mc = require("mini.completion")
 
+    local kind_hl = {
+        Function = "@function",
+        Method = "@function.method",
+        Constructor = "@constructor",
+        Keyword = "@keyword",
+        Property = "@property",
+        Field = "@variable.member",
+        Variable = "@variable",
+        Constant = "@constant",
+        Class = "@type",
+        Struct = "@type",
+        Interface = "@type",
+        Enum = "@type",
+        EnumMember = "@constant",
+        Module = "@module",
+        TypeParameter = "@type",
+        Operator = "@operator",
+        Value = "@constant",
+    }
+
     local process_items = function(items, base)
-        return mc.default_process_items(items, base, {
+        local res = mc.default_process_items(items, base, {
             filtersort = "fuzzy",
             kind_priority = { Text = -1, Snippet = 99 },
         })
+        for _, item in ipairs(res) do
+            local kind = vim.lsp.protocol.CompletionItemKind[item.kind]
+            item.kind_hlgroup = kind_hl[kind] or item.kind_hlgroup
+        end
+        return res
     end
 
     -- Stand-in for blink's `path` source: complete filesystem paths when the
@@ -23,8 +48,8 @@ MiniMisc.safely("now", function()
     mc.setup({
         delay = { completion = 100, info = 500, signature = 50 },
         window = {
-            info = { height = 25, width = 80, border = "single" },
-            signature = { height = 25, width = 80, border = "single" },
+            info = { height = 25, width = 80 },
+            signature = { height = 25, width = 80 },
         },
         lsp_completion = { process_items = process_items },
         fallback_action = fallback_action,
