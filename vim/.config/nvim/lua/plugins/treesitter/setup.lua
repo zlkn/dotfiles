@@ -2,7 +2,7 @@ vim.pack.add({
     { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 })
 
-MiniMisc.safely("later", function()
+MiniMisc.safely("now", function()
     require("nvim-treesitter").setup({})
 
     local parsers = {
