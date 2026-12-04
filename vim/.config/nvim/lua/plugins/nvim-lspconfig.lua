@@ -66,6 +66,13 @@ MiniMisc.safely("now", function()
         },
         yamlls = {
             filetypes = { "yaml", "yml", "yaml.docker-compose", "yaml.ansible" },
+            before_init = function(_, config)
+                config.settings.yaml.schemas = vim.tbl_deep_extend(
+                    "force",
+                    require("schemastore").yaml.schemas(),
+                    config.settings.yaml.schemas or {}
+                )
+            end,
             settings = {
                 redhat = { telemetry = { enabled = false } },
                 yaml = {
@@ -83,7 +90,7 @@ MiniMisc.safely("now", function()
                         -- Avoid TypeError: Cannot read properties of undefined (reading 'length')
                         url = "",
                     },
-                    schemas = vim.tbl_deep_extend("force", require("schemastore").yaml.schemas(), {
+                    schemas = {
                         ["https://json.schemastore.org/kustomization.json"] = "kustomization.{yml,yaml}",
                         ["https://raw.githubusercontent.com/docker/compose/master/compose/config/compose_spec.json"] =
                         "docker-compose*.{yml,yaml}",
@@ -115,7 +122,7 @@ MiniMisc.safely("now", function()
                             "*.ClusterRole.yaml",
                             "*.ClusterRoleBinding.yaml",
                         },
-                    }),
+                    },
                 },
             },
         }
