@@ -42,10 +42,6 @@ map("x", ">", ">gv", { noremap = true, silent = true })
 vim.keymap.set("n", "<C-Space>", "van", { remap = true, desc = "Select treesitter node" })
 vim.keymap.set("x", "<C-Space>", "an", { remap = true, desc = "Expand to parent treesitter node" })
 
--- somewhere in your init.lua or a helper module:
-
--- Create a Vim command
--- vim.cmd([[command! YamlCurrentPosition lua print(require('yaml').get_treesitter_path('yaml')) ]])
 vim.api.nvim_create_user_command("YamlCurrentPosition", function()
     print(require("yaml").get_treesitter_path("yaml"))
 end, {})
