@@ -6,9 +6,11 @@ local autocmd = vim.api.nvim_create_autocmd
 
 -- Resize windows if the Vim window got resized
 autocmd("VimResized", {
-    group = vim.api.nvim_create_augroup("RescaleOnResize", { clear = true }),
+    group = augroup("resize_splits"),
     callback = function()
+        local current_tab = vim.fn.tabpagenr()
         vim.cmd("tabdo wincmd =")
+        vim.cmd("tabnext " .. current_tab)
     end,
 })
 
