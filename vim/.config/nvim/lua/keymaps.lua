@@ -28,12 +28,12 @@ map("n", "<leader>qa", ":qa!<CR>", { desc = "Exit nvim without saving", noremap 
 map("n", "<leader>wq", ":wq<CR>", { desc = "Save and Exit", noremap = true, silent = true })
 map("n", "<leader>ww", ":w<CR>", { desc = "Save and Format", noremap = true, silent = false })
 
-map("n", "[d", function()
-    vim.diagnostic.jump({ count = -1, float = false })
-end)
-map("n", "]d", function()
-    vim.diagnostic.jump({ count = 1, float = false })
-end)
+-- map("n", "[d", function()
+--     vim.diagnostic.jump({ count = -1, float = false })
+-- end)
+-- map("n", "]d", function()
+--     vim.diagnostic.jump({ count = 1, float = false })
+-- end)
 
 -- make < > shifts keep selection
 map("x", "<", "<gv", { noremap = true, silent = true })
@@ -68,7 +68,7 @@ vim.api.nvim_create_user_command("Yaml", function()
     require("yaml").yaml_get_json_schema()
 end, {})
 
-function CopyRelativePathToClipboard()
+local function CopyRelativePathToClipboard()
     local filepath = vim.api.nvim_buf_get_name(0)
     if filepath == "" then
         vim.notify("No file loaded", vim.log.levels.WARN)
