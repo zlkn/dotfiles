@@ -25,7 +25,7 @@ end
 
 local function keytrail_in_yaml()
     return function()
-        local ft = vim.bo.filetype
+        local ft = vim.treesitter.language.get_lang(vim.bo.filetype)
         if ft ~= "yaml" and ft ~= "json" then
             return ""
         end

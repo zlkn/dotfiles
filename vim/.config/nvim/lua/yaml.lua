@@ -76,7 +76,7 @@ end
 ---Get all possible paths in the current document
 ---@return table paths Array of paths
 function M.get_all_paths()
-    local ft = vim.bo.filetype
+    local ft = vim.treesitter.language.get_lang(vim.bo.filetype)
     local ok_parser, parser = pcall(vim.treesitter.get_parser, 0, ft)
     if not ok_parser or not parser then
         return {}
