@@ -149,7 +149,7 @@ M.all_highlights = {
             Repeat = { link = "Conditional" },
             Label = { link = "Conditional" },
             Operator = { fg = palette.normal },
-            Keyword = { fg = palette.ansi.white, bold = true },
+            Keyword = { fg = palette.brights.white },
             Exception = { link = "Keyword" },
 
             PreProc = { fg = palette.ansi.white, bold = true },

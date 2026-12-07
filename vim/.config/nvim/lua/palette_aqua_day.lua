@@ -1,7 +1,7 @@
 -- !!! Generated do not edit manually !!!
 local palette = {
     variant = "aquaday",
-    normal = "#544f4c",
+    normal = "#594f47",
     cursor = "#15609f",
     background = "#ebebeb",
     selection = "#dfdfe1",
@@ -13,7 +13,7 @@ local palette = {
         blue    = "#2b5a8f",
         magenta = "#794091",
         cyan    = "#007474",
-        white   = "#544f4c",
+        white   = "#594f47",
     },
     brights = {
         black   = "#5d6976",
@@ -23,7 +23,7 @@ local palette = {
         blue    = "#2b5a8f",
         magenta = "#794091",
         cyan    = "#007474",
-        white   = "#00475a",
+        white   = "#2d4352",
     },
     extra = {
         bg1        = "#f2f2f2",
