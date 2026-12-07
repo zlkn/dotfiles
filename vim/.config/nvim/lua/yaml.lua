@@ -10,7 +10,8 @@ local function clean_key(key)
 end
 
 function M.get_treesitter_path(ft)
-    local ok_parser, parser = pcall(vim.treesitter.get_parser, 0, ft)
+    local lang = ft or vim.treesitter.language.get_lang(vim.bo.filetype)
+    local ok_parser, parser = pcall(vim.treesitter.get_parser, 0, lang)
     if not ok_parser or not parser then
         return nil
     end
@@ -39,30 +40,41 @@ function M.get_treesitter_path(ft)
         local type = node:type()
 
         -- Handle both YAML and JSON object properties
-        if type == "block_mapping_pair" or type == "flow_mapping_pair" or type == "pair" then
+        if type == "block_mapping_pair" or type == "flow_mapping_pair" or type == "flow_pair" or type == "pair" then
             local key_node = node:field("key")[1]
             if key_node then
                 local key = clean_key(vim.treesitter.get_node_text(key_node, 0))
                 table.insert(path, 1, key)
             end
-            -- Handle both YAML and JSON array items
-        elseif type == "block_sequence_item" or type == "flow_sequence_item" or type == "array" then
-            local parent = node:parent()
-            if parent then
-                local index = 0
-                for child in parent:iter_children() do
-                    if child == node then
-                        break
-                    end
-                    if child:type() == type then
-                        index = index + 1
-                    end
-                end
-                table.insert(path, 1, "[" .. index .. "]") -- Format array index with brackets
-            end
         end
 
-        node = node:parent()
+        -- Handle both YAML and JSON array items
+        local parent = node:parent()
+        if type == "block_sequence_item" and parent then
+            local index = 0
+            for child in parent:iter_children() do
+                if child == node then
+                    break
+                end
+                if child:type() == type then
+                    index = index + 1
+                end
+            end
+            table.insert(path, 1, "[" .. index .. "]")
+        elseif parent and (parent:type() == "array" or parent:type() == "flow_sequence") and node:named() and type ~= "comment" then
+            local index = 0
+            for child in parent:iter_children() do
+                if child == node then
+                    break
+                end
+                if child:named() and child:type() ~= "comment" then
+                    index = index + 1
+                end
+            end
+            table.insert(path, 1, "[" .. index .. "]")
+        end
+
+        node = parent
     end
 
     if #path == 0 then
@@ -70,13 +82,13 @@ function M.get_treesitter_path(ft)
     end
 
     -- Join path segments with a beautiful delimiter
-    return table.concat(path, ".")
+    return table.concat(path, delimiter)
 end
 
 ---Get all possible paths in the current document
 ---@return table paths Array of paths
 function M.get_all_paths()
-    local ft = vim.bo.filetype
+    local ft = vim.treesitter.language.get_lang(vim.bo.filetype)
     local ok_parser, parser = pcall(vim.treesitter.get_parser, 0, ft)
     if not ok_parser or not parser then
         return {}
@@ -102,46 +114,45 @@ function M.get_all_paths()
     local function traverse_node(node, current_path)
         local type = node:type()
 
-        -- Handle YAML document structure
-        if ft == "yaml" then
-            if type == "stream" or type == "document" or type == "block_node" then
-                for child in node:iter_children() do
-                    traverse_node(child, current_path)
-                end
-                return
+        -- Handle YAML and JSON container nodes
+        if
+            type == "stream"
+            or type == "document"
+            or type == "program"
+            or type == "block_node"
+            or type == "flow_node"
+            or type == "object"
+            or type == "block_mapping"
+            or type == "flow_mapping"
+            or type == "block_sequence"
+        then
+            for child in node:iter_children() do
+                traverse_node(child, current_path)
             end
+            return
         end
 
-        -- Handle JSON structure
-        if ft == "json" then
-            if type == "program" or type == "document" or type == "object" then
-                for child in node:iter_children() do
-                    traverse_node(child, current_path)
+        -- Handle JSON arrays and YAML flow sequences
+        if type == "array" or type == "flow_sequence" then
+            local index = 0
+            for child in node:iter_children() do
+                if child:named() and child:type() ~= "comment" then
+                    local sr, sc = child:range()
+                    local new_path = current_path .. "[" .. index .. "]"
+                    table.insert(paths, add_position(sr, sc, new_path))
+                    traverse_node(child, new_path)
+                    index = index + 1
                 end
-                return
             end
-
-            if type == "array" then
-                local index = 0
-                for child in node:iter_children() do
-                    if child:type() == "array_element" then
-                        local sr, sc, _, _ = node:range()
-                        local new_path = current_path .. "[" .. index .. "]"
-                        table.insert(paths, add_position(sr, sc, new_path))
-                        traverse_node(child, new_path)
-                        index = index + 1
-                    end
-                end
-                return
-            end
+            return
         end
 
         -- Handle object properties
-        if type == "pair" or type == "block_mapping_pair" or type == "flow_mapping_pair" then
+        if type == "pair" or type == "block_mapping_pair" or type == "flow_mapping_pair" or type == "flow_pair" then
             local key_node = node:field("key")[1]
             if key_node then
                 local key = clean_key(vim.treesitter.get_node_text(key_node, 0))
-                local sr, sc, _, _ = node:range()
+                local sr, sc = node:range()
                 local new_path = current_path .. (current_path ~= "" and delimiter or "") .. key
                 table.insert(paths, add_position(sr, sc, new_path))
 
@@ -151,8 +162,8 @@ function M.get_all_paths()
                     traverse_node(value_node, new_path)
                 end
             end
-            -- Handle array items
-        elseif type == "block_sequence_item" or type == "flow_sequence_item" then
+        -- Handle YAML block sequence items
+        elseif type == "block_sequence_item" then
             local parent = node:parent()
             if parent then
                 local index = 0
@@ -164,7 +175,7 @@ function M.get_all_paths()
                         index = index + 1
                     end
                 end
-                local sr, sc, _, _ = node:range()
+                local sr, sc = node:range()
                 local new_path = current_path .. "[" .. index .. "]"
                 table.insert(paths, add_position(sr, sc, new_path))
 
@@ -172,11 +183,6 @@ function M.get_all_paths()
                 for child in node:iter_children() do
                     traverse_node(child, new_path)
                 end
-            end
-            -- Handle block mappings and sequences
-        elseif type == "block_mapping" or type == "flow_mapping" or type == "block_sequence" or type == "flow_sequence" then
-            for child in node:iter_children() do
-                traverse_node(child, current_path)
             end
         end
     end
@@ -187,21 +193,26 @@ function M.get_all_paths()
 end
 
 M.yaml_get_json_schema = function()
+    local client = vim.lsp.get_clients({ bufnr = 0, name = "yamlls" })[1]
+    if not client then
+        vim.notify("No yamlls client attached", vim.log.levels.WARN)
+        return
+    end
+
     local uri = vim.uri_from_bufnr(0)
-    vim.lsp.buf_request(0, "yaml/get/jsonSchema", uri, function(err, schemas)
+    client:request("yaml/get/jsonSchema", uri, function(err, schemas)
         if err then
             vim.notify("Error fetching schemas: " .. err.message, vim.log.levels.ERROR)
-            return false
+            return
         end
         if not schemas or vim.tbl_isempty(schemas) then
             vim.notify("No schemas in use for this document", vim.log.levels.INFO)
-            return false
+            return
         end
         for _, s in ipairs(schemas) do
             vim.notify(string.format("Schema: %s (%s)", s.uri, s.name or "no name"), vim.log.levels.INFO)
         end
-        return true
-    end)
+    end, 0)
 end
 
 return M
