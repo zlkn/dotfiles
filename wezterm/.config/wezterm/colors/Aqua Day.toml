@@ -3,17 +3,17 @@
 name = "Aqua Day"
 
 [colors]
-foreground = "#594f47"
+foreground = "#4d4138"
 background = "#ebebeb"
 
-cursor_fg = "#594f47"
+cursor_fg = "#4d4138"
 cursor_bg = "#15609f"
 cursor_border = "#334957"
 
-selection_fg = "#594f47"
+selection_fg = "#4d4138"
 selection_bg = "#d1d1d1"
 
-scrollbar_thumb = "#594f47"
+scrollbar_thumb = "#4d4138"
 split = "#dfdfe1"
 
 # Before 16 colors, there were 8 colors: black, red, green, yellow, blue,
@@ -26,7 +26,7 @@ ansi = [
     "#2b5a8f",
     "#794091",
     "#007474",
-    "#594f47",
+    "#4d4138",
 ]
 brights = [
     "#5d6976",
@@ -56,8 +56,8 @@ inactive_tab_edge = "#ebebeb"
 
 [colors.tab_bar.active_tab]
 bg_color = "#ebebeb"
-fg_color = "#594f47"
+fg_color = "#4d4138"
 
 [colors.tab_bar.inactive_tab]
 bg_color = "#ebebeb"
-fg_color = "#594f47"
+fg_color = "#4d4138"
