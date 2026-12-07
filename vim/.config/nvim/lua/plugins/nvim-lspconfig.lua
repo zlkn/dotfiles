@@ -28,7 +28,7 @@ MiniMisc.safely("now", function()
             on_init = function(client)
                 if client.workspace_folders then
                     local path = client.workspace_folders[1].name
-                    if vim.uv.fs_realpath(path) ~= vim.uv.fs_realpath(vim.fn.stdpath("config")) and vim.uv.fs_stat(path .. "/.luarc.json") then
+                    if vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc") then
                         return
                     end
                 end
@@ -41,7 +41,7 @@ MiniMisc.safely("now", function()
                     },
                     -- Make the server aware of Neovim runtime files
                     workspace = {
-                        checkThirdParty = true,
+                        checkThirdParty = false,
                         library = {
                             vim.env.VIMRUNTIME,
                             -- Depending on the usage, you might want to add additional paths here.
@@ -57,15 +57,19 @@ MiniMisc.safely("now", function()
             settings = {
                 Lua = {
                     hint = { enable = true },
-                    diagnostics = {
-                        globals = { "vim", "MiniMisc", "MiniPick", "MiniFiles", "none", "MiniExtra" },
-                    },
                 },
             },
 
         },
         yamlls = {
             filetypes = { "yaml", "yml", "yaml.docker-compose", "yaml.ansible" },
+            before_init = function(_, config)
+                config.settings.yaml.schemas = vim.tbl_deep_extend(
+                    "force",
+                    require("schemastore").yaml.schemas(),
+                    config.settings.yaml.schemas or {}
+                )
+            end,
             settings = {
                 redhat = { telemetry = { enabled = false } },
                 yaml = {
@@ -83,7 +87,7 @@ MiniMisc.safely("now", function()
                         -- Avoid TypeError: Cannot read properties of undefined (reading 'length')
                         url = "",
                     },
-                    schemas = vim.tbl_deep_extend("force", require("schemastore").yaml.schemas(), {
+                    schemas = {
                         ["https://json.schemastore.org/kustomization.json"] = "kustomization.{yml,yaml}",
                         ["https://raw.githubusercontent.com/docker/compose/master/compose/config/compose_spec.json"] =
                         "docker-compose*.{yml,yaml}",
@@ -91,7 +95,8 @@ MiniMisc.safely("now", function()
                         "*.Application.yaml",
                         ["https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/argoproj.io/applicationset_v1alpha1.json"] =
                         "*.ApplicationSet.yaml",
-                        ["http://json.schemastore.org/ansible-stable-2.9"] = "roles/tasks/**/*.{yml,yaml}",
+                        ["https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/playbook"] =
+                        "playbooks/**/*.{yml,yaml}",
                         kubernetes = {
                             "*.DaemonSet.yaml",
                             "*.Deployment.yaml",
@@ -115,7 +120,7 @@ MiniMisc.safely("now", function()
                             "*.ClusterRole.yaml",
                             "*.ClusterRoleBinding.yaml",
                         },
-                    }),
+                    },
                 },
             },
         }
