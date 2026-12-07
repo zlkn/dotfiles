@@ -1,4 +1,4 @@
-MiniMisc.safely("later", function()
+MiniMisc.safely("now", function()
     local function get_prev_line_lang(source, node)
         local row = node:start()
         if row == 0 then

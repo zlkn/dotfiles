@@ -1,2 +1,2 @@
-require("plugins.treesitter.queries")
 require("plugins.treesitter.setup")
+require("plugins.treesitter.queries")
