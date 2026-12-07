@@ -28,12 +28,12 @@ map("n", "<leader>qa", ":qa!<CR>", { desc = "Exit nvim without saving", noremap 
 map("n", "<leader>wq", ":wq<CR>", { desc = "Save and Exit", noremap = true, silent = true })
 map("n", "<leader>ww", ":w<CR>", { desc = "Save and Format", noremap = true, silent = false })
 
-map("n", "[d", function()
-    vim.diagnostic.jump({ count = -1, float = false })
-end)
-map("n", "]d", function()
-    vim.diagnostic.jump({ count = 1, float = false })
-end)
+-- map("n", "[d", function()
+--     vim.diagnostic.jump({ count = -1, float = false })
+-- end)
+-- map("n", "]d", function()
+--     vim.diagnostic.jump({ count = 1, float = false })
+-- end)
 
 -- make < > shifts keep selection
 map("x", "<", "<gv", { noremap = true, silent = true })
@@ -42,32 +42,29 @@ map("x", ">", ">gv", { noremap = true, silent = true })
 vim.keymap.set("n", "<C-Space>", "van", { remap = true, desc = "Select treesitter node" })
 vim.keymap.set("x", "<C-Space>", "an", { remap = true, desc = "Expand to parent treesitter node" })
 
--- somewhere in your init.lua or a helper module:
-
--- Create a Vim command
--- vim.cmd([[command! YamlCurrentPosition lua print(require('yaml').get_treesitter_path('yaml')) ]])
 vim.api.nvim_create_user_command("YamlCurrentPosition", function()
-    print(require("yaml").get_treesitter_path("yaml"))
+    print(require("yaml").get_treesitter_path())
 end, {})
 -- vim.cmd([[command! YamlGetAllPaths lua print(require('yaml').get_all_paths()) ]])
 vim.api.nvim_create_user_command("YamlGetAllPaths", function()
-    print(require("yaml").get_all_paths())
+    vim.print(require("yaml").get_all_paths())
 end, {})
 
 vim.api.nvim_create_user_command("YamlSchemas", function()
-    local clients = vim.lsp.get_clients()
-    for _, client in ipairs(clients) do
-        if client.name == "yamlls" then
-            print(vim.inspect(client.config.settings.yaml.schemas))
-        end
+    local client = vim.lsp.get_clients({ bufnr = 0, name = "yamlls" })[1]
+    if not client then
+        vim.notify("No yamlls client attached to current buffer", vim.log.levels.WARN)
+        return
     end
+    local schemas = client.config.settings and client.config.settings.yaml and client.config.settings.yaml.schemas
+    vim.print(schemas or {})
 end, {})
 
 vim.api.nvim_create_user_command("Yaml", function()
     require("yaml").yaml_get_json_schema()
 end, {})
 
-function CopyRelativePathToClipboard()
+local function CopyRelativePathToClipboard()
     local filepath = vim.api.nvim_buf_get_name(0)
     if filepath == "" then
         vim.notify("No file loaded", vim.log.levels.WARN)
@@ -84,6 +81,10 @@ function CopyRelativePathToClipboard()
 end
 
 map("n", "<leader>cp", CopyRelativePathToClipboard, { desc = "Copy relative path to clipboard" })
+map("n", "<leader>ct", function()
+    MiniTrailspace.trim()
+    MiniTrailspace.trim_last_lines()
+end, { desc = "Trim trailing whitespace" })
 vim.keymap.set('n', '<leader>cd', function()
     local line = vim.api.nvim_win_get_cursor(0)[1] - 1
     local diagnostics = vim.diagnostic.get(0, { lnum = line })
