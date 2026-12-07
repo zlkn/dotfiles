@@ -1,5 +1,6 @@
 vim.cmd("highlight clear")
-if vim.fn.exists("syntax_on") then
+-- if vim.fn.exists("syntax_on") then
+if vim.g.syntax_on then
     vim.cmd("syntax reset")
 end
 vim.g.colors_name = "manuscript"
@@ -148,7 +149,7 @@ M.all_highlights = {
             Repeat = { link = "Conditional" },
             Label = { link = "Conditional" },
             Operator = { fg = palette.normal },
-            Keyword = { fg = palette.ansi.white, bold = true },
+            Keyword = { fg = palette.brights.white },
             Exception = { link = "Keyword" },
 
             PreProc = { fg = palette.ansi.white, bold = true },
@@ -600,7 +601,7 @@ M.all_highlights = {
             ["@markup.list.unchecked"] = { link = "@markup.list" },
             ["@markup.raw"] = { italic = true, fg = palette.normal },
 
-            -- ["@punctuation.bracket"] = { fg = palette.normal },
+            -- ["@punctuation.bracket"] = { fg = palette.brights.black },
             ["@string.special.symbol"] = { link = "@constant" },
 
             ["@tag.attribute"] = { link = "@variable.member" },

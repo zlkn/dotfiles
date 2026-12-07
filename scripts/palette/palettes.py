@@ -4,11 +4,11 @@
 type Palette = dict[str, str]
 
 AQUA_DAY: Palette = {
-    "normal": "#4a4a4a",
+    "normal": "#594f47",
     "cursor": "#15609f",
     "background": "#ebebeb",
-    # "selection": "#dfdfe1",
-    "selection": "#e1dfdf",
+    "selection": "#dfdfe1",
+    # "selection": "#cbd9e3",
     "ansi_black": "#d7d0c7",
     "ansi_red": "#a53467",
     "ansi_green": "#1e763c",
@@ -16,7 +16,7 @@ AQUA_DAY: Palette = {
     "ansi_blue": "#2b5a8f",
     "ansi_magenta": "#794091",
     "ansi_cyan": "#007474",
-    "ansi_white": "#4a4a4a",
+    "ansi_white": "#594f47",
     "bright_black": "#5d6976",
     "bright_red": "#a53467",
     "bright_green": "#1e763c",
@@ -24,8 +24,7 @@ AQUA_DAY: Palette = {
     "bright_blue": "#2b5a8f",
     "bright_magenta": "#794091",
     "bright_cyan": "#007474",
-    # "bright_white": "#01394a",
-    "bright_white": "#00475a",
+    "bright_white": "#334957",
     "extra_bg1": "#f2f2f2",
     "extra_bg2": "#e7e7e7",
     "extra_pencil_gray": "#9d9d9d",
@@ -40,7 +39,7 @@ AQUA_DAY: Palette = {
 }
 
 AQUA_NIGHT: Palette = {
-    "normal": "#dde2e4",
+    "normal": "#c7c8c9",
     "cursor": "#6accff",
     "background": "#3d3b41",
     "selection": "#404446",
@@ -51,7 +50,7 @@ AQUA_NIGHT: Palette = {
     "ansi_blue": "#91c6fe",
     "ansi_magenta": "#deb1f7",
     "ansi_cyan": "#87cece",
-    "ansi_white": "#dde2e4",
+    "ansi_white": "#c7c8c9",
     "bright_black": "#adb5bf",
     "bright_red": "#fea9c7",
     "bright_green": "#8ad298",
