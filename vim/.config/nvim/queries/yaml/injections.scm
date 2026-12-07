@@ -9,7 +9,7 @@
   (#has-prev-lang-comment? @_pair)
   (#set-lang-from-prev-comment! @_pair)
   ; Start parse only after block indicator
-  (#offset! @injection.content 0 1 0 0))
+  (#offset! @injection.content 1 0 0 0))
 
 ((block_mapping_pair
   value: (flow_node
