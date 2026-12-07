@@ -3,17 +3,17 @@
 name = "Aqua Night"
 
 [colors]
-foreground = "#cec6be"
+foreground = "#d6cec5"
 background = "#2c2c2c"
 
-cursor_fg = "#cec6be"
+cursor_fg = "#d6cec5"
 cursor_bg = "#4fa9e8"
-cursor_border = "#c6d7e0"
+cursor_border = "#8db6ca"
 
-selection_fg = "#cec6be"
+selection_fg = "#d6cec5"
 selection_bg = "#454545"
 
-scrollbar_thumb = "#cec6be"
+scrollbar_thumb = "#d6cec5"
 split = "#3b3d40"
 
 # Before 16 colors, there were 8 colors: black, red, green, yellow, blue,
@@ -26,17 +26,17 @@ ansi = [
     "#82addb",
     "#c599d9",
     "#5cbaba",
-    "#cec6be",
+    "#d6cec5",
 ]
 brights = [
-    "#97a3b0",
+    "#8c98a5",
     "#dd8eae",
     "#6ebd89",
     "#d6a374",
     "#82addb",
     "#c599d9",
     "#5cbaba",
-    "#c6d7e0",
+    "#8db6ca",
 ]
 
 copy_mode_active_highlight_bg = { Color = "#6ebd89" }
@@ -56,8 +56,8 @@ inactive_tab_edge = "#2c2c2c"
 
 [colors.tab_bar.active_tab]
 bg_color = "#2c2c2c"
-fg_color = "#cec6be"
+fg_color = "#d6cec5"
 
 [colors.tab_bar.inactive_tab]
 bg_color = "#2c2c2c"
-fg_color = "#cec6be"
+fg_color = "#d6cec5"
