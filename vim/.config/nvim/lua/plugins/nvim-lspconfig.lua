@@ -28,7 +28,7 @@ MiniMisc.safely("now", function()
             on_init = function(client)
                 if client.workspace_folders then
                     local path = client.workspace_folders[1].name
-                    if vim.uv.fs_realpath(path) ~= vim.uv.fs_realpath(vim.fn.stdpath("config")) and vim.uv.fs_stat(path .. "/.luarc.json") then
+                    if vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc") then
                         return
                     end
                 end
@@ -41,7 +41,7 @@ MiniMisc.safely("now", function()
                     },
                     -- Make the server aware of Neovim runtime files
                     workspace = {
-                        checkThirdParty = true,
+                        checkThirdParty = false,
                         library = {
                             vim.env.VIMRUNTIME,
                             -- Depending on the usage, you might want to add additional paths here.
@@ -57,9 +57,6 @@ MiniMisc.safely("now", function()
             settings = {
                 Lua = {
                     hint = { enable = true },
-                    diagnostics = {
-                        globals = { "vim", "MiniMisc", "MiniPick", "MiniFiles", "none", "MiniExtra" },
-                    },
                 },
             },
 
