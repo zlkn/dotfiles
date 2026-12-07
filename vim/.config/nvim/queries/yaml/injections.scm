@@ -1,70 +1,33 @@
 ; extends
 
-; Support Idea-style injection: # language=yaml
-; Injaction for block_scalar queries
-((comment) @injection.language
-  (#gsub! @injection.language "#%s*language=%s*([%w%p]+)%s*" "%1")
-  .
-  (block_mapping_pair
-    value: (block_node
-      (block_scalar) @injection.content
-      ; Start parse only after block indicator
-      (#offset! @injection.content 0 1 0 0))))
-
-((comment) @injection.language
-  (#gsub! @injection.language "#%s*language=%s*([%w%p]+)%s*" "%1")
+; Support Idea-style injection: # language=<lang>
+; Uses custom predicate/directive from lua/plugins/treesitter/queries.lua so comments
+; absorbed by tree-sitter-yaml into a preceding nested block/list still match.
+((block_mapping_pair
   value: (block_node
-    (block_mapping
-      .
-      (block_mapping_pair
-        value: (block_node
-          (block_scalar) @injection.content
-          (#offset! @injection.content 0 1 0 0))))))
+    (block_scalar) @injection.content)) @_pair
+  (#has-prev-lang-comment? @_pair)
+  (#set-lang-from-prev-comment! @_pair)
+  ; Start parse only after block indicator
+  (#offset! @injection.content 0 1 0 0))
 
-; Injection for unquoted string scalsrs
-((comment) @injection.language
-  (#gsub! @injection.language "#%s*language=%s*([%w%p]+)%s*" "%1")
-  .
-  (block_mapping_pair
-    value: (flow_node
-      (plain_scalar
-        (string_scalar) @injection.content))))
+((block_mapping_pair
+  value: (flow_node
+    (plain_scalar
+      (string_scalar) @injection.content))) @_pair
+  (#has-prev-lang-comment? @_pair)
+  (#set-lang-from-prev-comment! @_pair))
 
-((comment) @injection.language
-  (#gsub! @injection.language "#%s*language=%s*([%w%p]+)%s*" "%1")
-  value: (block_node
-    (block_mapping
-      .
-      (block_mapping_pair
-        value: (flow_node
-          (plain_scalar
-            (string_scalar) @injection.content))))))
-
-; Injection for quoted string scalars
-((comment) @injection.language
-  (#gsub! @injection.language "#%s*language=%s*([%w%p]+)%s*" "%1")
-  .
-  (block_mapping_pair
-    value: (flow_node
-      [
-        (double_quote_scalar)
-        (single_quote_scalar)
-      ] @injection.content))
+((block_mapping_pair
+  value: (flow_node
+    [
+      (double_quote_scalar)
+      (single_quote_scalar)
+    ] @injection.content)) @_pair
+  (#has-prev-lang-comment? @_pair)
+  (#set-lang-from-prev-comment! @_pair)
   ; Don't parse last quote as bash sentence
   (#offset! @injection.content 0 1 0 -1))
-
-((comment) @injection.language
-  (#gsub! @injection.language "#%s*language=%s*([%w%p]+)%s*" "%1")
-  value: (block_node
-    (block_mapping
-      .
-      (block_mapping_pair
-        value: (flow_node
-          [
-            (double_quote_scalar)
-            (single_quote_scalar)
-          ] @injection.content
-          (#offset! @injection.content 0 1 0 -1))))))
 
 
 ((block_scalar) @injection.content
