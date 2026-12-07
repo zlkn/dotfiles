@@ -6,9 +6,11 @@ local autocmd = vim.api.nvim_create_autocmd
 
 -- Resize windows if the Vim window got resized
 autocmd("VimResized", {
-    group = vim.api.nvim_create_augroup("RescaleOnResize", { clear = true }),
+    group = augroup("resize_splits"),
     callback = function()
+        local current_tab = vim.fn.tabpagenr()
         vim.cmd("tabdo wincmd =")
+        vim.cmd("tabnext " .. current_tab)
     end,
 })
 
@@ -51,11 +53,16 @@ autocmd({ "BufWritePre" }, {
 })
 
 -- Remember last cursor place
+local cursor_restore_exclude = { gitcommit = true, gitrebase = true }
 autocmd("BufReadPost", {
     group = augroup("global"),
-    callback = function()
-        local mark = vim.api.nvim_buf_get_mark(0, '"')
-        local lcount = vim.api.nvim_buf_line_count(0)
+    callback = function(args)
+        local buf = args.buf
+        if cursor_restore_exclude[vim.bo[buf].filetype] or vim.bo[buf].buftype ~= "" then
+            return
+        end
+        local mark = vim.api.nvim_buf_get_mark(buf, '"')
+        local lcount = vim.api.nvim_buf_line_count(buf)
         if mark[1] > 0 and mark[1] <= lcount then
             pcall(vim.api.nvim_win_set_cursor, 0, mark)
         end
