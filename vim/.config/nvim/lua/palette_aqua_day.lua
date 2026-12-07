@@ -23,7 +23,7 @@ local palette = {
         blue    = "#2b5a8f",
         magenta = "#794091",
         cyan    = "#007474",
-        white   = "#2d4352",
+        white   = "#334957",
     },
     extra = {
         bg1        = "#f2f2f2",
