@@ -1,15 +1,15 @@
 # !!! Generated do not edit manually !!!
-background = "#3d3b41"
-foreground = "#c7c8c9"
-selection = "#494d4f"
-cursor = "#6accff"
+background = "#2c2c2c"
+foreground = "#cec6be"
+selection = "#454545"
+cursor = "#4fa9e8"
 
 ansi = [
-  "#494d4f", "#fea9c7", "#8ad298", "#e7ba80",
-  "#91c6fe", "#deb1f7", "#87cece", "#c7c8c9",
+  "#49433d", "#dd8eae", "#6ebd89", "#d6a374",
+  "#82addb", "#c599d9", "#5cbaba", "#cec6be",
 ]
 
 bright = [
-  "#adb5bf", "#fea9c7", "#8ad298", "#e7ba80",
-  "#91c6fe", "#deb1f7", "#87cece", "#bdf2ff",
+  "#97a3b0", "#dd8eae", "#6ebd89", "#d6a374",
+  "#82addb", "#c599d9", "#5cbaba", "#c6d7e0",
 ]

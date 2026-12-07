@@ -166,7 +166,7 @@ M.all_highlights = {
             -- Special = { fg = palette.normal },
             Special = { fg = palette.brights.black },
             SpecialChar = { link = "Special" },
-            Tag = { fg = palette.normal },
+            Tag = { fg = palette.brights.white },
             Delimiter = { link = "Special" },
             Debug = { link = "Special" },
 

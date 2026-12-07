@@ -3,61 +3,61 @@
 name = "Aqua Night"
 
 [colors]
-foreground = "#c7c8c9"
-background = "#3d3b41"
+foreground = "#cec6be"
+background = "#2c2c2c"
 
-cursor_fg = "#c7c8c9"
-cursor_bg = "#6accff"
-cursor_border = "#bdf2ff"
+cursor_fg = "#cec6be"
+cursor_bg = "#4fa9e8"
+cursor_border = "#c6d7e0"
 
-selection_fg = "#c7c8c9"
-selection_bg = "#494d4f"
+selection_fg = "#cec6be"
+selection_bg = "#454545"
 
-scrollbar_thumb = "#c7c8c9"
-split = "#404446"
+scrollbar_thumb = "#cec6be"
+split = "#3b3d40"
 
 # Before 16 colors, there were 8 colors: black, red, green, yellow, blue,
 # magenta, cyan, and white. The other 8 were added as their bright variants.
 ansi = [
-    "#494d4f",
-    "#fea9c7",
-    "#8ad298",
-    "#e7ba80",
-    "#91c6fe",
-    "#deb1f7",
-    "#87cece",
-    "#c7c8c9",
+    "#49433d",
+    "#dd8eae",
+    "#6ebd89",
+    "#d6a374",
+    "#82addb",
+    "#c599d9",
+    "#5cbaba",
+    "#cec6be",
 ]
 brights = [
-    "#adb5bf",
-    "#fea9c7",
-    "#8ad298",
-    "#e7ba80",
-    "#91c6fe",
-    "#deb1f7",
-    "#87cece",
-    "#bdf2ff",
+    "#97a3b0",
+    "#dd8eae",
+    "#6ebd89",
+    "#d6a374",
+    "#82addb",
+    "#c599d9",
+    "#5cbaba",
+    "#c6d7e0",
 ]
 
-copy_mode_active_highlight_bg = { Color = "#8ad298" }
-copy_mode_active_highlight_fg = { Color = "#35383b" }
-copy_mode_inactive_highlight_bg = { Color = "#8ad298" }
-copy_mode_inactive_highlight_fg = { Color = "#494d4f" }
+copy_mode_active_highlight_bg = { Color = "#6ebd89" }
+copy_mode_active_highlight_fg = { Color = "#242424" }
+copy_mode_inactive_highlight_bg = { Color = "#6ebd89" }
+copy_mode_inactive_highlight_fg = { Color = "#49433d" }
 
-quick_select_label_bg = { Color = "#8ad298" }
-quick_select_label_fg = { Color = "#35383b" }
-quick_select_match_bg = { Color = "#87cece" }
-quick_select_match_fg = { Color = "#494d4f" }
+quick_select_label_bg = { Color = "#6ebd89" }
+quick_select_label_fg = { Color = "#242424" }
+quick_select_match_bg = { Color = "#5cbaba" }
+quick_select_match_fg = { Color = "#49433d" }
 
 # Keep the retro tab bar seamless with the terminal background.
 [colors.tab_bar]
-background = "#3d3b41"
-inactive_tab_edge = "#3d3b41"
+background = "#2c2c2c"
+inactive_tab_edge = "#2c2c2c"
 
 [colors.tab_bar.active_tab]
-bg_color = "#3d3b41"
-fg_color = "#c7c8c9"
+bg_color = "#2c2c2c"
+fg_color = "#cec6be"
 
 [colors.tab_bar.inactive_tab]
-bg_color = "#3d3b41"
-fg_color = "#c7c8c9"
+bg_color = "#2c2c2c"
+fg_color = "#cec6be"
