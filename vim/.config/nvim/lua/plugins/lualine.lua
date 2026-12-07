@@ -25,11 +25,15 @@ end
 
 local function keytrail_in_yaml()
     return function()
-        local ft = vim.bo.filetype
+        local buf = vim.api.nvim_get_current_buf()
+        if not vim.treesitter.highlighter.active[buf] then
+            return ""
+        end
+        local ft = vim.treesitter.language.get_lang(vim.bo.filetype)
         if ft ~= "yaml" and ft ~= "json" then
             return ""
         end
-        local path = require("yaml").get_treesitter_path()
+        local path = require("yaml").get_treesitter_path(ft)
         if not path or path == "" then
             return ""
         end
