@@ -71,6 +71,6 @@ MiniMisc.safely("later", function()
         if vim.fn.complete_info({ "selected" }).selected ~= -1 then
             return "<C-y>"
         end
-        return _G.MiniPairs and MiniPairs.cr() or "<CR>"
+        return MiniPairs and MiniPairs.cr() or "<CR>"
     end, { expr = true, replace_keycodes = true, desc = "Accept completion or pairs <CR>" })
 end)
