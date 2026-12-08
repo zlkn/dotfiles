@@ -18,6 +18,7 @@ MiniMisc.safely("now", function()
         "meson",
         "starlark",
         "diff",
+        "dockerfile",
         "html",
         "javascript",
         "jsdoc",
@@ -46,27 +47,26 @@ MiniMisc.safely("now", function()
     }
 
     -- Only trigger background installation for missing parsers
-    local installed = require("nvim-treesitter.config").get_installed()
-    local missing = vim.tbl_filter(function(p)
-        return not vim.tbl_contains(installed, p)
-    end, parsers)
+    MiniMisc.safely("later", function()
+        local installed = require("nvim-treesitter.config").get_installed()
+        local missing = vim.tbl_filter(function(p)
+            return not vim.tbl_contains(installed, p)
+        end, parsers)
 
-    if #missing > 0 then
-        require("nvim-treesitter").install(missing)
-    end
+        if #missing > 0 then
+            require("nvim-treesitter").install(missing)
+        end
+    end)
 
-    -- 1 MB max filesize limit for treesitter
+    -- 1 MB max buffer size limit for treesitter
     local max_filesize = 1024 * 1024
 
     vim.api.nvim_create_autocmd("FileType", {
-        group = vim.api.nvim_create_augroup("TreesitterStart", { clear = true }),
+        group = vim.api.nvim_create_augroup("ag_treesitter_start", { clear = true }),
         callback = function(args)
-            local fname = vim.api.nvim_buf_get_name(args.buf)
-            if fname ~= "" then
-                local ok, stats = pcall(vim.uv.fs_stat, fname)
-                if ok and stats and stats.size > max_filesize then
-                    return
-                end
+            local size = vim.api.nvim_buf_get_offset(args.buf, vim.api.nvim_buf_line_count(args.buf))
+            if size > max_filesize then
+                return
             end
             if pcall(vim.treesitter.start, args.buf) then
                 local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
