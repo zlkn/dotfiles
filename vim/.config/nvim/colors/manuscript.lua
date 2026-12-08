@@ -120,7 +120,7 @@ M.all_highlights = {
 
             Comment = { italic = true, nocombine = true, fg = palette.brights.black, bg = "NONE" },
             SpecialComment = { link = "Special" },
-            Todo = { fg = palette.normal, bg = palette.ansi.cyan },
+            Todo = { fg = palette.background, bg = palette.ansi.cyan },
             Error = { fg = palette.ansi.red, bold = true },
 
             Constant = { bold = true, fg = palette.normal },
@@ -226,10 +226,10 @@ M.all_highlights = {
             ["@string.special.url"] = { underline = true, italic = true, fg = palette.normal },
 
             ["@comment"] = { link = "Comment" },
-            ["@comment.error"] = { fg = palette.normal, bg = palette.brights.red },
+            ["@comment.error"] = { fg = palette.background, bg = palette.brights.red },
             ["@comment.note"] = { link = "DiagnosticInfo" },
             ["@comment.todo"] = { fg = palette.normal, bg = palette.extra.gray4 },
-            ["@comment.warning"] = { fg = palette.normal, bg = palette.ansi.yellow },
+            ["@comment.warning"] = { fg = palette.background, bg = palette.ansi.yellow },
 
             ["@constant"] = { link = "Constant" },
             ["@constant.builtin"] = { link = "Number" },
@@ -420,7 +420,7 @@ M.all_highlights = {
             TreesitterContext = { link = "CursorLine" },
             TreesitterContextBottom = { link = "CursorLine" },
             TreesitterContextLineNumber = { link = "CursorLine" },
-            TreesitterContextLineNumberBottom = { sp = palette.ansi.black },
+            TreesitterContextLineNumberBottom = { link = "CursorLine" },
             TreesitterContextSeparator = { link = "FloatBorder" },
         },
     },
@@ -450,7 +450,6 @@ M.all_highlights = {
             ["@namespace"] = {},
 
             ["@keyword.exception"] = { link = "Keyword" },
-            -- ["@keyword.function"] = { bold = true, fg = palette.brights.white },
             ["@keyword.operator"] = { link = "Keyword" },
 
             ["@markup.environment"] = { link = "Normal" },
@@ -462,7 +461,6 @@ M.all_highlights = {
             ["@markup.list.unchecked"] = { link = "@markup.list" },
             ["@markup.raw"] = { italic = true, fg = palette.normal },
 
-            -- ["@punctuation.bracket"] = { fg = palette.brights.black },
             ["@string.special.symbol"] = { link = "@constant" },
 
             ["@tag.attribute"] = { link = "@variable.member" },
@@ -477,11 +475,8 @@ M.all_highlights = {
 
     ansible = {
         lsp = {
-            -- ["@lsp.mod.definition.yaml.ansible"] = { fg = palette.ansi.yellow },
             ["@lsp.type.class.yaml.ansible"] = { link = "Function" },
-            -- ["@lsp.type.keyword.yaml.ansible"] = { fg = palette.ansi.white, bold = true },
             ["@lsp.type.method.yaml.ansible"] = { link = "StorageClass" },
-            -- ["@lsp.typemod.property.definition.yaml.ansible"] = { fg = palette.brights.white },
         },
     },
 
@@ -504,38 +499,12 @@ M.all_highlights = {
         },
     },
 
-    css = {
-        treesitter = {
-            ["@type.css"] = { link = "@tag" },
-        },
-    },
-
-    gitignore = {
-        treesitter = {
-            ["@string.special.path.gitignore"] = { link = "Normal" },
-        },
-    },
-
     golang = {
         lsp = {
             ["@lsp.typemod.variable.readonly.go"] = { bold = true },
         },
         treesitter = {
             ["@module.go"] = {},
-        },
-    },
-
-    html = {
-        treesitter = {
-            ["@constant.html"] = { link = "@tag" },
-            ["@markup.heading.html"] = { link = "Normal" },
-        },
-    },
-
-    javascript = {
-        treesitter = {
-            ["@tag.delimiter.javascript"] = { link = "@tag.attribute.javascript" },
-            ["@tag.javascript"] = { link = "@type.javascript" },
         },
     },
 
@@ -574,68 +543,9 @@ M.all_highlights = {
         },
     },
 
-    make = {
-        treesitter = {
-            ["@function.builtin.make"] = { link = "@constant" },
-            ["@string.special.symbol.make"] = { link = "@function" },
-        },
-    },
-
-    markdown = {
-        treesitter = {
-            ["@markup.quote.markdown"] = { link = "Normal" },
-            ["@punctuation.delimiter.markdown"] = { link = "Normal" },
-            ["@punctuation.delimiter.markdown_inline"] = { link = "Normal" },
-        },
-    },
-
-    python = {
-        lsp = {
-            ["@lsp.type.class.python"] = { link = "@lsp.type.class" },
-            ["@lsp.typemod.class.builtin.python"] = { italic = true, fg = palette.normal },
-        },
-        treesitter = {
-            ["@module.python"] = {},
-            ["@type.builtin.python"] = { link = "@constant" },
-            ["@variable.member.python"] = { link = "@variable.member" },
-        },
-    },
-
-    rust = {
-        treesitter = {
-            ["@constant.builtin.rust"] = { link = "Number" },
-            ["@keyword.directive.rust"] = { link = "PreProc" },
-            ["@keyword.storage.lifetime.punctuation.rust"] = { link = "@markup.list.rust" },
-            ["@keyword.storage.lifetime.rust"] = { link = "@tag.rust" },
-            ["@module.rust"] = {},
-        },
-    },
-
-    sql = {
-        treesitter = {
-            ["@type.sql"] = { link = "@variable" },
-            ["@variable.member.sql"] = { link = "@constant" },
-            ["@variable.sql"] = { link = "@constant" },
-        },
-    },
-
     terraform = {
         lsp = {
             ["@lsp.mod.defaultLibrary.terraform"] = { fg = palette.normal, bold = true },
-        },
-    },
-
-    tsx = {
-        treesitter = {
-            ["@tag.delimiter.tsx"] = { link = "@tag.attribute.tsx" },
-            ["@tag.tsx"] = { link = "@type.tsx" },
-        },
-    },
-
-    vimdoc = {
-        treesitter = {
-            ["@label.vimdoc"] = { link = "@keyword" },
-            ["@variable.parameter.vimdoc"] = { link = "@variable.parameter" },
         },
     },
 

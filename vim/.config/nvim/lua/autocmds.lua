@@ -18,7 +18,7 @@ autocmd("VimResized", {
 autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
     group = augroup("checktime"),
     callback = function()
-        if vim.o.buftype ~= "nofile" then
+        if vim.bo.buftype == "" then
             vim.cmd("checktime")
         end
     end,
@@ -44,13 +44,20 @@ autocmd("BufWritePre", {
     end,
 })
 
--- Remember last cursor place
+-- Remember last cursor place (BufWinEnter runs after filetypedetect and guarantees active window)
 local cursor_restore_exclude = { gitcommit = true, gitrebase = true }
-autocmd("BufReadPost", {
+autocmd("BufWinEnter", {
     group = augroup("cursor_restore"),
     callback = function(args)
         local buf = args.buf
+        if vim.b[buf].ag_cursor_restored then
+            return
+        end
+        vim.b[buf].ag_cursor_restored = true
         if cursor_restore_exclude[vim.bo[buf].filetype] or vim.bo[buf].buftype ~= "" then
+            return
+        end
+        if vim.api.nvim_win_get_buf(0) ~= buf then
             return
         end
         local mark = vim.api.nvim_buf_get_mark(buf, '"')
@@ -80,6 +87,9 @@ autocmd("CursorHold", {
     callback = function(args)
         hide_cursorhold_diag()
         local buf = args.buf
+        if not vim.diagnostic.is_enabled({ bufnr = buf }) then
+            return
+        end
         local lnum = vim.api.nvim_win_get_cursor(0)[1] - 1
         local diags = vim.diagnostic.get(buf, { lnum = lnum })
         if #diags > 0 then
