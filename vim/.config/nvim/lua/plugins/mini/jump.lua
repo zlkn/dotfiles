@@ -31,16 +31,18 @@ MiniMisc.safely("later", function()
     end, { desc = "Search (IncSearch + jump2d)", expr = true })
 
     local function apply_case_flags(pattern)
-        if pattern:find("\\[cC]") then
+        if pattern:gsub("\\\\", ""):find("\\[cC]") then
             return pattern
         end
-        if vim.o.ignorecase and not (vim.o.smartcase and pattern:find("%u")) then
+        local stripped = pattern:gsub("\\.", "")
+        local has_upper = vim.fn.tolower(stripped) ~= stripped
+        if vim.o.ignorecase and not (vim.o.smartcase and has_upper) then
             return "\\c" .. pattern
         end
         return "\\C" .. pattern
     end
 
-    local function has_multiple_visible_matches(re, current_only)
+    local function has_multiple_visible_matches(vim_pat, current_only)
         local wins = current_only and { vim.api.nvim_get_current_win() } or vim.api.nvim_tabpage_list_wins(0)
         local count = 0
 
@@ -58,17 +60,20 @@ MiniMisc.safely("later", function()
                             lnum = fold_end + 1
                         else
                             local line = vim.api.nvim_buf_get_lines(buf, lnum - 1, lnum, false)[1] or ""
-                            local col = 0
-                            while col < #line do
-                                local s, e = re:match_line(buf, lnum - 1, col)
-                                if not s then
-                                    break
+                            if not line:match("^%s*$") then
+                                local col = 0
+                                while col < #line do
+                                    local m = vim.fn.matchstrpos(line, vim_pat, col)
+                                    local s, e = m[2], m[3]
+                                    if s == -1 then
+                                        break
+                                    end
+                                    count = count + 1
+                                    if count >= 2 then
+                                        return
+                                    end
+                                    col = math.max(s + 1, e)
                                 end
-                                count = count + 1
-                                if count >= 2 then
-                                    return
-                                end
-                                col = col + s + math.max(1, e - s)
                             end
                             lnum = lnum + 1
                         end
@@ -98,7 +103,7 @@ MiniMisc.safely("later", function()
         group = group,
         pattern = { "/", "?" },
         callback = function()
-            if vim.v.event.abort then
+            if vim.v.event.abort or vim.fn.reg_executing() ~= "" then
                 return
             end
             if prev_mode ~= "n" and prev_mode ~= "v" and prev_mode ~= "V" and prev_mode ~= "\22" then
@@ -116,8 +121,7 @@ MiniMisc.safely("later", function()
                 end
 
                 local vim_pat = apply_case_flags(pattern)
-                local ok, re = pcall(vim.regex, vim_pat)
-                if not ok or not has_multiple_visible_matches(re, in_visual) then
+                if not pcall(vim.regex, vim_pat) or not has_multiple_visible_matches(vim_pat, in_visual) then
                     return
                 end
 
