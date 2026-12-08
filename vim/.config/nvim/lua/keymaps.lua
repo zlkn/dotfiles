@@ -22,12 +22,8 @@ map("n", "H", "<cmd>bprev<CR>", { desc = "Prev buffer", silent = true })
 
 -- Quit / Write (lowercase safe, uppercase force)
 map("n", "<leader>qq", "<cmd>q<CR>", { desc = "Quit window", silent = true })
-map("n", "<leader>qQ", "<cmd>q!<CR>", { desc = "Force quit window", silent = true })
-map("n", "<leader>qa", "<cmd>qa<CR>", { desc = "Quit all", silent = true })
-map("n", "<leader>qA", "<cmd>qa!<CR>", { desc = "Force quit all", silent = true })
 map("n", "<leader>wq", "<cmd>wq<CR>", { desc = "Save and quit", silent = true })
 map("n", "<leader>ww", "<cmd>w<CR>", { desc = "Save buffer" })
-map("n", "<leader>wW", "<cmd>noautocmd w<CR>", { desc = "Save without format/autocmds" })
 
 -- Keep visual selection when shifting
 map("x", "<", "<gv", { silent = true })
