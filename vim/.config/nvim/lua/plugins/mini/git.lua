@@ -65,14 +65,19 @@ MiniMisc.safely("later", function()
                 return
             end
 
-            local author = obj.stdout:match("author ([^\n]+)")
-            local summary = obj.stdout:match("summary ([^\n]+)")
-            local time = obj.stdout:match("author%-time (%d+)")
-            if not author or not time then
-                return
+            local text
+            if obj.stdout:match("^0+%s") then
+                text = " Not Committed Yet"
+            else
+                local author = obj.stdout:match("\nauthor ([^\n]+)")
+                local summary = obj.stdout:match("\nsummary ([^\n]+)")
+                local time = obj.stdout:match("\nauthor%-time (%d+)")
+                if not author or not time then
+                    return
+                end
+                local date = os.date("%Y-%m-%d", tonumber(time))
+                text = string.format(" %s • %s • %s", author, date, summary or "")
             end
-            local date = os.date("%Y-%m-%d", tonumber(time))
-            local text = string.format(" %s • %s • %s", author, date, summary or "")
 
             vim.schedule(function()
                 if current_req ~= req_id then
@@ -99,7 +104,7 @@ MiniMisc.safely("later", function()
 
     local group = vim.api.nvim_create_augroup("ag_git_blame_ghost", { clear = true })
 
-    vim.api.nvim_create_autocmd({ "CursorMoved", "InsertEnter", "BufLeave" }, {
+    vim.api.nvim_create_autocmd({ "CursorMoved", "InsertEnter", "BufLeave", "TextChanged" }, {
         group = group,
         callback = function(args)
             clear_blame(args.buf)
