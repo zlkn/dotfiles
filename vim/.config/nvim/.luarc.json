@@ -13,13 +13,13 @@
   },
   "diagnostics": {
     "globals": [
-      "luv",
       "vim",
       "MiniMisc",
       "MiniPick",
       "MiniFiles",
       "MiniExtra",
       "MiniDiff",
+      "MiniIcons",
       "MiniPairs",
       "MiniTrailspace"
     ]
