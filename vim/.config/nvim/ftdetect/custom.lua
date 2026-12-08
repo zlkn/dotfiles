@@ -11,6 +11,7 @@ vim.filetype.add({
     extension = {
         Debfile = "debfile",
         service = "systemd",
+        tf = "terraform",
     },
     pattern = {
         [".*/templates/.*%.ya?ml"] = detect_helm,
