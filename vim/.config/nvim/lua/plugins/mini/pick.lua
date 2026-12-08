@@ -17,7 +17,9 @@ M.yaml_jump_to_node = function(buf_id, path)
     end
 
     vim.api.nvim_set_current_win(win)
+    vim.cmd("normal! m'")
     vim.api.nvim_win_set_cursor(win, { row, col })
+    vim.cmd("normal! zv")
 end
 
 M.yaml_keytrail = function(_, opts)
@@ -81,7 +83,9 @@ MiniMisc.safely("later", function()
 
         -- Defer query setting until after the picker window opens
         vim.schedule(function()
-            MiniPick.set_picker_query(vim.split(word, ""))
+            if MiniPick.is_picker_active() then
+                MiniPick.set_picker_query(vim.fn.split(word, "\\zs"))
+            end
         end)
 
         MiniPick.builtin.grep_live()
