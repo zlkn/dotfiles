@@ -6,9 +6,9 @@ local function lualine_aqua()
     local palette = require("palette")
     local function mode_color(fg)
         return {
-            a = { fg = fg, bg = none },
-            b = { fg = fg, bg = none },
-            c = { fg = fg, bg = none },
+            a = { fg = fg, bg = "NONE" },
+            b = { fg = fg, bg = "NONE" },
+            c = { fg = fg, bg = "NONE" },
         }
     end
 
@@ -24,44 +24,79 @@ local function lualine_aqua()
 end
 
 local function keytrail_in_yaml()
+    local cache = { buf = -1, tick = -1, row = -1, col = -1, value = "" }
     return function()
         local buf = vim.api.nvim_get_current_buf()
         if not vim.treesitter.highlighter.active[buf] then
             return ""
         end
-        local ft = vim.treesitter.language.get_lang(vim.bo.filetype)
+        local ft = vim.treesitter.language.get_lang(vim.bo[buf].filetype)
         if ft ~= "yaml" and ft ~= "json" then
             return ""
         end
-        local path = require("yaml").get_treesitter_path(ft)
-        if not path or path == "" then
-            return ""
+
+        local tick = vim.api.nvim_buf_get_changedtick(buf)
+        local cursor = vim.api.nvim_win_get_cursor(0)
+        if cache.buf == buf and cache.tick == tick and cache.row == cursor[1] and cache.col == cursor[2] then
+            return cache.value
         end
-        return " " .. path
+
+        local path = require("yaml").get_treesitter_path(ft)
+        local value = (path and path ~= "") and (" " .. path) or ""
+        cache = { buf = buf, tick = tick, row = cursor[1], col = cursor[2], value = value }
+        return value
     end
 end
 
+local mode_icons = {
+    n = " ", -- Normal
+    i = " ", -- Insert
+    v = "󱈅 ", -- Visual
+    V = "󱈅 ", -- Visual line
+    ["\22"] = "󱈅 ", -- Visual block (<C-v>)
+    s = "󰒅 ", -- Select
+    S = "󰒅 ", -- Select line
+    ["\19"] = "󰒅 ", -- Select block (<C-s>)
+    c = " ", -- Command
+    R = " ", -- Replace
+    t = " ", -- Terminal
+}
+
 local function mode()
-    local mode_icons = {
-        n = " ", -- Normal mode, a balanced icon
-        i = " ", -- Insert mode, a pencil-like icon
-        v = "󱈅 ", -- Visual mode, a classic choice
-        V = "󱈅 ", -- Visual-line mode, a variant for line-wise selection
-        c = " ", -- Command mode, a sharp icon
-        R = " ", -- Replace mode, a distinct icon
-    }
     local current_mode = vim.fn.mode()
-    return mode_icons[current_mode] or "Unknown"
+    return mode_icons[current_mode] or current_mode
+end
+
+local function git_branch()
+    local summary = vim.b.minigit_summary
+    if not summary then
+        return ""
+    end
+    local head = summary.head_name or ""
+    if head == "" and summary.head then
+        head = summary.head:sub(1, 7)
+    end
+    return head
+end
+
+local function mini_diff_source()
+    local summary = vim.b.minidiff_summary
+    if not summary then
+        return nil
+    end
+    return {
+        added = summary.add,
+        modified = summary.change,
+        removed = summary.delete,
+    }
 end
 
 local function git_root()
-    return function()
-        local root = (vim.b.minigit_summary or {}).root
-        if not root then
-            return ""
-        end
-        return "󱉭 " .. vim.fs.basename(root)
+    local root = (vim.b.minigit_summary or {}).root
+    if not root then
+        return ""
     end
+    return "󱉭 " .. vim.fs.basename(root)
 end
 
 MiniMisc.safely("later", function()
@@ -82,7 +117,10 @@ MiniMisc.safely("later", function()
         },
         sections = {
             lualine_a = { mode },
-            lualine_b = { "branch", "diff" },
+            lualine_b = {
+                { git_branch, icon = "" },
+                { "diff", source = mini_diff_source },
+            },
             lualine_c = {},
             lualine_x = {
                 {
@@ -105,29 +143,23 @@ MiniMisc.safely("later", function()
                         return package.loaded.brygga ~= nil and require("brygga").client_count() > 0
                     end,
                 },
-                -- get_lsp(),
                 {
-                    'lsp_status',
-                    icon = "󱔸 ", -- f013
+                    "lsp_status",
+                    icon = "󱔸 ",
                     symbols = {
-                        -- Standard unicode symbols to cycle through for LSP progress:
-                        spinner = { '⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏' },
-                        -- Standard unicode symbol for when LSP is done:
-                        done = '✓',
-                        -- Delimiter inserted between LSP names:
-                        separator = ' ',
+                        spinner = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" },
+                        done = "✓",
+                        separator = " ",
                     },
-                    -- List of LSP names to ignore (e.g., `null-ls`):
                     ignore_lsp = {},
-                    -- Display the LSP name
                     show_name = true,
-                }
+                },
             },
             lualine_z = { "progress", "filetype", "fileformat" },
         },
         tabline = {
             lualine_c = {
-                { git_root() },
+                { git_root },
                 {
                     "filename",
                     file_status = true,
