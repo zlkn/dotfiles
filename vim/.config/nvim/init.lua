@@ -38,12 +38,12 @@ require("plugins.mini.git")
 require("plugins.mini.diff")
 require("plugins.mini.snippets")
 require("plugins.mini.statusline")
+require("plugins.mini.jump")
 
 -- Enhance UI
 require("plugins.colorscheme")
 require("plugins.rainbow-delimiter")
 require("plugins.smart-splits")
-require("plugins.flash")
 
 -- Syntax highlighting
 require("plugins.treesitter")

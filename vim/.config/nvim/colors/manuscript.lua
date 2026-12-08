@@ -26,18 +26,6 @@ M.all_highlights = {
         },
     },
 
-    flash = {
-        vim = {
-            FlashBackdrop = { link = "Comment" },
-            FlashCurrent = { link = "IncSearch" },
-            FlashCursor = { link = "Cursor" },
-            FlashLabel = { fg = palette.ansi.black, bg = palette.ansi.green, bold = true },
-            FlashMatch = { link = "Search" },
-            FlashPrompt = { link = "MsgArea" },
-            FlashPromptIcon = { link = "Special" },
-        },
-    },
-
     defaults = {
         vim = {
             Normal = { fg = palette.normal },
@@ -322,10 +310,10 @@ M.all_highlights = {
         vim = {
             MiniCompletionActiveParameter = { underline = true },
             MiniCompletionDeprecated = { strikethrough = true, fg = palette.normal },
-            MiniCompletionInfoBorderOutdated = { fg = palette.normal, bg = palette.extra.bg1 },
+            MiniCompletionInfoBorderOutdated = { fg = palette.normal },
 
-            MiniCursorword = { bg = palette.extra.gray0 },
-            MiniCursorwordCurrent = { bg = palette.extra.gray0 },
+            MiniCursorword = { underline = true },
+            MiniCursorwordCurrent = { underline = true },
 
             MiniHipatternsFixme = { fg = palette.normal, bg = palette.extra.gray5 },
             MiniHipatternsHack = { fg = palette.normal, bg = palette.extra.gray1 },
@@ -345,9 +333,9 @@ M.all_highlights = {
             MiniFilesCursorLine = { link = "CursorLine" },
             MiniFilesNormal = { link = "NormalFloat" },
             MiniFilesTitle = { link = "FloatTitle" },
-            MiniFilesTitleFocused = { bold = true, fg = palette.normal, bg = palette.extra.bg1 },
+            MiniFilesTitleFocused = { bold = true, fg = palette.normal },
             MiniFilesBorder = { link = "FloatBorder" },
-            MiniFilesBorderModified = { fg = palette.ansi.yellow, bg = palette.extra.bg1 },
+            MiniFilesBorderModified = { fg = palette.ansi.yellow },
             MiniFilesDirectory = { link = "Directory" },
             MiniFilesFile = { fg = palette.normal },
 
@@ -361,10 +349,10 @@ M.all_highlights = {
             MiniIconsRed = { fg = palette.ansi.red },
             MiniIconsYellow = { fg = palette.ansi.yellow },
 
-            MiniNotifyBorder = { fg = palette.normal, bg = palette.extra.bg1 },
+            MiniNotifyBorder = { fg = palette.normal },
             MiniNotifyNormal = { link = "NormalFloat" },
             MiniNotifyLspProgress = { link = "MiniNotifyNormal" },
-            MiniNotifyTitle = { fg = palette.normal, bg = palette.extra.bg1 },
+            MiniNotifyTitle = { fg = palette.normal },
 
             MiniPickHeader = { fg = palette.normal },
             MiniPickPreviewLine = { link = "CursorLine" },
@@ -395,6 +383,12 @@ M.all_highlights = {
 
             MiniIndentscopeSymbol = { fg = palette.extra.gray6 },
             MiniIndentscopePrefix = { nocombine = true },
+
+            MiniJump = { fg = palette.background, bg = palette.ansi.yellow, bold = true },
+            MiniJump2dDim = { link = "Comment" },
+            MiniJump2dSpot = { fg = palette.background, bg = palette.ansi.green, bold = true },
+            MiniJump2dSpotUnique = { link = "MiniJump2dSpot" },
+            MiniJump2dSpotAhead = { fg = palette.background, bg = palette.ansi.cyan },
 
             MiniStatuslineModeNormal = { fg = palette.normal, bg = "NONE" },
             MiniStatuslineModeInsert = { fg = palette.ansi.green, bg = "NONE" },
