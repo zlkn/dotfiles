@@ -79,7 +79,16 @@ function M.get_treesitter_path(ft)
         return nil
     end
 
-    return table.concat(path, delimiter)
+    local result = path[1]
+    for i = 2, #path do
+        local seg = path[i]
+        if seg:sub(1, 1) == "[" then
+            result = result .. seg
+        else
+            result = result .. delimiter .. seg
+        end
+    end
+    return result
 end
 
 ---Get all possible paths in the current document
