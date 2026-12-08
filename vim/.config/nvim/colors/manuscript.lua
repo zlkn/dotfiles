@@ -71,8 +71,8 @@ M.all_highlights = {
 
             Visual = { bg = palette.extra.gray1 },
             VisualNOS = { link = "Visual" },
-            Search = { fg = palette.normal, bg = palette.extra.gray4 },
-            IncSearch = { fg = palette.background, bg = palette.ansi.yellow, bold = true },
+            Search = { fg = palette.normal, bg = palette.ansi.black },
+            IncSearch = { fg = palette.ansi.white, bg = palette.ansi.black, bold = true },
             CurSearch = { link = "IncSearch" },
             Substitute = { fg = palette.background, bg = palette.ansi.red, bold = true },
             MatchParen = { bold = true, fg = palette.normal, bg = palette.extra.gray4 },
