@@ -1,8 +1,8 @@
 ; extends
 
 ((comment) @injection.language
-  (#lua-match? @injection.language "^#%s*language=%s*[%w%p]+")
-  (#gsub! @injection.language "^#%s*language=%s*([%w%p]+).*" "%1")
+  (#lua-match? @injection.language "^#%s*language=%s*[%w_%-]+")
+  (#gsub! @injection.language "^#%s*language=%s*([%w_%-]+).*" "%1")
   .
   (expression_statement
     (assignment
@@ -10,4 +10,3 @@
         (string_start)
         (string_content) @injection.content
         (string_end)))))
-
