@@ -91,8 +91,8 @@ M.all_highlights = {
             TabLine = { fg = palette.normal, bg = palette.extra.gray4 },
             TabLineSel = { fg = palette.normal, bg = palette.brights.black },
             TabLineFill = {},
-            FloatBorder = { fg = palette.brights.black },
-            FloatTitle = {},
+            FloatBorder = { fg = palette.brights.black, bg = palette.extra.bg1 },
+            FloatTitle = { fg = palette.normal, bg = palette.extra.bg1 },
             FloatFooter = { link = "FloatTitle" },
 
             MsgArea = {},
@@ -320,7 +320,7 @@ M.all_highlights = {
         vim = {
             MiniCompletionActiveParameter = { underline = true },
             MiniCompletionDeprecated = { strikethrough = true, fg = palette.normal },
-            MiniCompletionInfoBorderOutdated = { fg = palette.normal },
+            MiniCompletionInfoBorderOutdated = { fg = palette.normal, bg = palette.extra.bg1 },
 
             MiniCursorword = { bg = palette.extra.gray0 },
             MiniCursorwordCurrent = { bg = palette.extra.gray0 },
@@ -341,11 +341,11 @@ M.all_highlights = {
             MiniDiffOverAdd = { link = "DiffAdd" },
 
             MiniFilesCursorLine = { link = "CursorLine" },
-            MiniFilesNormal = { fg = palette.normal },
+            MiniFilesNormal = { link = "NormalFloat" },
             MiniFilesTitle = { link = "FloatTitle" },
-            MiniFilesTitleFocused = { bold = true, fg = palette.normal },
+            MiniFilesTitleFocused = { bold = true, fg = palette.normal, bg = palette.extra.bg1 },
             MiniFilesBorder = { link = "FloatBorder" },
-            MiniFilesBorderModified = { link = "DiagnosticFloatingWarn" },
+            MiniFilesBorderModified = { fg = palette.ansi.yellow, bg = palette.extra.bg1 },
             MiniFilesDirectory = { link = "Directory" },
             MiniFilesFile = { fg = palette.normal },
 
@@ -359,20 +359,20 @@ M.all_highlights = {
             MiniIconsRed = { fg = palette.ansi.red },
             MiniIconsYellow = { fg = palette.ansi.yellow },
 
-            MiniNotifyBorder = { fg = palette.normal },
+            MiniNotifyBorder = { fg = palette.normal, bg = palette.extra.bg1 },
             MiniNotifyNormal = { link = "NormalFloat" },
             MiniNotifyLspProgress = { link = "MiniNotifyNormal" },
-            MiniNotifyTitle = { fg = palette.normal },
+            MiniNotifyTitle = { fg = palette.normal, bg = palette.extra.bg1 },
 
-            MiniPickHeader = { fg = palette.normal },
+            MiniPickHeader = { fg = palette.normal, bg = palette.extra.bg1 },
             MiniPickPreviewLine = { link = "CursorLine" },
             MiniPickPreviewRegion = { link = "IncSearch" },
             MiniPickMatchRanges = { link = "IncSearch" },
-            MiniPickPromptCaret = { fg = palette.brights.black },
-            MiniPickPromptPrefix = { fg = palette.brights.black },
-            MiniPickPrompt = { fg = palette.normal },
+            MiniPickPromptCaret = { fg = palette.brights.black, bg = palette.extra.bg1 },
+            MiniPickPromptPrefix = { fg = palette.brights.black, bg = palette.extra.bg1 },
+            MiniPickPrompt = { fg = palette.normal, bg = palette.extra.bg1 },
             MiniPickBorder = { link = "FloatBorder" },
-            MiniPickBorderBusy = { link = "DiagnosticFloatingWarn" },
+            MiniPickBorderBusy = { fg = palette.ansi.yellow, bg = palette.extra.bg1 },
             MiniPickBorderText = { link = "FloatTitle" },
             MiniPickIconDirectory = { link = "Directory" },
             MiniPickNormal = { link = "NormalFloat" },
@@ -497,21 +497,9 @@ M.all_highlights = {
         },
     },
 
-    c_sharp = {
-        treesitter = {
-            ["@module.c_sharp"] = { link = "@module" },
-        },
-    },
-
     css = {
         treesitter = {
             ["@type.css"] = { link = "@tag" },
-        },
-    },
-
-    elixir = {
-        treesitter = {
-            ["@module.elixir"] = { link = "@type" },
         },
     },
 
@@ -594,20 +582,6 @@ M.all_highlights = {
         },
     },
 
-    nix = {
-        treesitter = {
-            ["@string.special.path.nix"] = { link = "@string" },
-            ["@variable.member.nix"] = { link = "@variable.member" },
-            ["@variable.parameter.nix"] = { link = "@variable.parameter" },
-        },
-    },
-
-    php = {
-        treesitter = {
-            ["@module.php"] = { link = "@constructor.php" },
-        },
-    },
-
     python = {
         lsp = {
             ["@lsp.type.class.python"] = { link = "@lsp.type.class" },
@@ -620,13 +594,6 @@ M.all_highlights = {
         },
     },
 
-    ruby = {
-        treesitter = {
-            ["@label.ruby"] = { link = "Normal" },
-            ["@string.special.symbol.ruby"] = { link = "@constant" },
-        },
-    },
-
     rust = {
         treesitter = {
             ["@constant.builtin.rust"] = { link = "Number" },
@@ -634,13 +601,6 @@ M.all_highlights = {
             ["@keyword.storage.lifetime.punctuation.rust"] = { link = "@markup.list.rust" },
             ["@keyword.storage.lifetime.rust"] = { link = "@tag.rust" },
             ["@module.rust"] = {},
-        },
-    },
-
-    scss = {
-        treesitter = {
-            ["@property.scss"] = { link = "@constant" },
-            ["@variable.scss"] = { link = "@variable.parameter" },
         },
     },
 
