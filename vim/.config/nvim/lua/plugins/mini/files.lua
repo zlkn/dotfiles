@@ -3,8 +3,8 @@ MiniMisc.safely("now", function()
     files.setup({
         windows = {
             preview = true,
-            width_focus = 50,
-            width_preview = 80,
+            width_focus = 35,
+            width_preview = 60,
         },
         options = {
             use_as_default_explorer = true,
@@ -16,6 +16,6 @@ MiniMisc.safely("now", function()
         files.open(path, true)
     end, { desc = "Open MiniFiles" })
     vim.keymap.set("n", "<leader>fM", function()
-        require("mini.files").open(vim.uv.cwd())
+        files.open(vim.uv.cwd())
     end, { desc = "Open MiniFiles in CWD" })
 end)
