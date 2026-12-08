@@ -115,7 +115,18 @@ MiniMisc.safely("now", function()
     -- `additionalTextEdits` resolve (auto-import)
     vim.lsp.config("*", { capabilities = require("mini.completion").get_lsp_capabilities() })
 
-    local enabled_lsp = { "yamlls", "helm_ls", "lua_ls", "dockerls", "ruff", "basedpyright", "gopls", "ansiblels" }
+    local enabled_lsp = {
+        "yamlls",
+        "helm_ls",
+        "lua_ls",
+        "dockerls",
+        "ruff",
+        "basedpyright",
+        "gopls",
+        "ansiblels",
+        "terraformls",
+        "terragrunt_ls",
+    }
 
     for _, lsp in ipairs(enabled_lsp) do
         local opts = options[lsp] or options.default
