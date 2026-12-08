@@ -28,20 +28,12 @@ autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
 autocmd("TextYankPost", {
     group = augroup("highlight_yank"),
     callback = function()
-        local timeout = 400
-        vim.hl.on_yank({ higroup = "IncSearch", timeout = timeout })
-
-        -- local old_hl = vim.api.nvim_get_hl(0, { name = "MiniCursorwordCurrent" })
-        -- vim.api.nvim_set_hl(0, "MiniCursorwordCurrent", { link = "IncSearch" })
-        -- vim.highlight.on_yank({ higroup = "IncSearch", timeout = timeout })
-        -- vim.defer_fn(function()
-        --     vim.api.nvim_set_hl(0, "MiniCursorwordCurrent", old_hl)
-        -- end, timeout)
+        vim.hl.on_yank({ higroup = "IncSearch", timeout = 400 })
     end,
 })
 
 -- Auto create dir when saving a file, in case some intermediate directory does not exist
-autocmd({ "BufWritePre" }, {
+autocmd("BufWritePre", {
     group = augroup("create_dir"),
     callback = function(event)
         if event.match:match("^%w%w+:[\\/][\\/]") then
@@ -55,7 +47,7 @@ autocmd({ "BufWritePre" }, {
 -- Remember last cursor place
 local cursor_restore_exclude = { gitcommit = true, gitrebase = true }
 autocmd("BufReadPost", {
-    group = augroup("global"),
+    group = augroup("cursor_restore"),
     callback = function(args)
         local buf = args.buf
         if cursor_restore_exclude[vim.bo[buf].filetype] or vim.bo[buf].buftype ~= "" then
@@ -69,61 +61,35 @@ autocmd("BufReadPost", {
     end,
 })
 
--- https://www.reddit.com/r/neovim/comments/1ms0jrs/poor_mans_autoformatter_with_treesitter/
--- LSP and fallback treesitter autoformat
--- vim.api.nvim_create_autocmd('BufWritePre', {
---     pattern = '*',
---     callback = function()
---         if next(vim.lsp.get_clients { bufnr = 0 }) ~= nil then
---             vim.lsp.buf.format { async = false }
---         else
---             local pos = vim.api.nvim_win_get_cursor(0)
---             vim.cmd 'normal! gg0=G'
---             vim.api.nvim_win_set_cursor(0, pos)
---         end
---     end,
--- })
-
--- -- Show cursorline in current window in normal mode
--- autocmd({ "InsertLeave", "WinEnter" }, {
---     group = augroup("cursorline"),
---     callback = function()
---         vim.o.cursorline = true
---     end,
--- })
---
--- -- Hide cursorline in insert mode and on windows leave
--- autocmd({ "InsertEnter", "WinLeave" }, {
---     group = augroup("cursorline"),
---     callback = function()
---         vim.o.cursorline = false
---     end,
--- })
-
--- Show diagnostics in virtual lines only after cursor pause
-local diag_shown = false
+-- Show diagnostics in virtual lines only for the current buffer/line after cursor pause
+local diag_vline_ns = vim.api.nvim_create_namespace("ag_cursorhold_diag")
+local diag_buf = nil
 local diag_group = augroup("diagnostic_virtual_lines")
+
+local function hide_cursorhold_diag()
+    if diag_buf then
+        if vim.api.nvim_buf_is_valid(diag_buf) then
+            vim.diagnostic.handlers.virtual_lines.hide(diag_vline_ns, diag_buf)
+        end
+        diag_buf = nil
+    end
+end
 
 autocmd("CursorHold", {
     group = diag_group,
-    callback = function()
-        if diag_shown then
-            return
-        end
+    callback = function(args)
+        hide_cursorhold_diag()
+        local buf = args.buf
         local lnum = vim.api.nvim_win_get_cursor(0)[1] - 1
-        if #vim.diagnostic.get(0, { lnum = lnum }) > 0 then
-            vim.diagnostic.config({ virtual_lines = { current_line = true } })
-            diag_shown = true
+        local diags = vim.diagnostic.get(buf, { lnum = lnum })
+        if #diags > 0 then
+            vim.diagnostic.handlers.virtual_lines.show(diag_vline_ns, buf, diags, { virtual_lines = {} })
+            diag_buf = buf
         end
     end,
 })
 
-autocmd({ "CursorMoved", "InsertEnter", "BufLeave" }, {
+autocmd({ "CursorMoved", "InsertEnter", "BufLeave", "DiagnosticChanged" }, {
     group = diag_group,
-    callback = function()
-        if diag_shown then
-            vim.diagnostic.config({ virtual_lines = false })
-            diag_shown = false
-        end
-    end,
+    callback = hide_cursorhold_diag,
 })
