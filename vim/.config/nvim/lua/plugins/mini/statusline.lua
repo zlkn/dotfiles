@@ -40,9 +40,9 @@ local fileformat_icons = {
 
 local diag_levels = {
     { severity = vim.diagnostic.severity.ERROR, hl = "DiagnosticError", key = "error" },
-    { severity = vim.diagnostic.severity.WARN, hl = "DiagnosticWarn", key = "warn" },
-    { severity = vim.diagnostic.severity.INFO, hl = "DiagnosticInfo", key = "info" },
-    { severity = vim.diagnostic.severity.HINT, hl = "DiagnosticHint", key = "hint" },
+    { severity = vim.diagnostic.severity.WARN,  hl = "DiagnosticWarn",  key = "warn" },
+    { severity = vim.diagnostic.severity.INFO,  hl = "DiagnosticInfo",  key = "info" },
+    { severity = vim.diagnostic.severity.HINT,  hl = "DiagnosticHint",  key = "hint" },
 }
 
 local function is_picker_active()
@@ -268,7 +268,7 @@ MiniMisc.safely("now", function()
 
     local group = vim.api.nvim_create_augroup("ag_statusline", { clear = true })
 
-    vim.api.nvim_create_autocmd({ "ModeChanged", "BufEnter", "BufModifiedSet" }, {
+    vim.api.nvim_create_autocmd({ "ModeChanged", "BufEnter", "BufModifiedSet", "WinEnter" }, {
         group = group,
         callback = function()
             vim.cmd.redrawtabline()
@@ -294,7 +294,7 @@ MiniMisc.safely("now", function()
         end,
     })
 
-    vim.api.nvim_create_autocmd({ "LspAttach", "LspDetach", "RecordingEnter", "RecordingLeave" }, {
+    vim.api.nvim_create_autocmd({ "LspAttach", "LspDetach", "RecordingEnter", "RecordingLeave", "DiagnosticChanged" }, {
         group = group,
         callback = function()
             vim.schedule(function()
