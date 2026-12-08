@@ -8,7 +8,7 @@ M.yaml_jump_to_node = function(buf_id, path)
     end
     local row, col = tonumber(sr), math.max(0, tonumber(sc) - 1) -- col is 0-based
 
-    -- get the window that launched the picker
+    -- Get the window that launched the picker
     local state = MiniPick.get_picker_state()
     local win = state and state.windows and state.windows.target
     if not win or not vim.api.nvim_win_is_valid(win) or vim.api.nvim_win_get_buf(win) ~= buf_id then
@@ -16,7 +16,6 @@ M.yaml_jump_to_node = function(buf_id, path)
         return
     end
 
-    -- focus and set cursor there
     vim.api.nvim_set_current_win(win)
     vim.api.nvim_win_set_cursor(win, { row, col })
 end
@@ -70,29 +69,31 @@ MiniMisc.safely("later", function()
     map("n", "<leader>pgh", function()
         MiniExtra.pickers.git_hunks()
     end, { desc = "Git hunks" })
-    map("n", "<leader>pgc", ":Pick git_commits<CR>", { desc = "Git commits" })
+    map("n", "<leader>pgc", "<cmd>Pick git_commits<CR>", { desc = "Git commits" })
     map("n", "<leader>pr", registry.resume, { desc = "Resume last search" })
-    map("n", "<leader>pd", ":Pick diagnostic<CR>", { desc = "Diagnostics" })
+    map("n", "<leader>pd", "<cmd>Pick diagnostic<CR>", { desc = "Diagnostics" })
 
-    map("n", "gD", ":Pick lsp scope='declaration'<CR>", { desc = "Goto declaration" })
-    map("n", "gd", ":Pick lsp scope='definition'<CR>", { desc = "Goto definition" })
-    map("n", "gri", ":Pick lsp scope='implementation'<CR>", { desc = "Goto implementation" })
-    map("n", "grr", ":Pick lsp scope='references'<CR>", { desc = "Goto references" })
-    map("n", "gy", ":Pick lsp scope='type_definition'<CR>", { desc = "Goto t[y]pe definition" })
+    map("n", "gD", "<cmd>Pick lsp scope='declaration'<CR>", { desc = "Goto declaration" })
+    map("n", "gd", "<cmd>Pick lsp scope='definition'<CR>", { desc = "Goto definition" })
+    map("n", "gri", "<cmd>Pick lsp scope='implementation'<CR>", { desc = "Goto implementation" })
+    map("n", "grr", "<cmd>Pick lsp scope='references'<CR>", { desc = "Goto references" })
+    map("n", "gy", "<cmd>Pick lsp scope='type_definition'<CR>", { desc = "Goto t[y]pe definition" })
 
     map("n", "<leader>*", function()
-        local word = vim.fn.expand('<cword>')
-        if word == '' then return end
+        local word = vim.fn.expand("<cword>")
+        if word == "" then
+            return
+        end
 
-        -- Defers query setting until after the picker window opens
+        -- Defer query setting until after the picker window opens
         vim.schedule(function()
-            MiniPick.set_picker_query(vim.split(word, ''))
+            MiniPick.set_picker_query(vim.split(word, ""))
         end)
 
         MiniPick.builtin.grep_live()
     end, { desc = "Live grep word under cursor" })
 
-    map("n", "<leader>py", ":Pick yaml_keytrail<CR>", { desc = "Fzf over yaml file" })
+    map("n", "<leader>py", "<cmd>Pick yaml_keytrail<CR>", { desc = "Pick YAML keytrail" })
 
     map("n", "<leader>pc", function()
         MiniPick.builtin.grep({ pattern = "^<<<<<<<" })
