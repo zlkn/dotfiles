@@ -18,9 +18,11 @@ require("options")
 require("autocmds")
 require("keymaps")
 
-require("mini.visits").setup()
-require("mini.trailspace").setup()
-require('mini.indentscope').setup({ symbol = "▏" })
+MiniMisc.safely("later", function()
+    require("mini.trailspace").setup()
+    require("mini.indentscope").setup({ symbol = "▏" })
+    require("yaml").setup()
+end)
 
 require("plugins.mini.clue")
 require("plugins.mini.files")
@@ -35,20 +37,20 @@ require("plugins.mini.notify")
 require("plugins.mini.git")
 require("plugins.mini.diff")
 require("plugins.mini.snippets")
+require("plugins.mini.statusline")
 
--- Enhance ui
+-- Enhance UI
 require("plugins.colorscheme")
 require("plugins.rainbow-delimiter")
 require("plugins.smart-splits")
-require("plugins.lualine")
 require("plugins.flash")
 
--- Syntax highlight
+-- Syntax highlighting
 require("plugins.treesitter")
 require("plugins.nvim-treesitter-context")
 
--- LSP/completion/autoformat/docs
-require("plugins.nvim-lspconfig")
+-- Completion / LSP / autoformat / docs
 require("plugins.completion")
+require("plugins.nvim-lspconfig")
 require("plugins.brygga")
 require("plugins.conform")
