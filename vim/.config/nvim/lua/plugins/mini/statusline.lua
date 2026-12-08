@@ -46,7 +46,7 @@ local diag_levels = {
 }
 
 local function is_picker_active()
-    return vim.bo.filetype == "minipick" or (_G.MiniPick ~= nil and MiniPick.is_picker_active())
+    return vim.bo.filetype == "minipick" or (MiniPick ~= nil and MiniPick.is_picker_active())
 end
 
 local function current_mode()
@@ -111,7 +111,8 @@ local function macro_recording()
 end
 
 local function brygga_status()
-    if package.loaded.brygga ~= nil and require("brygga").client_count() > 0 then
+    local brygga = package.loaded.brygga
+    if brygga and brygga.client_count() > 0 then
         return "✻"
     end
     return ""
@@ -134,8 +135,8 @@ local function filetype_info()
     if ft == "" then
         return ""
     end
-    if _G.MiniIcons then
-        local icon = _G.MiniIcons.get("filetype", ft)
+    if MiniIcons then
+        local icon = MiniIcons.get("filetype", ft)
         if icon and icon ~= "" then
             return icon .. " " .. ft
         end
@@ -275,11 +276,11 @@ MiniMisc.safely("now", function()
         end,
     })
 
-    vim.api.nvim_create_autocmd("CursorMoved", {
+    vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
         group = group,
         callback = function(args)
-            local ft = vim.bo[args.buf].filetype
-            if ft == "yaml" or ft == "json" or ft == "yaml.ansible" or ft == "yaml.docker-compose" then
+            local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
+            if lang == "yaml" or lang == "json" then
                 vim.cmd.redrawtabline()
             end
         end,
