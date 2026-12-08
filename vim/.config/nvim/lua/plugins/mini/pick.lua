@@ -73,12 +73,6 @@ MiniMisc.safely("later", function()
     map("n", "<leader>pr", registry.resume, { desc = "Resume last search" })
     map("n", "<leader>pd", "<cmd>Pick diagnostic<CR>", { desc = "Diagnostics" })
 
-    map("n", "gD", "<cmd>Pick lsp scope='declaration'<CR>", { desc = "Goto declaration" })
-    map("n", "gd", "<cmd>Pick lsp scope='definition'<CR>", { desc = "Goto definition" })
-    map("n", "gri", "<cmd>Pick lsp scope='implementation'<CR>", { desc = "Goto implementation" })
-    map("n", "grr", "<cmd>Pick lsp scope='references'<CR>", { desc = "Goto references" })
-    map("n", "gy", "<cmd>Pick lsp scope='type_definition'<CR>", { desc = "Goto t[y]pe definition" })
-
     map("n", "<leader>*", function()
         local word = vim.fn.expand("<cword>")
         if word == "" then
@@ -98,4 +92,21 @@ MiniMisc.safely("later", function()
     map("n", "<leader>pc", function()
         MiniPick.builtin.grep({ pattern = "^<<<<<<<" })
     end, { desc = "Merge conflicts" })
+end)
+
+MiniMisc.safely("now", function()
+    vim.api.nvim_create_autocmd("LspAttach", {
+        group = vim.api.nvim_create_augroup("ag_lsp_pick_keymaps", { clear = true }),
+        callback = function(args)
+            local map = function(lhs, rhs, desc)
+                vim.keymap.set("n", lhs, rhs, { buffer = args.buf, desc = desc })
+            end
+
+            map("gD", "<cmd>Pick lsp scope='declaration'<CR>", "Goto declaration")
+            map("gd", "<cmd>Pick lsp scope='definition'<CR>", "Goto definition")
+            map("gri", "<cmd>Pick lsp scope='implementation'<CR>", "Goto implementation")
+            map("grr", "<cmd>Pick lsp scope='references'<CR>", "Goto references")
+            map("gy", "<cmd>Pick lsp scope='type_definition'<CR>", "Goto t[y]pe definition")
+        end,
+    })
 end)
