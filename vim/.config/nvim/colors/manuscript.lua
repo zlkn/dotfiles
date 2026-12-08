@@ -21,7 +21,9 @@ end
 M.all_highlights = {
 
     my = {
-        vim = { MyGitBlame = { fg = palette.brights.black } },
+        vim = {
+            MyGitBlame = { fg = palette.brights.black },
+        },
     },
 
     flash = {
@@ -72,8 +74,8 @@ M.all_highlights = {
             Visual = { bg = palette.extra.gray1 },
             VisualNOS = { link = "Visual" },
             Search = { fg = palette.normal, bg = palette.ansi.black },
-            IncSearch = { fg = palette.ansi.white, bg = palette.ansi.black, bold = true },
-            CurSearch = { link = "IncSearch" },
+            IncSearch = { fg = palette.ansi.white, bg = palette.ansi.black },
+            CurSearch = { fg = palette.ansi.white, bg = palette.ansi.yellow },
             Substitute = { fg = palette.background, bg = palette.ansi.red, bold = true },
             MatchParen = { bold = true, fg = palette.normal, bg = palette.extra.gray4 },
             QuickFixLine = { link = "CursorLine" },
