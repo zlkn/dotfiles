@@ -26,22 +26,26 @@
     ] @injection.content)) @_pair
   (#has-prev-lang-comment? @_pair)
   (#set-lang-from-prev-comment! @_pair)
-  ; Don't parse last quote as bash sentence
+  ; Don't parse surrounding quotes as injected language
   (#offset! @injection.content 0 1 0 -1))
 
-
+; Jinja template injection (skip GitHub Actions `${{ ... }}` and explicit `# language=` blocks)
 ((block_scalar) @injection.content
-  (#match? @injection.content "\\{\\{.*\\}\\}")
+  (#not-has-prev-lang-comment? @injection.content)
+  (#match? @injection.content "\\$@<!\\{\\{.*\\}\\}")
   (#set! injection.language "jinja"))
 
 ((plain_scalar) @injection.content
-  (#match? @injection.content "\\{\\{.*\\}\\}")
+  (#not-has-prev-lang-comment? @injection.content)
+  (#match? @injection.content "\\$@<!\\{\\{.*\\}\\}")
   (#set! injection.language "jinja"))
 
 ((double_quote_scalar) @injection.content
-  (#match? @injection.content "\\{\\{.*\\}\\}")
+  (#not-has-prev-lang-comment? @injection.content)
+  (#match? @injection.content "\\$@<!\\{\\{.*\\}\\}")
   (#set! injection.language "jinja"))
 
 ((single_quote_scalar) @injection.content
-  (#match? @injection.content "\\{\\{.*\\}\\}")
+  (#not-has-prev-lang-comment? @injection.content)
+  (#match? @injection.content "\\$@<!\\{\\{.*\\}\\}")
   (#set! injection.language "jinja"))

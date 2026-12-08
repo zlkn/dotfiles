@@ -1,3 +1,9 @@
+local function detect_helm(path)
+    if vim.fs.find("Chart.yaml", { upward = true, path = vim.fs.dirname(path) })[1] then
+        return "helm"
+    end
+end
+
 vim.filetype.add({
     filename = {
         ["Debfile"] = "debfile",
@@ -5,14 +11,11 @@ vim.filetype.add({
     extension = {
         Debfile = "debfile",
         service = "systemd",
+        tf = "terraform",
     },
     pattern = {
-        [".*/templates/.*%.ya?ml"] = function(path)
-            if vim.fs.find("Chart.yaml", { upward = true, path = vim.fs.dirname(path) })[1] then
-                return "helm"
-            end
-        end,
-        [".*/templates/.*%.tpl"] = "helm",
+        [".*/templates/.*%.ya?ml"] = detect_helm,
+        [".*/templates/.*%.tpl"] = detect_helm,
         ["helmfile.*%.ya?ml"] = "helm",
         -- snitched https://github.com/mfussenegger/nvim-ansible/blob/main/ftdetect/ansible.lua
         [".*/defaults/.*%.ya?ml"] = "yaml.ansible",

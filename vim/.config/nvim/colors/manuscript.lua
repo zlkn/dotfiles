@@ -1,5 +1,4 @@
 vim.cmd("highlight clear")
--- if vim.fn.exists("syntax_on") then
 if vim.g.syntax_on then
     vim.cmd("syntax reset")
 end
@@ -22,18 +21,8 @@ end
 M.all_highlights = {
 
     my = {
-        vim = { MyGitBlame = { fg = palette.brights.black } },
-    },
-
-    flash = {
         vim = {
-            FlashBackdrop = { link = "Comment" },
-            FlashCurrent = { link = "IncSearch" },
-            FlashCursor = { link = "Cursor" },
-            FlashLabel = { fg = palette.ansi.black, bg = palette.ansi.green, bold = true },
-            FlashMatch = { link = "Search" },
-            FlashPrompt = { link = "MsgArea" },
-            FlashPromptIcon = { link = "Special" },
+            MyGitBlame = { fg = palette.brights.black },
         },
     },
 
@@ -41,7 +30,7 @@ M.all_highlights = {
         vim = {
             Normal = { fg = palette.normal },
             NormalNC = { fg = palette.normal },
-            NormalFloat = {},
+            NormalFloat = { fg = palette.normal },
             EndOfBuffer = { fg = palette.normal },
             NonText = { fg = palette.extra.gray2 },
             SpecialKey = { link = "NonText" },
@@ -73,15 +62,15 @@ M.all_highlights = {
             Visual = { bg = palette.extra.gray1 },
             VisualNOS = { link = "Visual" },
             Search = { fg = palette.normal, bg = palette.ansi.black },
-            IncSearch = { fg = palette.normal, bg = palette.ansi.black },
-            CurSearch = { link = "IncSearch" },
-            Substitute = { fg = palette.normal, bg = palette.ansi.red },
+            IncSearch = { fg = palette.ansi.white, bg = palette.ansi.black },
+            CurSearch = { fg = palette.ansi.yellow, bg = palette.ansi.black },
+            Substitute = { fg = palette.background, bg = palette.ansi.red, bold = true },
             MatchParen = { bold = true, fg = palette.normal, bg = palette.extra.gray4 },
             QuickFixLine = { link = "CursorLine" },
             SnippetTabstop = { link = "Visual" },
             ComplMatchIns = {},
 
-            StatusLine = { fg = palette.normal, bg = none },
+            StatusLine = { fg = palette.normal, bg = "NONE" },
             StatusLineNC = { underline = true, fg = palette.normal, bg = palette.extra.bg1, sp = palette.extra.bg1 },
             StatusLineTerm = { link = "StatusLine" },
             StatusLineTermNC = { link = "StatusLineNC" },
@@ -93,7 +82,7 @@ M.all_highlights = {
             TabLineSel = { fg = palette.normal, bg = palette.brights.black },
             TabLineFill = {},
             FloatBorder = { fg = palette.brights.black },
-            FloatTitle = {},
+            FloatTitle = { fg = palette.normal },
             FloatFooter = { link = "FloatTitle" },
 
             MsgArea = {},
@@ -113,7 +102,7 @@ M.all_highlights = {
             PmenuExtra = { link = "Pmenu" },
             PmenuExtraSel = { link = "PmenuSel" },
             PmenuSbar = { link = "Pmenu" },
-            PmenuThumb = { bg = none },
+            PmenuThumb = { bg = "NONE" },
             WildMenu = { link = "Pmenu" },
 
             Added = { fg = palette.ansi.green, bg = palette.extra.gray4 },
@@ -129,10 +118,10 @@ M.all_highlights = {
             SpellLocal = { undercurl = true, sp = palette.ansi.blue },
             SpellRare = { undercurl = true, sp = palette.ansi.blue },
 
-            Comment = { italic = true, nocombine = true, fg = palette.brights.black, bg = none },
+            Comment = { italic = true, nocombine = true, fg = palette.brights.black, bg = "NONE" },
             SpecialComment = { link = "Special" },
             Todo = { fg = palette.normal, bg = palette.ansi.cyan },
-            Error = { fg = palette.normal },
+            Error = { fg = palette.ansi.red, bold = true },
 
             Constant = { bold = true, fg = palette.normal },
             String = { fg = palette.ansi.green },
@@ -163,7 +152,6 @@ M.all_highlights = {
             Structure = { link = "Type" },
             Typedef = { link = "Type" },
 
-            -- Special = { fg = palette.normal },
             Special = { fg = palette.brights.black },
             SpecialChar = { link = "Special" },
             Tag = { fg = palette.brights.white },
@@ -177,7 +165,7 @@ M.all_highlights = {
             LspReferenceTarget = { link = "LspReferenceText" },
             LspReferenceText = { bg = palette.extra.gray4 },
             LspReferenceWrite = { bg = palette.extra.gray4 },
-            LspSignatureActiveParameter = { fg = palette.normal },
+            LspSignatureActiveParameter = { fg = palette.normal, bold = true, underline = true },
 
             DiagnosticError = { fg = palette.ansi.red },
             DiagnosticWarn = { fg = palette.ansi.yellow },
@@ -217,159 +205,8 @@ M.all_highlights = {
             DiagnosticVirtualLinesHint = { link = "DiagnosticHint" },
             DiagnosticVirtualLinesOk = { link = "DiagnosticOk" },
 
-            NvimInternalError = { fg = palette.normal, bg = "Red" },
+            NvimInternalError = { fg = palette.background, bg = palette.ansi.red, bold = true },
             NvimSpacing = { link = "Normal" },
-
-            NvimAssignment = { link = "Operator" },
-            NvimPlainAssignment = { link = "NvimAssignment" },
-            NvimAugmentedAssignment = { link = "NvimAssignment" },
-            NvimAssignmentWithAddition = { link = "NvimAugmentedAssignment" },
-            NvimAssignmentWithSubtraction = { link = "NvimAugmentedAssignment" },
-            NvimAssignmentWithConcatenation = { link = "NvimAugmentedAssignment" },
-
-            NvimOperator = { link = "Operator" },
-            NvimUnaryOperator = { link = "NvimOperator" },
-            NvimUnaryPlus = { link = "NvimUnaryOperator" },
-            NvimUnaryMinus = { link = "NvimUnaryOperator" },
-            NvimNot = { link = "NvimUnaryOperator" },
-            NvimBinaryOperator = { link = "NvimOperator" },
-            NvimComparison = { link = "NvimBinaryOperator" },
-            NvimComparisonModifier = { link = "NvimComparison" },
-            NvimBinaryPlus = { link = "NvimBinaryOperator" },
-            NvimBinaryMinus = { link = "NvimBinaryOperator" },
-            NvimConcat = { link = "NvimBinaryOperator" },
-            NvimConcatOrSubscript = { link = "NvimConcat" },
-            NvimOr = { link = "NvimBinaryOperator" },
-            NvimAnd = { link = "NvimBinaryOperator" },
-            NvimMultiplication = { link = "NvimBinaryOperator" },
-            NvimDivision = { link = "NvimBinaryOperator" },
-            NvimMod = { link = "NvimBinaryOperator" },
-            NvimTernary = { link = "NvimOperator" },
-            NvimTernaryColon = { link = "NvimTernary" },
-
-            NvimParenthesis = { link = "Delimiter" },
-            NvimLambda = { link = "NvimParenthesis" },
-            NvimNestingParenthesis = { link = "NvimParenthesis" },
-            NvimCallingParenthesis = { link = "NvimParenthesis" },
-            NvimSubscript = { link = "NvimParenthesis" },
-            NvimSubscriptBracket = { link = "NvimSubscript" },
-            NvimSubscriptColon = { link = "NvimSubscript" },
-            NvimCurly = { link = "NvimSubscript" },
-            NvimContainer = { link = "NvimParenthesis" },
-            NvimDict = { link = "NvimContainer" },
-            NvimList = { link = "NvimContainer" },
-            NvimColon = { link = "Delimiter" },
-            NvimComma = { link = "Delimiter" },
-            NvimArrow = { link = "Delimiter" },
-            NvimFigureBrace = { link = "NvimInternalError" },
-
-            NvimIdentifier = { link = "Identifier" },
-            NvimIdentifierScope = { link = "NvimIdentifier" },
-            NvimIdentifierScopeDelimiter = { link = "NvimIdentifier" },
-            NvimIdentifierName = { link = "NvimIdentifier" },
-            NvimIdentifierKey = { link = "NvimIdentifier" },
-            NvimRegister = { link = "SpecialChar" },
-            NvimOptionSigil = { link = "Type" },
-            NvimOptionName = { link = "NvimIdentifier" },
-            NvimOptionScope = { link = "NvimIdentifierScope" },
-            NvimOptionScopeDelimiter = { link = "NvimIdentifierScopeDelimiter" },
-            NvimEnvironmentSigil = { link = "NvimOptionSigil" },
-            NvimEnvironmentName = { link = "NvimIdentifier" },
-
-            NvimNumber = { link = "Number" },
-            NvimFloat = { link = "NvimNumber" },
-            NvimNumberPrefix = { link = "Type" },
-
-            NvimString = { link = "String" },
-            NvimStringBody = { link = "NvimString" },
-            NvimStringQuote = { link = "NvimString" },
-            NvimStringSpecial = { link = "SpecialChar" },
-            NvimSingleQuote = { link = "NvimStringQuote" },
-            NvimSingleQuotedBody = { link = "NvimStringBody" },
-            NvimSingleQuotedQuote = { link = "NvimStringSpecial" },
-            NvimSingleQuotedUnknownEscape = { link = "NvimInternalError" },
-            NvimDoubleQuote = { link = "NvimStringQuote" },
-            NvimDoubleQuotedBody = { link = "NvimStringBody" },
-            NvimDoubleQuotedEscape = { link = "NvimStringSpecial" },
-            NvimDoubleQuotedUnknownEscape = { link = "NvimInvalidValue" },
-
-            NvimInvalid = { link = "Error" },
-            NvimInvalidSpacing = { link = "ErrorMsg" },
-
-            NvimInvalidAssignment = { link = "NvimInvalid" },
-            NvimInvalidPlainAssignment = { link = "NvimInvalidAssignment" },
-            NvimInvalidAugmentedAssignment = { link = "NvimInvalidAssignment" },
-            NvimInvalidAssignmentWithAddition = { link = "NvimInvalidAugmentedAssignment" },
-            NvimInvalidAssignmentWithSubtraction = { link = "NvimInvalidAugmentedAssignment" },
-            NvimInvalidAssignmentWithConcatenation = { link = "NvimInvalidAugmentedAssignment" },
-
-            NvimInvalidOperator = { link = "NvimInvalid" },
-            NvimInvalidUnaryOperator = { link = "NvimInvalidOperator" },
-            NvimInvalidUnaryPlus = { link = "NvimInvalidUnaryOperator" },
-            NvimInvalidUnaryMinus = { link = "NvimInvalidUnaryOperator" },
-            NvimInvalidNot = { link = "NvimInvalidUnaryOperator" },
-            NvimInvalidBinaryOperator = { link = "NvimInvalidOperator" },
-            NvimInvalidComparison = { link = "NvimInvalidBinaryOperator" },
-            NvimInvalidComparisonModifier = { link = "NvimInvalidComparison" },
-            NvimInvalidBinaryPlus = { link = "NvimInvalidBinaryOperator" },
-            NvimInvalidBinaryMinus = { link = "NvimInvalidBinaryOperator" },
-            NvimInvalidConcat = { link = "NvimInvalidBinaryOperator" },
-            NvimInvalidConcatOrSubscript = { link = "NvimInvalidConcat" },
-            NvimInvalidOr = { link = "NvimInvalidBinaryOperator" },
-            NvimInvalidAnd = { link = "NvimInvalidBinaryOperator" },
-            NvimInvalidMultiplication = { link = "NvimInvalidBinaryOperator" },
-            NvimInvalidDivision = { link = "NvimInvalidBinaryOperator" },
-            NvimInvalidMod = { link = "NvimInvalidBinaryOperator" },
-            NvimInvalidTernary = { link = "NvimInvalidOperator" },
-            NvimInvalidTernaryColon = { link = "NvimInvalidTernary" },
-
-            NvimInvalidDelimiter = { link = "NvimInvalid" },
-            NvimInvalidParenthesis = { link = "NvimInvalidDelimiter" },
-            NvimInvalidLambda = { link = "NvimInvalidParenthesis" },
-            NvimInvalidNestingParenthesis = { link = "NvimInvalidParenthesis" },
-            NvimInvalidCallingParenthesis = { link = "NvimInvalidParenthesis" },
-            NvimInvalidSubscript = { link = "NvimInvalidParenthesis" },
-            NvimInvalidSubscriptBracket = { link = "NvimInvalidSubscript" },
-            NvimInvalidSubscriptColon = { link = "NvimInvalidSubscript" },
-            NvimInvalidCurly = { link = "NvimInvalidSubscript" },
-            NvimInvalidContainer = { link = "NvimInvalidParenthesis" },
-            NvimInvalidDict = { link = "NvimInvalidContainer" },
-            NvimInvalidList = { link = "NvimInvalidContainer" },
-            NvimInvalidColon = { link = "NvimInvalidDelimiter" },
-            NvimInvalidComma = { link = "NvimInvalidDelimiter" },
-            NvimInvalidArrow = { link = "NvimInvalidDelimiter" },
-            NvimInvalidFigureBrace = { link = "NvimInvalidDelimiter" },
-
-            NvimInvalidValue = { link = "NvimInvalid" },
-            NvimInvalidIdentifier = { link = "NvimInvalidValue" },
-            NvimInvalidIdentifierScope = { link = "NvimInvalidIdentifier" },
-            NvimInvalidIdentifierScopeDelimiter = { link = "NvimInvalidIdentifier" },
-            NvimInvalidIdentifierName = { link = "NvimInvalidIdentifier" },
-            NvimInvalidIdentifierKey = { link = "NvimInvalidIdentifier" },
-            NvimInvalidRegister = { link = "NvimInvalidValue" },
-            NvimInvalidOptionSigil = { link = "NvimInvalidIdentifier" },
-            NvimInvalidOptionName = { link = "NvimInvalidIdentifier" },
-            NvimInvalidOptionScope = { link = "NvimInvalidIdentifierScope" },
-            NvimInvalidOptionScopeDelimiter = { link = "NvimInvalidIdentifierScopeDelimiter" },
-            NvimInvalidEnvironmentSigil = { link = "NvimInvalidOptionSigil" },
-            NvimInvalidEnvironmentName = { link = "NvimInvalidIdentifier" },
-
-            NvimInvalidNumber = { link = "NvimInvalidValue" },
-            NvimInvalidFloat = { link = "NvimInvalidNumber" },
-            NvimInvalidNumberPrefix = { link = "NvimInvalidNumber" },
-
-            NvimInvalidString = { link = "NvimInvalidValue" },
-            NvimInvalidStringBody = { link = "NvimStringBody" },
-            NvimInvalidStringQuote = { link = "NvimInvalidString" },
-            NvimInvalidStringSpecial = { link = "NvimStringSpecial" },
-            NvimInvalidSingleQuote = { link = "NvimInvalidStringQuote" },
-            NvimInvalidSingleQuotedBody = { link = "NvimInvalidStringBody" },
-            NvimInvalidSingleQuotedQuote = { link = "NvimInvalidStringSpecial" },
-            NvimInvalidSingleQuotedUnknownEscape = { link = "NvimInternalError" },
-            NvimInvalidDoubleQuote = { link = "NvimInvalidStringQuote" },
-            NvimInvalidDoubleQuotedBody = { link = "NvimInvalidStringBody" },
-            NvimInvalidDoubleQuotedEscape = { link = "NvimInvalidStringSpecial" },
-            NvimInvalidDoubleQuotedUnknownEscape = { link = "NvimInvalidValue" },
         },
 
         treesitter = {
@@ -475,18 +312,15 @@ M.all_highlights = {
             MiniCompletionDeprecated = { strikethrough = true, fg = palette.normal },
             MiniCompletionInfoBorderOutdated = { fg = palette.normal },
 
-            MiniAnimateCursor = { reverse = true, nocombine = true },
-            MiniAnimateNormalFloat = { link = "NormalFloat" },
+            MiniCursorword = { underline = true },
+            MiniCursorwordCurrent = { underline = true },
+
             MiniHipatternsFixme = { fg = palette.normal, bg = palette.extra.gray5 },
             MiniHipatternsHack = { fg = palette.normal, bg = palette.extra.gray1 },
             MiniHipatternsTodo = { fg = palette.normal, bg = palette.ansi.black },
             MiniHipatternsNote = { fg = palette.normal, bg = palette.extra.gray4 },
 
-            MiniJump2dDim = { link = "Comment" },
-            MiniJump2dSpot = { bold = true, fg = palette.normal, bg = palette.ansi.green },
-            MiniJump2dSpotUnique = { bold = true, fg = palette.normal, bg = palette.ansi.cyan },
-            MiniJump = { link = "SpellRare" },
-            MiniJump2dSpotAhead = { nocombine = true, fg = palette.normal },
+            MiniTrailspace = { bg = palette.ansi.red },
 
             MiniDiffSignAdd = { fg = palette.ansi.green, bold = true },
             MiniDiffSignDelete = { fg = palette.ansi.red, bold = true },
@@ -497,11 +331,11 @@ M.all_highlights = {
             MiniDiffOverAdd = { link = "DiffAdd" },
 
             MiniFilesCursorLine = { link = "CursorLine" },
-            MiniFilesNormal = { fg = palette.normal },
+            MiniFilesNormal = { link = "NormalFloat" },
             MiniFilesTitle = { link = "FloatTitle" },
             MiniFilesTitleFocused = { bold = true, fg = palette.normal },
             MiniFilesBorder = { link = "FloatBorder" },
-            MiniFilesBorderModified = { link = "DiagnosticFloatingWarn" },
+            MiniFilesBorderModified = { fg = palette.ansi.yellow },
             MiniFilesDirectory = { link = "Directory" },
             MiniFilesFile = { fg = palette.normal },
 
@@ -528,7 +362,7 @@ M.all_highlights = {
             MiniPickPromptPrefix = { fg = palette.brights.black },
             MiniPickPrompt = { fg = palette.normal },
             MiniPickBorder = { link = "FloatBorder" },
-            MiniPickBorderBusy = { link = "DiagnosticFloatingWarn" },
+            MiniPickBorderBusy = { fg = palette.ansi.yellow },
             MiniPickBorderText = { link = "FloatTitle" },
             MiniPickIconDirectory = { link = "Directory" },
             MiniPickNormal = { link = "NormalFloat" },
@@ -547,10 +381,37 @@ M.all_highlights = {
             MiniClueSeparator = { fg = palette.normal },
             MiniClueTitle = { link = "FloatTitle" },
 
-            MiniOperatorsExchangeFrom = { link = "IncSearch" },
-
             MiniIndentscopeSymbol = { fg = palette.extra.gray6 },
             MiniIndentscopePrefix = { nocombine = true },
+
+            MiniJump = { fg = palette.background, bg = palette.ansi.yellow, bold = true },
+            MiniJump2dDim = { link = "Comment" },
+            MiniJump2dSpot = { fg = palette.background, bg = palette.ansi.green, bold = true },
+            MiniJump2dSpotUnique = { link = "MiniJump2dSpot" },
+            MiniJump2dSpotAhead = { fg = palette.background, bg = palette.ansi.cyan },
+
+            MiniStatuslineModeNormal = { fg = palette.normal, bg = "NONE" },
+            MiniStatuslineModeInsert = { fg = palette.ansi.green, bg = "NONE" },
+            MiniStatuslineModeVisual = { fg = palette.ansi.magenta, bg = "NONE" },
+            MiniStatuslineModeReplace = { fg = palette.ansi.red, bg = "NONE" },
+            MiniStatuslineModeCommand = { fg = palette.ansi.yellow, bg = "NONE" },
+            MiniStatuslineModeOther = { fg = palette.ansi.cyan, bg = "NONE" },
+            MiniStatuslineInactive = { fg = palette.extra.gray2, bg = "NONE" },
+            MiniStatuslineDevinfo = { link = "StatusLine" },
+            MiniStatuslineFilename = { link = "StatusLine" },
+            MiniStatuslineFileinfo = { link = "StatusLine" },
+        },
+    },
+
+    rainbow_delimiters = {
+        vim = {
+            RainbowDelimiterRed = { fg = palette.ansi.red },
+            RainbowDelimiterYellow = { fg = palette.ansi.yellow },
+            RainbowDelimiterBlue = { fg = palette.ansi.blue },
+            RainbowDelimiterOrange = { fg = palette.brights.yellow },
+            RainbowDelimiterGreen = { fg = palette.ansi.green },
+            RainbowDelimiterViolet = { fg = palette.ansi.magenta },
+            RainbowDelimiterCyan = { fg = palette.ansi.cyan },
         },
     },
 
@@ -643,21 +504,9 @@ M.all_highlights = {
         },
     },
 
-    c_sharp = {
-        treesitter = {
-            ["@module.c_sharp"] = { link = "@module" },
-        },
-    },
-
     css = {
         treesitter = {
             ["@type.css"] = { link = "@tag" },
-        },
-    },
-
-    elixir = {
-        treesitter = {
-            ["@module.elixir"] = { link = "@type" },
         },
     },
 
@@ -740,20 +589,6 @@ M.all_highlights = {
         },
     },
 
-    nix = {
-        treesitter = {
-            ["@string.special.path.nix"] = { link = "@string" },
-            ["@variable.member.nix"] = { link = "@variable.member" },
-            ["@variable.parameter.nix"] = { link = "@variable.parameter" },
-        },
-    },
-
-    php = {
-        treesitter = {
-            ["@module.php"] = { link = "@constructor.php" },
-        },
-    },
-
     python = {
         lsp = {
             ["@lsp.type.class.python"] = { link = "@lsp.type.class" },
@@ -766,13 +601,6 @@ M.all_highlights = {
         },
     },
 
-    ruby = {
-        treesitter = {
-            ["@label.ruby"] = { link = "Normal" },
-            ["@string.special.symbol.ruby"] = { link = "@constant" },
-        },
-    },
-
     rust = {
         treesitter = {
             ["@constant.builtin.rust"] = { link = "Number" },
@@ -780,13 +608,6 @@ M.all_highlights = {
             ["@keyword.storage.lifetime.punctuation.rust"] = { link = "@markup.list.rust" },
             ["@keyword.storage.lifetime.rust"] = { link = "@tag.rust" },
             ["@module.rust"] = {},
-        },
-    },
-
-    scss = {
-        treesitter = {
-            ["@property.scss"] = { link = "@constant" },
-            ["@variable.scss"] = { link = "@variable.parameter" },
         },
     },
 
@@ -826,4 +647,4 @@ M.all_highlights = {
     },
 }
 
-return M.apply_highlight()
+M.apply_highlight()

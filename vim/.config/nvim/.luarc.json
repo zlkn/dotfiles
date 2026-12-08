@@ -13,7 +13,6 @@
   },
   "diagnostics": {
     "globals": [
-      "none",
       "luv",
       "vim",
       "MiniMisc",
