@@ -531,6 +531,7 @@ M.all_highlights = {
             ["@module.builtin.lua"] = { link = "@module.builtin" },
             ["@operator.lua"] = { link = "Operator" },
             ["@property.lua"] = { link = "@property" },
+            ["@constructor.lua"] = { link = "Special" },
         },
     },
 
