@@ -81,6 +81,11 @@ H.get_target = function(buf)
         return
     end
 
+    local status = summary.status or ""
+    if status == "??" or status == "!!" or vim.startswith(status, "A") then
+        return
+    end
+
     local root = summary.root
     if not vim.startswith(fname, root .. "/") then
         fname, root = vim.uv.fs_realpath(fname), vim.uv.fs_realpath(root) or root
@@ -89,7 +94,7 @@ H.get_target = function(buf)
 end
 
 H.build_cmd = function(buf, fname, root, line)
-    local cmd = { "git", "blame", "-L", line .. "," .. line, "--porcelain" }
+    local cmd = { "git", "--no-optional-locks", "-c", "gc.auto=0", "blame", "-L", line .. "," .. line, "--porcelain" }
     local opts = { text = true, cwd = root, timeout = 3000, stderr = false }
 
     if vim.bo[buf].modified then
