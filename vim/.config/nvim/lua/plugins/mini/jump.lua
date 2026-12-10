@@ -3,7 +3,6 @@ MiniMisc.safely("later", function()
 
     local jump2d = require("mini.jump2d")
     jump2d.setup({
-        labels = "asdfghjklqwertyuiopzxcvbnm",
         view = {
             dim = true,
             n_steps_ahead = 2,
@@ -11,10 +10,6 @@ MiniMisc.safely("later", function()
         allowed_lines = {
             blank = false,
             fold = false,
-        },
-        allowed_windows = {
-            current = true,
-            not_current = true,
         },
         mappings = {
             start_jumping = "",
@@ -101,7 +96,7 @@ MiniMisc.safely("later", function()
 
     vim.api.nvim_create_autocmd("CmdlineLeave", {
         group = group,
-        pattern = { "/", "?" },
+        pattern = { "/", "\\?" },
         callback = function()
             if vim.v.event.abort or vim.fn.reg_executing() ~= "" then
                 return
