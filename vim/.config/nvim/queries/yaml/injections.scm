@@ -8,8 +8,9 @@
     (block_scalar) @injection.content)) @_pair
   (#has-prev-lang-comment? @_pair)
   (#set-lang-from-prev-comment! @_pair)
-  ; Start parse only after block indicator
-  (#offset! @injection.content 1 0 0 0))
+  ; Start parse at column 0 of the line after the block indicator (`|`, `>`, etc.)
+  (#offset-next-line! @injection.content)
+  (#set! injection.include-children))
 
 ((block_mapping_pair
   value: (flow_node
@@ -29,16 +30,17 @@
   ; Don't parse surrounding quotes as injected language
   (#offset! @injection.content 0 1 0 -1))
 
-; Go template injection (e.g. ArgoCD ApplicationSet `{{ .field }}` / `{{ $var }}`)
+; Go template injection (e.g. ArgoCD ApplicationSet `{{ .field }}`, `{{ $var }}`, `{{ dig "k" "v" . }}`)
 ((block_scalar) @injection.content
   (#not-has-prev-lang-comment? @injection.content)
-  (#match? @injection.content "\\$@<!\\{\\{-?\\s*((if|else\\s+if|range|with)\\s+)?[.$]\\_.*\\}\\}")
-  (#offset! @injection.content 1 0 0 0)
+  (#match? @injection.content "\\$@<!\\{\\{-?([^}]*\\s)?[.$]\\_.*\\}\\}")
+  (#offset-next-line! @injection.content)
+  (#set! injection.include-children)
   (#set! injection.language "gotmpl"))
 
 ((plain_scalar) @injection.content
   (#not-has-prev-lang-comment? @injection.content)
-  (#match? @injection.content "\\$@<!\\{\\{-?\\s*((if|else\\s+if|range|with)\\s+)?[.$]\\_.*\\}\\}")
+  (#match? @injection.content "\\$@<!\\{\\{-?([^}]*\\s)?[.$]\\_.*\\}\\}")
   (#set! injection.language "gotmpl"))
 
 ([
@@ -46,21 +48,22 @@
   (single_quote_scalar)
 ] @injection.content
   (#not-has-prev-lang-comment? @injection.content)
-  (#match? @injection.content "\\$@<!\\{\\{-?\\s*((if|else\\s+if|range|with)\\s+)?[.$]\\_.*\\}\\}")
+  (#match? @injection.content "\\$@<!\\{\\{-?([^}]*\\s)?[.$]\\_.*\\}\\}")
   (#offset! @injection.content 0 1 0 -1)
   (#set! injection.language "gotmpl"))
 
 ; Jinja template injection (skip GitHub Actions `${{ ... }}`, Go templates, and explicit `# language=` blocks)
 ((block_scalar) @injection.content
   (#not-has-prev-lang-comment? @injection.content)
-  (#not-match? @injection.content "\\$@<!\\{\\{-?\\s*((if|else\\s+if|range|with)\\s+)?[.$]\\_.*\\}\\}")
+  (#not-match? @injection.content "\\$@<!\\{\\{-?([^}]*\\s)?[.$]\\_.*\\}\\}")
   (#match? @injection.content "(\\$@<!\\{\\{\\_.*\\}\\}|\\{\\%\\_.*\\%\\})")
-  (#offset! @injection.content 1 0 0 0)
+  (#offset-next-line! @injection.content)
+  (#set! injection.include-children)
   (#set! injection.language "jinja"))
 
 ((plain_scalar) @injection.content
   (#not-has-prev-lang-comment? @injection.content)
-  (#not-match? @injection.content "\\$@<!\\{\\{-?\\s*((if|else\\s+if|range|with)\\s+)?[.$]\\_.*\\}\\}")
+  (#not-match? @injection.content "\\$@<!\\{\\{-?([^}]*\\s)?[.$]\\_.*\\}\\}")
   (#match? @injection.content "(\\$@<!\\{\\{\\_.*\\}\\}|\\{\\%\\_.*\\%\\})")
   (#set! injection.language "jinja"))
 
@@ -69,7 +72,7 @@
   (single_quote_scalar)
 ] @injection.content
   (#not-has-prev-lang-comment? @injection.content)
-  (#not-match? @injection.content "\\$@<!\\{\\{-?\\s*((if|else\\s+if|range|with)\\s+)?[.$]\\_.*\\}\\}")
+  (#not-match? @injection.content "\\$@<!\\{\\{-?([^}]*\\s)?[.$]\\_.*\\}\\}")
   (#match? @injection.content "(\\$@<!\\{\\{\\_.*\\}\\}|\\{\\%\\_.*\\%\\})")
   (#offset! @injection.content 0 1 0 -1)
   (#set! injection.language "jinja"))
