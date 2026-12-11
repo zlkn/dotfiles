@@ -25,15 +25,14 @@ MiniMisc.safely("now", function()
         lua_ls = {
             cmd = { "lua-language-server" },
             filetypes = { "lua" },
-            on_init = function(client)
-                if client.workspace_folders then
-                    local path = client.workspace_folders[1].name
-                    if vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc") then
-                        return
-                    end
+            before_init = function(params, config)
+                local path = (type(params.workspaceFolders) == "table" and params.workspaceFolders[1] and params.workspaceFolders[1].name)
+                    or config.root_dir
+                if path and (vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc")) then
+                    return
                 end
 
-                client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
+                config.settings.Lua = vim.tbl_deep_extend("force", config.settings.Lua, {
                     runtime = {
                         version = "LuaJIT",
                     },
