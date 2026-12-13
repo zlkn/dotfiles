@@ -90,7 +90,7 @@ M.all_highlights = {
             ModeMsg = { bold = true, fg = palette.normal },
             MoreMsg = { bold = true, fg = palette.normal },
             Question = { link = "MoreMsg" },
-            WarningMsg = { fg = palette.ansi.yellow, bold = true },
+            WarningMsg = { fg = palette.ansi.magenta, bold = true },
             ErrorMsg = { fg = palette.ansi.red, bold = true },
 
             Pmenu = { fg = palette.normal, bg = palette.extra.gray1 },
@@ -168,7 +168,7 @@ M.all_highlights = {
             LspSignatureActiveParameter = { fg = palette.normal, bold = true, underline = true },
 
             DiagnosticError = { fg = palette.ansi.red },
-            DiagnosticWarn = { fg = palette.ansi.yellow },
+            DiagnosticWarn = { fg = palette.ansi.magenta },
             DiagnosticInfo = { fg = palette.ansi.blue },
             DiagnosticHint = { fg = palette.ansi.cyan },
             DiagnosticOk = { fg = palette.ansi.green },
@@ -322,9 +322,9 @@ M.all_highlights = {
 
             MiniTrailspace = { bg = palette.ansi.red },
 
-            MiniDiffSignAdd = { fg = palette.ansi.green, bold = true },
-            MiniDiffSignDelete = { fg = palette.ansi.red, bold = true },
-            MiniDiffSignChange = { fg = palette.ansi.yellow, bold = true },
+            MiniDiffSignAdd = { fg = palette.ansi.green, },
+            MiniDiffSignDelete = { fg = palette.ansi.red, },
+            MiniDiffSignChange = { fg = palette.ansi.yellow, },
             MiniDiffOverContext = { fg = palette.normal, bg = palette.ansi.black },
             MiniDiffOverChange = { link = "DiffChange" },
             MiniDiffOverDelete = { link = "DiffDelete" },
