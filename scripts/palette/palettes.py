@@ -21,7 +21,7 @@ AQUA_DAY: Palette = {
     "bright_red": "#a53467",
     "bright_green": "#1e763c",
     "bright_yellow": "#895026",
-    "bright_blue": "#2b5a8f",
+    "bright_blue": "#3c638f",
     "bright_magenta": "#794091",
     "bright_cyan": "#007474",
     "bright_white": "#334957",
