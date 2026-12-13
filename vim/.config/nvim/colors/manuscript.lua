@@ -126,8 +126,8 @@ M.all_highlights = {
             Constant = { bold = true, fg = palette.normal },
             String = { fg = palette.ansi.green },
             Character = { link = "String" },
-            Number = { fg = palette.ansi.blue },
-            Boolean = { fg = palette.ansi.blue, bold = true },
+            Number = { fg = palette.ansi.white, italic = true },
+            Boolean = { fg = palette.ansi.white, italic = true, bold = true },
             Float = { link = "Number" },
 
             Identifier = { fg = palette.normal },
@@ -138,7 +138,7 @@ M.all_highlights = {
             Repeat = { link = "Conditional" },
             Label = { link = "Conditional" },
             Operator = { fg = palette.normal },
-            Keyword = { fg = palette.brights.white },
+            Keyword = { fg = palette.brights.blue },
             Exception = { link = "Keyword" },
 
             PreProc = { fg = palette.ansi.white, bold = true },
