@@ -133,8 +133,8 @@ M.all_highlights = {
             Identifier = { fg = palette.normal },
             Function = { fg = palette.ansi.yellow },
 
-            Statement = { fg = palette.ansi.magenta },
-            Conditional = { fg = palette.ansi.magenta },
+            Statement = { fg = palette.ansi.blue },
+            Conditional = { fg = palette.ansi.blue },
             Repeat = { link = "Conditional" },
             Label = { link = "Conditional" },
             Operator = { fg = palette.normal },
