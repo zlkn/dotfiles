@@ -21,7 +21,7 @@ map("n", "L", "<cmd>bnext<CR>", { desc = "Next buffer", silent = true })
 map("n", "H", "<cmd>bprev<CR>", { desc = "Prev buffer", silent = true })
 
 -- Quit / Write
-map("n", "<leader>qq", "<cmd>q<CR>", { desc = "Quit window", silent = true })
+map("n", "<leader>qq", "<cmd>q!<CR>", { desc = "Quit window", silent = true })
 map("n", "<leader>wq", "<cmd>wq<CR>", { desc = "Save and quit", silent = true })
 map("n", "<leader>ww", "<cmd>w<CR>", { desc = "Save buffer" })
 
