@@ -37,6 +37,10 @@
     "smart-splits.nvim": {
       "rev": "12e3fed9727567309770ff81083a380ad73912ec",
       "src": "https://github.com/mrjones2014/smart-splits.nvim"
+    },
+    "zenbones.nvim": {
+      "rev": "8304d8df9b823ff11e103afa62f38c39f534abe6",
+      "src": "https://github.com/zenbones-theme/zenbones.nvim"
     }
   }
 }
