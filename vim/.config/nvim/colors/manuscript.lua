@@ -417,10 +417,10 @@ M.all_highlights = {
 
     treesitter_context = {
         vim = {
-            TreesitterContext = { link = "CursorLine" },
-            TreesitterContextBottom = { link = "CursorLine" },
-            TreesitterContextLineNumber = { link = "CursorLine" },
-            TreesitterContextLineNumberBottom = { link = "CursorLine" },
+            TreesitterContext = { bg = palette.selection, fg = palette.brights.black },
+            TreesitterContextBottom = { bg = palette.selection, fg = palette.brights.black },
+            TreesitterContextLineNumber = { bg = palette.selection, fg = palette.brights.black },
+            TreesitterContextLineNumberBottom = { bg = palette.selection, fg = palette.brights.black },
             TreesitterContextSeparator = { link = "FloatBorder" },
         },
     },
@@ -477,6 +477,7 @@ M.all_highlights = {
         lsp = {
             ["@lsp.type.class.yaml.ansible"] = { link = "Function" },
             ["@lsp.type.method.yaml.ansible"] = { link = "StorageClass" },
+            ["@lsp.type.keyword.yaml.ansible"] = { link = "Tag" }
         },
     },
 
@@ -547,6 +548,7 @@ M.all_highlights = {
     terraform = {
         lsp = {
             ["@lsp.mod.defaultLibrary.terraform"] = { fg = palette.normal, bold = true },
+            ["@variable.builtin.terraform"] = { fg = palette.ansi.magenta },
         },
     },
 
