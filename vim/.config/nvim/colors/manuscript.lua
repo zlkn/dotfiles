@@ -4,8 +4,7 @@ if vim.g.syntax_on then
 end
 vim.g.colors_name = "manuscript"
 
-package.loaded.palette = nil
-local palette = require("palette")
+local palette = require("palette").get()
 local M = {}
 
 M.apply_highlight = function()
