@@ -262,7 +262,7 @@ M.all_highlights = {
 
             ["@property"] = { link = "@variable.member" },
             ["@variable"] = { link = "Identifier" },
-            ["@variable.builtin"] = { link = "Number" },
+            -- ["@variable.builtin"] = { link = "Number" },
             ["@variable.parameter.builtin"] = { link = "@variable" },
 
             ["@type"] = { link = "Type" },
@@ -280,7 +280,8 @@ M.all_highlights = {
             ["@lsp.type.interface"]     = { link = "@type" },
             ["@lsp.type.keyword"]       = { link = "@keyword" },
             ["@lsp.type.macro"]         = { link = "@constant.macro" },
-            ["@lsp.type.method"]        = { link = "@function.method" },
+            ["@lsp.type.method"]        = { link = "Normal" },
+            ["@function.method.call"]   = { link = "Normal" },
             ["@lsp.type.modifier"]      = { link = "@type.qualifier" },
             ["@lsp.type.namespace"]     = { link = "@module" },
             ["@lsp.type.number"]        = { link = "@number" },
