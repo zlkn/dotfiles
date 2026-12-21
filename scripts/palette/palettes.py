@@ -21,7 +21,7 @@ AQUA_DAY: Palette = {
     # "ansi_white": "#4d4138",
     "ansi_white": "#4b4c4d",
     # "bright_black": "#5d6976",
-    "bright_black": "#766b5d",
+    "bright_black": "#766d62",
     # "bright_black": "#a49e9a",
     "bright_red": "#a53467",
     "bright_green": "#25713f",

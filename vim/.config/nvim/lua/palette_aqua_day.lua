@@ -16,14 +16,14 @@ local palette = {
         white   = "#4b4c4d",
     },
     brights = {
-        black   = "#766b5d",
+        black   = "#766d62",
         red     = "#a53467",
         green   = "#25713f",
         yellow  = "#895026",
         blue    = "#346296",
         magenta = "#754988",
         cyan    = "#257a7a",
-        white   = "#445f70",
+        white   = "#486475",
     },
     extra = {
         bg1        = "#f2f2f2",
