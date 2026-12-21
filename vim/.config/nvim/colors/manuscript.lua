@@ -270,7 +270,7 @@ M.all_highlights = {
         },
 
         lsp = {
-            ["@lsp.type.class"]         = { link = "Normal" },
+            -- ["@lsp.type.class"]         = { link = "Normal" },
             ["@lsp.type.comment"]       = { link = "@comment" },
             ["@lsp.type.decorator"]     = { link = "@attribute" },
             ["@lsp.type.enum"]          = { link = "@type" },

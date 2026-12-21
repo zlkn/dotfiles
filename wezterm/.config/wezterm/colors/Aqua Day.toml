@@ -8,7 +8,7 @@ background = "#ebe9e9"
 
 cursor_fg = "#4b4c4d"
 cursor_bg = "#15609f"
-cursor_border = "#486475"
+cursor_border = "#576673"
 
 selection_fg = "#4b4c4d"
 selection_bg = "#d1d1d1"
@@ -36,7 +36,7 @@ brights = [
     "#346296",
     "#754988",
     "#257a7a",
-    "#486475",
+    "#576673",
 ]
 
 copy_mode_active_highlight_bg = { Color = "#25713f" }
