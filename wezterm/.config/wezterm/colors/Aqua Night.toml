@@ -3,30 +3,30 @@
 name = "Aqua Night"
 
 [colors]
-foreground = "#ccbfb5"
-background = "#2e2e32"
+foreground = "#d7d0c7"
+background = "#38383b"
 
-cursor_fg = "#ccbfb5"
+cursor_fg = "#d7d0c7"
 cursor_bg = "#66a4df"
 cursor_border = "#acc2d1"
 
-selection_fg = "#ccbfb5"
+selection_fg = "#d7d0c7"
 selection_bg = "#47474c"
 
-scrollbar_thumb = "#ccbfb5"
-split = "#36373c"
+scrollbar_thumb = "#d7d0c7"
+split = "#2e2e30"
 
 # Before 16 colors, there were 8 colors: black, red, green, yellow, blue,
 # magenta, cyan, and white. The other 8 were added as their bright variants.
 ansi = [
-    "#4e412e",
+    "#2e2e30",
     "#da81a3",
     "#6fb282",
     "#cf9666",
     "#79a4d7",
     "#ba8fce",
     "#5cb0b0",
-    "#ccbfb5",
+    "#d7d0c7",
 ]
 brights = [
     "#8d99a6",
@@ -42,22 +42,22 @@ brights = [
 copy_mode_active_highlight_bg = { Color = "#6fb282" }
 copy_mode_active_highlight_fg = { Color = "#26262a" }
 copy_mode_inactive_highlight_bg = { Color = "#6fb282" }
-copy_mode_inactive_highlight_fg = { Color = "#2e2e32" }
+copy_mode_inactive_highlight_fg = { Color = "#2e2e30" }
 
 quick_select_label_bg = { Color = "#6fb282" }
 quick_select_label_fg = { Color = "#26262a" }
 quick_select_match_bg = { Color = "#5cb0b0" }
-quick_select_match_fg = { Color = "#2e2e32" }
+quick_select_match_fg = { Color = "#2e2e30" }
 
 # Keep the retro tab bar seamless with the terminal background.
 [colors.tab_bar]
-background = "#2e2e32"
-inactive_tab_edge = "#2e2e32"
+background = "#38383b"
+inactive_tab_edge = "#38383b"
 
 [colors.tab_bar.active_tab]
-bg_color = "#2e2e32"
-fg_color = "#ccbfb5"
+bg_color = "#38383b"
+fg_color = "#d7d0c7"
 
 [colors.tab_bar.inactive_tab]
-bg_color = "#2e2e32"
-fg_color = "#ccbfb5"
+bg_color = "#38383b"
+fg_color = "#d7d0c7"

@@ -3,18 +3,18 @@
 name = "Aqua Day"
 
 [colors]
-foreground = "#4d4138"
-background = "#ebebeb"
+foreground = "#4b4c4d"
+background = "#ebe9e9"
 
-cursor_fg = "#4d4138"
+cursor_fg = "#4b4c4d"
 cursor_bg = "#15609f"
-cursor_border = "#334957"
+cursor_border = "#445f70"
 
-selection_fg = "#4d4138"
+selection_fg = "#4b4c4d"
 selection_bg = "#d1d1d1"
 
-scrollbar_thumb = "#4d4138"
-split = "#dfdfe1"
+scrollbar_thumb = "#4b4c4d"
+split = "#e0dedc"
 
 # Before 16 colors, there were 8 colors: black, red, green, yellow, blue,
 # magenta, cyan, and white. The other 8 were added as their bright variants.
@@ -26,17 +26,17 @@ ansi = [
     "#346296",
     "#754988",
     "#257a7a",
-    "#4d4138",
+    "#4b4c4d",
 ]
 brights = [
-    "#5d6976",
+    "#766b5d",
     "#a53467",
     "#25713f",
     "#895026",
     "#346296",
     "#754988",
     "#257a7a",
-    "#334957",
+    "#445f70",
 ]
 
 copy_mode_active_highlight_bg = { Color = "#25713f" }
@@ -51,13 +51,13 @@ quick_select_match_fg = { Color = "#d7d0c7" }
 
 # Keep the retro tab bar seamless with the terminal background.
 [colors.tab_bar]
-background = "#ebebeb"
-inactive_tab_edge = "#ebebeb"
+background = "#ebe9e9"
+inactive_tab_edge = "#ebe9e9"
 
 [colors.tab_bar.active_tab]
-bg_color = "#ebebeb"
-fg_color = "#4d4138"
+bg_color = "#ebe9e9"
+fg_color = "#4b4c4d"
 
 [colors.tab_bar.inactive_tab]
-bg_color = "#ebebeb"
-fg_color = "#4d4138"
+bg_color = "#ebe9e9"
+fg_color = "#4b4c4d"
