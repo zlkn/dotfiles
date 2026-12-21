@@ -21,7 +21,7 @@ M.all_highlights = {
 
     my = {
         vim = {
-            MyGitBlame = { fg = palette.brights.white },
+            MyGitBlame = { fg = palette.brights.black },
         },
     },
 
