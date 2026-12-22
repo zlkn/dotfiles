@@ -7,7 +7,7 @@ GTY_THEMES_DIR = "gty/.config/gty/themes"
 GTY_TOML = """\
 # !!! Generated do not edit manually !!!
 background = "${background}"
-foreground = "${ansi_white}"
+foreground = "${normal}"
 selection = "${extra_gray1}"
 cursor = "${cursor}"
 

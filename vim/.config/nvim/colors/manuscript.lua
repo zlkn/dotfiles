@@ -125,8 +125,8 @@ M.all_highlights = {
             Constant = { bold = true, fg = palette.normal },
             String = { fg = palette.ansi.green },
             Character = { link = "String" },
-            Number = { fg = palette.ansi.white, italic = true },
-            Boolean = { fg = palette.ansi.white, italic = true, bold = true },
+            Number = { fg = palette.normal, italic = true },
+            Boolean = { fg = palette.normal, italic = true, bold = true },
             Float = { link = "Number" },
 
             Identifier = { fg = palette.normal },
@@ -140,20 +140,20 @@ M.all_highlights = {
             Keyword = { fg = palette.brights.blue },
             Exception = { link = "Keyword" },
 
-            PreProc = { fg = palette.ansi.white, bold = true },
+            PreProc = { fg = palette.normal, bold = true },
             Include = { link = "PreProc" },
             Define = { link = "PreProc" },
             Macro = { link = "PreProc" },
             PreCondit = { link = "PreProc" },
 
-            Type = { fg = palette.brights.white },
+            Type = { fg = palette.ansi.white },
             StorageClass = { fg = palette.ansi.cyan },
             Structure = { link = "Type" },
             Typedef = { link = "Type" },
 
             Special = { fg = palette.brights.black },
             SpecialChar = { link = "Special" },
-            Tag = { fg = palette.brights.white },
+            Tag = { fg = palette.ansi.white },
             Delimiter = { link = "Special" },
             Debug = { link = "Special" },
 

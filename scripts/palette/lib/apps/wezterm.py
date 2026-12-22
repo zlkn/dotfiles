@@ -10,17 +10,17 @@ WEZTERM_TOML = """\
 name = "${variant}"
 
 [colors]
-foreground = "${ansi_white}"
+foreground = "${normal}"
 background = "${background}"
 
 cursor_fg = "${normal}"
 cursor_bg = "${cursor}"
 cursor_border = "${bright_white}"
 
-selection_fg = "${ansi_white}"
+selection_fg = "${normal}"
 selection_bg = "${extra_gray1}"
 
-scrollbar_thumb = "${ansi_white}"
+scrollbar_thumb = "${normal}"
 split = "${selection}"
 
 # Before 16 colors, there were 8 colors: black, red, green, yellow, blue,
@@ -63,11 +63,11 @@ inactive_tab_edge = "${background}"
 
 [colors.tab_bar.active_tab]
 bg_color = "${background}"
-fg_color = "${ansi_white}"
+fg_color = "${normal}"
 
 [colors.tab_bar.inactive_tab]
 bg_color = "${background}"
-fg_color = "${ansi_white}"
+fg_color = "${normal}"
 """
 
 

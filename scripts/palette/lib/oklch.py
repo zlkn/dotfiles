@@ -42,7 +42,7 @@ def report(variant: str, palette: Palette) -> None:
             for label, off in (("L", abs(dl) > L_TOLERANCE), ("C", abs(dc) > C_TOLERANCE))
             if off
         ]
-        sample = paint(f" {name.removeprefix('bright_'):<8} {palette[name]} ", palette[name], bg)
+        sample = paint(f" {name.removeprefix('ansi_'):<8} {palette[name]} ", palette[name], bg)
         print(
             f"  {sample} {lightness:5.3f}  {chroma:5.3f}  {hue:5.1f}"
             f"  {dl:+6.3f}  {dc:+5.0%}  {'OFF ' + ','.join(flags) if flags else 'OK'}"

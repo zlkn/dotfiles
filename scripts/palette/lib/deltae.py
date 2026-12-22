@@ -10,7 +10,7 @@ type Vector = tuple[float, float, float]
 type Matrix = tuple[Vector, Vector, Vector]
 
 ACCENTS = ["normal"] + [
-    f"bright_{c}" for c in ("red", "green", "yellow", "blue", "magenta", "cyan")
+    f"ansi_{c}" for c in ("red", "green", "yellow", "blue", "magenta", "cyan")
 ]
 
 CVD: dict[str, Matrix] = {
@@ -134,7 +134,7 @@ def report(variant: str, palette: Palette) -> None:
 
     def label(name: str) -> str:
         mark = "*" if abs(apca.contrast(palette[name], bg)) < 60 else " "
-        return paint(f" {name.removeprefix('bright_'):<8}{mark}", palette[name], bg)
+        return paint(f" {name.removeprefix('ansi_'):<8}{mark}", palette[name], bg)
 
     rows = sorted(
         (distance(palette[a], palette[b]), a, b) for a, b in combinations(ACCENTS, 2)
