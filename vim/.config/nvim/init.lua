@@ -11,6 +11,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
     end,
 })
 
+-- THIS IS COMMENT
 vim.pack.add({ "https://github.com/nvim-mini/mini.nvim" })
 require("mini.misc").setup()
 

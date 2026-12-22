@@ -1,5 +1,5 @@
 # !!! Generated do not edit manually !!!
-background = "#ebe9e9"
+background = "#ebeae9"
 foreground = "#4b4c4e"
 selection = "#d1d1d1"
 cursor = "#15609f"
@@ -10,6 +10,6 @@ ansi = [
 ]
 
 bright = [
-  "#999186", "#a53467", "#25713f", "#895026",
+  "#a79d8e", "#a53467", "#25713f", "#895026",
   "#346296", "#754988", "#257a7a", "#434548",
 ]

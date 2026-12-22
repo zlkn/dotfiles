@@ -8,7 +8,7 @@ background = "#38383b"
 
 cursor_fg = "#d4d0cd"
 cursor_bg = "#66a4df"
-cursor_border = "#afa6a0"
+cursor_border = "#eae6e2"
 
 selection_fg = "#d4d0cd"
 selection_bg = "#47474c"
@@ -26,17 +26,17 @@ ansi = [
     "#84a4ca",
     "#b494c3",
     "#7aabaa",
-    "#d4d0cd",
+    "#afa6a0",
 ]
 brights = [
-    "#8d99a6",
+    "#7c848d",
     "#cd8aa2",
     "#83ac8e",
     "#bf9a7b",
     "#84a4ca",
     "#b494c3",
     "#7aabaa",
-    "#afa6a0",
+    "#eae6e2",
 ]
 
 copy_mode_active_highlight_bg = { Color = "#83ac8e" }

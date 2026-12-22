@@ -3,7 +3,7 @@ local palette = {
     variant = "aquaday",
     normal = "#4b4c4e",
     cursor = "#15609f",
-    background = "#ebe9e9",
+    background = "#ebeae9",
     selection = "#e0dedc",
     ansi = {
         black   = "#d7d0c6",
@@ -16,7 +16,7 @@ local palette = {
         white   = "#536776",
     },
     brights = {
-        black   = "#999186",
+        black   = "#a79d8e",
         red     = "#a53467",
         green   = "#25713f",
         yellow  = "#895026",

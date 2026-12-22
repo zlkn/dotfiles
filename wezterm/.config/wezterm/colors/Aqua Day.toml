@@ -4,7 +4,7 @@ name = "Aqua Day"
 
 [colors]
 foreground = "#4b4c4e"
-background = "#ebe9e9"
+background = "#ebeae9"
 
 cursor_fg = "#4b4c4e"
 cursor_bg = "#15609f"
@@ -29,7 +29,7 @@ ansi = [
     "#536776",
 ]
 brights = [
-    "#999186",
+    "#a79d8e",
     "#a53467",
     "#25713f",
     "#895026",
@@ -51,13 +51,13 @@ quick_select_match_fg = { Color = "#d7d0c6" }
 
 # Keep the retro tab bar seamless with the terminal background.
 [colors.tab_bar]
-background = "#ebe9e9"
-inactive_tab_edge = "#ebe9e9"
+background = "#ebeae9"
+inactive_tab_edge = "#ebeae9"
 
 [colors.tab_bar.active_tab]
-bg_color = "#ebe9e9"
+bg_color = "#ebeae9"
 fg_color = "#4b4c4e"
 
 [colors.tab_bar.inactive_tab]
-bg_color = "#ebe9e9"
+bg_color = "#ebeae9"
 fg_color = "#4b4c4e"
