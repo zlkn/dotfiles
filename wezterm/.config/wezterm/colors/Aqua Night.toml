@@ -3,51 +3,51 @@
 name = "Aqua Night"
 
 [colors]
-foreground = "#d7d0c7"
+foreground = "#d4d0cd"
 background = "#38383b"
 
-cursor_fg = "#d7d0c7"
+cursor_fg = "#d4d0cd"
 cursor_bg = "#66a4df"
-cursor_border = "#acc2d1"
+cursor_border = "#afa6a0"
 
-selection_fg = "#d7d0c7"
+selection_fg = "#d4d0cd"
 selection_bg = "#47474c"
 
-scrollbar_thumb = "#d7d0c7"
-split = "#2e2e30"
+scrollbar_thumb = "#d4d0cd"
+split = "#343436"
 
 # Before 16 colors, there were 8 colors: black, red, green, yellow, blue,
 # magenta, cyan, and white. The other 8 were added as their bright variants.
 ansi = [
-    "#2e2e30",
-    "#da81a3",
-    "#6fb282",
-    "#cf9666",
-    "#79a4d7",
-    "#ba8fce",
-    "#5cb0b0",
-    "#d7d0c7",
+    "#2e3034",
+    "#cd8aa2",
+    "#83ac8e",
+    "#bf9a7b",
+    "#84a4ca",
+    "#b494c3",
+    "#7aabaa",
+    "#d4d0cd",
 ]
 brights = [
     "#8d99a6",
-    "#da81a3",
-    "#6fb282",
-    "#cf9666",
-    "#79a4d7",
-    "#ba8fce",
-    "#5cb0b0",
-    "#acc2d1",
+    "#cd8aa2",
+    "#83ac8e",
+    "#bf9a7b",
+    "#84a4ca",
+    "#b494c3",
+    "#7aabaa",
+    "#afa6a0",
 ]
 
-copy_mode_active_highlight_bg = { Color = "#6fb282" }
+copy_mode_active_highlight_bg = { Color = "#83ac8e" }
 copy_mode_active_highlight_fg = { Color = "#26262a" }
-copy_mode_inactive_highlight_bg = { Color = "#6fb282" }
-copy_mode_inactive_highlight_fg = { Color = "#2e2e30" }
+copy_mode_inactive_highlight_bg = { Color = "#83ac8e" }
+copy_mode_inactive_highlight_fg = { Color = "#2e3034" }
 
-quick_select_label_bg = { Color = "#6fb282" }
+quick_select_label_bg = { Color = "#83ac8e" }
 quick_select_label_fg = { Color = "#26262a" }
-quick_select_match_bg = { Color = "#5cb0b0" }
-quick_select_match_fg = { Color = "#2e2e30" }
+quick_select_match_bg = { Color = "#7aabaa" }
+quick_select_match_fg = { Color = "#2e3034" }
 
 # Keep the retro tab bar seamless with the terminal background.
 [colors.tab_bar]
@@ -56,8 +56,8 @@ inactive_tab_edge = "#38383b"
 
 [colors.tab_bar.active_tab]
 bg_color = "#38383b"
-fg_color = "#d7d0c7"
+fg_color = "#d4d0cd"
 
 [colors.tab_bar.inactive_tab]
 bg_color = "#38383b"
-fg_color = "#d7d0c7"
+fg_color = "#d4d0cd"

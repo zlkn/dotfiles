@@ -60,8 +60,8 @@ M.all_highlights = {
 
             Visual = { bg = palette.extra.gray1 },
             VisualNOS = { link = "Visual" },
-            Search = { fg = palette.normal, bg = palette.ansi.black },
-            IncSearch = { fg = palette.ansi.white, bg = palette.ansi.black },
+            Search = { fg = palette.ansi.magenta, bg = palette.ansi.black },
+            IncSearch = { fg = palette.ansi.magenta, bg = palette.ansi.black },
             CurSearch = { fg = palette.ansi.yellow, bg = palette.ansi.black },
             Substitute = { fg = palette.background, bg = palette.ansi.red, bold = true },
             MatchParen = { bold = true, fg = palette.normal, bg = palette.extra.gray4 },
@@ -548,7 +548,7 @@ M.all_highlights = {
     terraform = {
         lsp = {
             ["@lsp.mod.defaultLibrary.terraform"] = { fg = palette.normal, bold = true },
-            ["@variable.builtin.terraform"] = { fg = palette.ansi.magenta },
+            ["@variable.builtin.terraform"] = { fg = palette.ansi.cyan },
         },
     },
 
