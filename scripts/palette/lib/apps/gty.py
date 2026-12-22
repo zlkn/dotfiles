@@ -8,7 +8,7 @@ GTY_TOML = """\
 # !!! Generated do not edit manually !!!
 background = "${background}"
 foreground = "${normal}"
-selection = "${extra_gray1}"
+selection = "${ansi_black}"
 cursor = "${cursor}"
 
 ansi = [

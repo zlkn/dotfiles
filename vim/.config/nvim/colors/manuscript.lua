@@ -31,7 +31,7 @@ M.all_highlights = {
             NormalNC = { fg = palette.normal },
             NormalFloat = { fg = palette.normal },
             EndOfBuffer = { fg = palette.normal },
-            NonText = { fg = palette.extra.gray2 },
+            NonText = { fg = palette.brights.black },
             SpecialKey = { link = "NonText" },
             Whitespace = { fg = palette.ansi.black },
             Conceal = { fg = palette.normal },
@@ -40,10 +40,10 @@ M.all_highlights = {
             Title = { bold = true, fg = palette.normal },
             Underlined = { underline = true },
             RedrawDebugNormal = { reverse = true },
-            ColorColumn = { bg = palette.extra.bg1 },
+            ColorColumn = { bg = palette.selection },
             SignColumn = { fg = palette.normal },
             FoldColumn = { fg = palette.normal },
-            Folded = { fg = palette.normal, bg = palette.extra.bg1 },
+            Folded = { fg = palette.normal, bg = palette.selection },
 
             Cursor = { fg = palette.normal, bg = palette.cursor },
             CursorIM = { link = "Cursor" },
@@ -58,26 +58,26 @@ M.all_highlights = {
             LineNrAbove = { link = "LineNr" },
             LineNrBelow = { link = "LineNr" },
 
-            Visual = { bg = palette.extra.gray1 },
+            Visual = { bg = palette.ansi.black },
             VisualNOS = { link = "Visual" },
             Search = { fg = palette.ansi.magenta, bg = palette.ansi.black },
             IncSearch = { fg = palette.ansi.magenta, bg = palette.ansi.black },
             CurSearch = { fg = palette.ansi.yellow, bg = palette.ansi.black },
             Substitute = { fg = palette.background, bg = palette.ansi.red, bold = true },
-            MatchParen = { bold = true, fg = palette.normal, bg = palette.extra.gray4 },
+            MatchParen = { bold = true, fg = palette.normal, bg = palette.ansi.black },
             QuickFixLine = { link = "CursorLine" },
             SnippetTabstop = { link = "Visual" },
             ComplMatchIns = {},
 
             StatusLine = { fg = palette.normal, bg = "NONE" },
-            StatusLineNC = { underline = true, fg = palette.normal, bg = palette.extra.bg1, sp = palette.extra.bg1 },
+            StatusLineNC = { underline = true, fg = palette.normal, bg = palette.selection, sp = palette.selection },
             StatusLineTerm = { link = "StatusLine" },
             StatusLineTermNC = { link = "StatusLineNC" },
             WinBar = { bold = true, fg = palette.normal },
             WinBarNC = { bold = true, fg = palette.normal },
             WinSeparator = { fg = palette.normal },
             VertSplit = { fg = palette.normal },
-            TabLine = { fg = palette.normal, bg = palette.extra.gray4 },
+            TabLine = { fg = palette.normal, bg = palette.selection },
             TabLineSel = { fg = palette.normal, bg = palette.brights.black },
             TabLineFill = {},
             FloatBorder = { fg = palette.brights.black },
@@ -93,40 +93,40 @@ M.all_highlights = {
             ErrorMsg = { fg = palette.ansi.red, bold = true },
 
             Pmenu = { fg = palette.normal, bg = palette.ansi.black },
-            PmenuSel = { fg = palette.normal, bg = palette.selection, bold = true },
+            PmenuSel = { fg = palette.brights.white, bg = palette.brights.black, bold = true },
             PmenuMatch = { fg = palette.ansi.magenta, bg = palette.ansi.black, bold = true },
-            PmenuMatchSel = { fg = palette.ansi.magenta, bg = palette.selection, bold = true },
+            PmenuMatchSel = { fg = palette.brights.white, bg = palette.brights.black, bold = true, underline = true },
             PmenuKind = { link = "Pmenu" },
             PmenuKindSel = { link = "PmenuSel" },
-            PmenuExtra = { fg = palette.brights.black, bg = palette.ansi.black },
-            PmenuExtraSel = { fg = palette.normal, bg = palette.selection },
+            PmenuExtra = { fg = palette.ansi.white, bg = palette.ansi.black },
+            PmenuExtraSel = { fg = palette.brights.white, bg = palette.brights.black },
             PmenuSbar = { link = "Pmenu" },
             PmenuThumb = { bg = palette.brights.black },
             WildMenu = { link = "Pmenu" },
 
-            Added = { fg = palette.ansi.green, bg = palette.extra.gray4 },
-            Changed = { fg = palette.ansi.yellow, bg = palette.extra.gray1 },
-            Removed = { fg = palette.ansi.red, bg = palette.extra.bg2 },
+            Added = { fg = palette.ansi.green, bg = palette.selection },
+            Changed = { fg = palette.ansi.yellow, bg = palette.selection },
+            Removed = { fg = palette.ansi.red, bg = palette.selection },
             DiffAdd = { link = "Added" },
             DiffChange = { link = "Changed" },
             DiffDelete = { link = "Removed" },
-            DiffText = { fg = palette.normal, bg = palette.extra.gray5, bold = true },
+            DiffText = { fg = palette.normal, bg = palette.ansi.black, bold = true },
 
             SpellBad = { undercurl = true, sp = palette.ansi.red },
             SpellCap = { undercurl = true, sp = palette.ansi.yellow },
             SpellLocal = { undercurl = true, sp = palette.ansi.blue },
             SpellRare = { undercurl = true, sp = palette.ansi.blue },
 
-            Comment = { italic = true, nocombine = true, fg = palette.brights.black, bg = "NONE" },
+            Comment = { italic = true, nocombine = true, fg = palette.comment, bg = "NONE" },
             SpecialComment = { link = "Special" },
             Todo = { fg = palette.background, bg = palette.ansi.cyan },
             Error = { fg = palette.ansi.red, bold = true },
 
-            Constant = { bold = true, fg = palette.normal },
+            Constant = { bold = true, fg = palette.ansi.white },
             String = { fg = palette.ansi.green },
             Character = { link = "String" },
-            Number = { fg = palette.normal, italic = true },
-            Boolean = { fg = palette.normal, italic = true, bold = true },
+            Number = { fg = palette.ansi.white },
+            Boolean = { bold = true, fg = palette.ansi.white },
             Float = { link = "Number" },
 
             Identifier = { fg = palette.normal },
@@ -136,7 +136,7 @@ M.all_highlights = {
             Conditional = { fg = palette.ansi.blue },
             Repeat = { link = "Conditional" },
             Label = { link = "Conditional" },
-            Operator = { fg = palette.normal },
+            Operator = { fg = palette.brights.white },
             Keyword = { fg = palette.brights.blue },
             Exception = { link = "Keyword" },
 
@@ -147,7 +147,7 @@ M.all_highlights = {
             PreCondit = { link = "PreProc" },
 
             Type = { fg = palette.ansi.white },
-            StorageClass = { fg = palette.ansi.cyan },
+            StorageClass = { fg = palette.ansi.blue },
             Structure = { link = "Type" },
             Typedef = { link = "Type" },
 
@@ -159,11 +159,11 @@ M.all_highlights = {
 
             LspCodeLens = { fg = palette.normal },
             LspCodeLensSeparator = { fg = palette.normal },
-            LspInlayHint = { fg = palette.normal, bg = palette.extra.gray2 },
-            LspReferenceRead = { bg = palette.extra.gray4 },
+            LspInlayHint = { fg = palette.normal, bg = palette.selection },
+            LspReferenceRead = { bg = palette.ansi.black },
             LspReferenceTarget = { link = "LspReferenceText" },
-            LspReferenceText = { bg = palette.extra.gray4 },
-            LspReferenceWrite = { bg = palette.extra.gray4 },
+            LspReferenceText = { bg = palette.ansi.black },
+            LspReferenceWrite = { bg = palette.ansi.black },
             LspSignatureActiveParameter = { fg = palette.normal, bold = true, underline = true },
 
             DiagnosticError = { fg = palette.ansi.red },
@@ -227,15 +227,16 @@ M.all_highlights = {
             ["@comment"] = { link = "Comment" },
             ["@comment.error"] = { fg = palette.background, bg = palette.brights.red },
             ["@comment.note"] = { link = "DiagnosticInfo" },
-            ["@comment.todo"] = { fg = palette.normal, bg = palette.extra.gray4 },
+            ["@comment.todo"] = { fg = palette.normal, bg = palette.ansi.black },
             ["@comment.warning"] = { fg = palette.background, bg = palette.ansi.yellow },
 
             ["@constant"] = { link = "Constant" },
-            ["@constant.builtin"] = { link = "Number" },
+            ["@constant.builtin"] = { link = "Boolean" },
 
             ["@constructor"] = { link = "Normal" },
             ["@function"] = { link = "Function" },
             ["@function.builtin"] = { link = "Function" },
+            ["@function.call"] = { link = "Function" },
 
             ["@keyword"] = { link = "Keyword" },
             ["@keyword.modifier"] = { link = "StorageClass" },
@@ -280,8 +281,8 @@ M.all_highlights = {
             ["@lsp.type.interface"]     = { link = "@type" },
             ["@lsp.type.keyword"]       = { link = "@keyword" },
             ["@lsp.type.macro"]         = { link = "@constant.macro" },
-            ["@lsp.type.method"]        = { link = "Normal" },
-            ["@function.method.call"]   = { link = "Normal" },
+            ["@lsp.type.method"]        = { link = "@function" },
+            ["@function.method.call"]   = { link = "Function" },
             ["@lsp.type.modifier"]      = { link = "@type.qualifier" },
             ["@lsp.type.namespace"]     = { link = "@module" },
             ["@lsp.type.number"]        = { link = "@number" },
@@ -315,10 +316,10 @@ M.all_highlights = {
             MiniCursorword = { underline = true },
             MiniCursorwordCurrent = { underline = true },
 
-            MiniHipatternsFixme = { fg = palette.normal, bg = palette.extra.gray5 },
-            MiniHipatternsHack = { fg = palette.normal, bg = palette.extra.gray1 },
+            MiniHipatternsFixme = { fg = palette.normal, bg = palette.ansi.black },
+            MiniHipatternsHack = { fg = palette.normal, bg = palette.ansi.black },
             MiniHipatternsTodo = { fg = palette.normal, bg = palette.ansi.black },
-            MiniHipatternsNote = { fg = palette.normal, bg = palette.extra.gray4 },
+            MiniHipatternsNote = { fg = palette.normal, bg = palette.ansi.black },
 
             MiniTrailspace = { bg = palette.ansi.red },
 
@@ -367,7 +368,7 @@ M.all_highlights = {
             MiniPickIconDirectory = { link = "Directory" },
             MiniPickNormal = { link = "NormalFloat" },
             MiniPickIconFile = { link = "MiniPickNormal" },
-            MiniPickMatchCurrent = { fg = palette.normal, bg = palette.selection, bold = true },
+            MiniPickMatchCurrent = { bg = palette.selection, bold = true },
             MiniPickMatchMarked = { fg = palette.ansi.yellow, bg = palette.ansi.black, bold = true },
             MiniPickCursor = { nocombine = true, blend = 100 },
 
@@ -381,11 +382,11 @@ M.all_highlights = {
             MiniClueSeparator = { fg = palette.normal },
             MiniClueTitle = { link = "FloatTitle" },
 
-            MiniIndentscopeSymbol = { fg = palette.extra.gray6 },
+            MiniIndentscopeSymbol = { fg = palette.ansi.black },
             MiniIndentscopePrefix = { nocombine = true },
 
             MiniJump = { fg = palette.background, bg = palette.ansi.yellow, bold = true },
-            MiniJump2dDim = { link = "Comment" },
+            MiniJump2dDim = { link = "Special" },
             MiniJump2dSpot = { fg = palette.background, bg = palette.ansi.green, bold = true },
             MiniJump2dSpotUnique = { link = "MiniJump2dSpot" },
             MiniJump2dSpotAhead = { fg = palette.background, bg = palette.ansi.cyan },
@@ -396,7 +397,7 @@ M.all_highlights = {
             MiniStatuslineModeReplace = { fg = palette.ansi.red, bg = "NONE" },
             MiniStatuslineModeCommand = { fg = palette.ansi.yellow, bg = "NONE" },
             MiniStatuslineModeOther = { fg = palette.ansi.cyan, bg = "NONE" },
-            MiniStatuslineInactive = { fg = palette.extra.gray2, bg = "NONE" },
+            MiniStatuslineInactive = { fg = palette.brights.black, bg = "NONE" },
             MiniStatuslineDevinfo = { link = "StatusLine" },
             MiniStatuslineFilename = { link = "StatusLine" },
             MiniStatuslineFileinfo = { link = "StatusLine" },
@@ -444,7 +445,7 @@ M.all_highlights = {
             ["@conceal"] = { link = "Conceal" },
             ["@none"] = {},
 
-            ["@constant.macro"] = { link = "Macro" },
+            ["@constant.macro"] = { link = "Constant" },
 
             ["@interface"] = {},
             ["@namespace"] = {},
@@ -475,7 +476,7 @@ M.all_highlights = {
 
     ansible = {
         lsp = {
-            ["@lsp.type.class.yaml.ansible"] = { link = "Function" },
+            ["@lsp.type.class.yaml.ansible"] = { link = "@function.builtin" },
             ["@lsp.type.method.yaml.ansible"] = { link = "StorageClass" },
             ["@lsp.type.keyword.yaml.ansible"] = { link = "Tag" }
         },
@@ -483,8 +484,8 @@ M.all_highlights = {
 
     bash = {
         treesitter = {
-            ["@function.builtin.bash"] = { link = "Function" },
-            ["@function.call.bash"] = { link = "Function" },
+            ["@function.builtin.bash"] = { link = "@function.builtin" },
+            ["@function.call.bash"] = { link = "@function.builtin" },
             ["@markup.list.bash"] = { link = "@punctuation.bash" },
             ["@number.bash"] = {},
             ["@operator.bash"] = { link = "Operator" },
@@ -495,14 +496,14 @@ M.all_highlights = {
     c = {
         treesitter = {
             ["@constant.builtin.c"] = { link = "Boolean" },
-            ["@function.call.c"] = { link = "Normal" },
             ["@keyword.conditional.ternary.c"] = { link = "Operator" },
         },
     },
 
     golang = {
         lsp = {
-            ["@lsp.typemod.variable.readonly.go"] = { bold = true },
+            ["@lsp.mod.readonly.go"] = { link = "Constant" },
+            ["@lsp.typemod.variable.defaultLibrary.go"] = { link = "Boolean" },
         },
         treesitter = {
             ["@module.go"] = {},
@@ -528,7 +529,7 @@ M.all_highlights = {
         },
         treesitter = {
             ["@boolean.lua"] = { link = "Boolean" },
-            ["@function.builtin.lua"] = { link = "Function" },
+            ["@function.builtin.lua"] = { link = "@function.builtin" },
             ["@module.builtin.lua"] = { link = "@module.builtin" },
             ["@operator.lua"] = { link = "Operator" },
             ["@property.lua"] = { link = "@property" },

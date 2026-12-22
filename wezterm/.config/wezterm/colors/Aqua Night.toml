@@ -8,46 +8,46 @@ background = "#38383b"
 
 cursor_fg = "#d4d0cd"
 cursor_bg = "#66a4df"
-cursor_border = "#eae6e2"
+cursor_border = "#d9d5d2"
 
 selection_fg = "#d4d0cd"
-selection_bg = "#47474c"
+selection_bg = "#2b2b2e"
 
 scrollbar_thumb = "#d4d0cd"
-split = "#343436"
+split = "#303032"
 
 # Before 16 colors, there were 8 colors: black, red, green, yellow, blue,
 # magenta, cyan, and white. The other 8 were added as their bright variants.
 ansi = [
-    "#2e3034",
+    "#2b2b2e",
     "#cd8aa2",
     "#83ac8e",
     "#bf9a7b",
     "#84a4ca",
     "#b494c3",
     "#7aabaa",
-    "#afa6a0",
+    "#9daab4",
 ]
 brights = [
-    "#7c848d",
+    "#787c82",
     "#cd8aa2",
     "#83ac8e",
     "#bf9a7b",
     "#84a4ca",
     "#b494c3",
     "#7aabaa",
-    "#eae6e2",
+    "#d9d5d2",
 ]
 
 copy_mode_active_highlight_bg = { Color = "#83ac8e" }
-copy_mode_active_highlight_fg = { Color = "#26262a" }
+copy_mode_active_highlight_fg = { Color = "#38383b" }
 copy_mode_inactive_highlight_bg = { Color = "#83ac8e" }
-copy_mode_inactive_highlight_fg = { Color = "#2e3034" }
+copy_mode_inactive_highlight_fg = { Color = "#2b2b2e" }
 
 quick_select_label_bg = { Color = "#83ac8e" }
-quick_select_label_fg = { Color = "#26262a" }
+quick_select_label_fg = { Color = "#38383b" }
 quick_select_match_bg = { Color = "#7aabaa" }
-quick_select_match_fg = { Color = "#2e3034" }
+quick_select_match_fg = { Color = "#2b2b2e" }
 
 # Keep the retro tab bar seamless with the terminal background.
 [colors.tab_bar]

@@ -18,7 +18,7 @@ cursor_bg = "${cursor}"
 cursor_border = "${bright_white}"
 
 selection_fg = "${normal}"
-selection_bg = "${extra_gray1}"
+selection_bg = "${ansi_black}"
 
 scrollbar_thumb = "${normal}"
 split = "${selection}"
@@ -47,12 +47,12 @@ brights = [
 ]
 
 copy_mode_active_highlight_bg = { Color = "${ansi_green}" }
-copy_mode_active_highlight_fg = { Color = "${extra_bg1}" }
+copy_mode_active_highlight_fg = { Color = "${background}" }
 copy_mode_inactive_highlight_bg = { Color = "${ansi_green}" }
 copy_mode_inactive_highlight_fg = { Color = "${ansi_black}" }
 
 quick_select_label_bg = { Color = "${bright_green}" }
-quick_select_label_fg = { Color = "${extra_bg1}" }
+quick_select_label_fg = { Color = "${background}" }
 quick_select_match_bg = { Color = "${ansi_cyan}" }
 quick_select_match_fg = { Color = "${ansi_black}" }
 

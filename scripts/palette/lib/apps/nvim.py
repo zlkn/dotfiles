@@ -12,6 +12,7 @@ local palette = {
     cursor = "${cursor}",
     background = "${background}",
     selection = "${selection}",
+    comment = "${comment}",
     ansi = {
         black   = "${ansi_black}",
         red     = "${ansi_red}",
@@ -31,19 +32,6 @@ local palette = {
         magenta = "${bright_magenta}",
         cyan    = "${bright_cyan}",
         white   = "${bright_white}",
-    },
-    extra = {
-        bg1        = "${extra_bg1}",
-        bg2        = "${extra_bg2}",
-        pencilGray = "${extra_pencil_gray}",
-        gray0      = "${extra_gray0}",
-        gray1      = "${extra_gray1}",
-        gray2      = "${extra_gray2}",
-        gray3      = "${extra_gray3}",
-        gray4      = "${extra_gray4}",
-        gray5      = "${extra_gray5}",
-        gray6      = "${extra_gray6}",
-        white      = "${extra_white}",
     },
 }
 return palette

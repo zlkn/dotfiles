@@ -6,14 +6,7 @@ SURFACES = {
     "background",
     "selection",
     "ansi_black",
-    "extra_bg1",
-    "extra_bg2",
-    "extra_gray0",
-    "extra_gray1",
-    "extra_gray4",
-    "extra_gray5",
 }
-NON_TEXT = {"extra_pencil_gray", "extra_gray2", "extra_gray6"}
 
 
 def rows(palette: Palette) -> list[tuple[str, str, Role]]:
@@ -29,7 +22,7 @@ def rows(palette: Palette) -> list[tuple[str, str, Role]]:
         elif name.startswith("bright_"):
             if palette.get("ansi_" + name.removeprefix("bright_")) == color:
                 continue
-        result.append((base, color, "non-text" if name in NON_TEXT else "text"))
+        result.append((base, color, "text"))
     return result
 
 
