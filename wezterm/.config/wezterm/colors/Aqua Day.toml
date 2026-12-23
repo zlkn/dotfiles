@@ -25,7 +25,7 @@ ansi = [
     "#7a5841",
     "#3f628c",
     "#714e80",
-    "#2f6c6a",
+    "#4a7062",
     "#536776",
 ]
 brights = [
@@ -35,7 +35,7 @@ brights = [
     "#7a5841",
     "#3f628c",
     "#714e80",
-    "#2f6c6a",
+    "#4a7062",
     "#434548",
 ]
 
@@ -46,7 +46,7 @@ copy_mode_inactive_highlight_fg = { Color = "#d4d0cd" }
 
 quick_select_label_bg = { Color = "#366e46" }
 quick_select_label_fg = { Color = "#ebeae9" }
-quick_select_match_bg = { Color = "#2f6c6a" }
+quick_select_match_bg = { Color = "#4a7062" }
 quick_select_match_fg = { Color = "#d4d0cd" }
 
 # Keep the retro tab bar seamless with the terminal background.

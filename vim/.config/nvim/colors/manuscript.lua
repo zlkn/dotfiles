@@ -151,7 +151,8 @@ M.all_highlights = {
             Structure = { link = "Type" },
             Typedef = { link = "Type" },
 
-            Special = { fg = palette.brights.black },
+            -- Special = { fg = palette.brights.black },
+            Special = { fg = palette.ansi.cyan },
             SpecialChar = { link = "Special" },
             Tag = { fg = palette.ansi.white },
             Delimiter = { link = "Special" },

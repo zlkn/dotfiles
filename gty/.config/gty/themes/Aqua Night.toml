@@ -6,10 +6,10 @@ cursor = "#66a4df"
 
 ansi = [
   "#2b2b2e", "#cd8aa2", "#83ac8e", "#bf9a7b",
-  "#84a4ca", "#b494c3", "#7aabaa", "#9daab4",
+  "#84a4ca", "#b494c3", "#749999", "#9daab4",
 ]
 
 bright = [
   "#787c82", "#cd8aa2", "#83ac8e", "#bf9a7b",
-  "#84a4ca", "#b494c3", "#7aabaa", "#d9d5d2",
+  "#84a4ca", "#b494c3", "#749999", "#d9d5d2",
 ]

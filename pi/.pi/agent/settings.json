@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "defaultProvider": "anthropic",
   "defaultModel": "claude-haiku-4-5",
   "images": {
@@ -8,5 +8,12 @@
   "showHardwareCursor": false,
   "terminal": {
     "showTerminalProgress": true
-  }
+  },
+  "hideThinkingBlock": false,
+  "markdown": {
+    "mermaid": "streaming"
+  },
+  "defaultProjectTrust": "ask",
+  "doubleEscapeAction": "tree",
+  "theme": "system"
 }
