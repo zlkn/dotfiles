@@ -146,13 +146,12 @@ M.all_highlights = {
             Macro = { link = "PreProc" },
             PreCondit = { link = "PreProc" },
 
-            Type = { fg = palette.ansi.white },
+            Type = { fg = palette.ansi.cyan },
             StorageClass = { fg = palette.ansi.blue },
             Structure = { link = "Type" },
             Typedef = { link = "Type" },
 
-            -- Special = { fg = palette.brights.black },
-            Special = { fg = palette.ansi.cyan },
+            Special = { fg = palette.ansi.white },
             SpecialChar = { link = "Special" },
             Tag = { fg = palette.ansi.white },
             Delimiter = { link = "Special" },
@@ -264,7 +263,6 @@ M.all_highlights = {
 
             ["@property"] = { link = "@variable.member" },
             ["@variable"] = { link = "Identifier" },
-            -- ["@variable.builtin"] = { link = "Number" },
             ["@variable.parameter.builtin"] = { link = "@variable" },
 
             ["@type"] = { link = "Type" },
@@ -550,7 +548,7 @@ M.all_highlights = {
     terraform = {
         lsp = {
             ["@lsp.mod.defaultLibrary.terraform"] = { fg = palette.normal, bold = true },
-            ["@variable.builtin.terraform"] = { fg = palette.ansi.cyan },
+            -- ["@variable.builtin.terraform"] = { fg = palette.ansi.cyan },
         },
     },
 
