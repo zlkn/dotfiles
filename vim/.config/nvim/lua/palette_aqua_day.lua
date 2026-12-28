@@ -13,7 +13,7 @@ local palette = {
         yellow  = "#7a5841",
         blue    = "#3f628c",
         magenta = "#714e80",
-        cyan    = "#437575",
+        cyan    = "#467d7a",
         white   = "#536776",
     },
     brights = {
@@ -23,7 +23,7 @@ local palette = {
         yellow  = "#7a5841",
         blue    = "#3f628c",
         magenta = "#714e80",
-        cyan    = "#437575",
+        cyan    = "#467d7a",
         white   = "#434548",
     },
 }
