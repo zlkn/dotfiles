@@ -32,7 +32,7 @@ def main() -> None:
     parser.add_argument(
         "-oklch",
         action="store_true",
-        help="check OKLCH lightness and chroma consistency of accent colors",
+        help="show OKLCH values and pairwise OKLab distances of all text colors",
     )
     args = parser.parse_args()
 
