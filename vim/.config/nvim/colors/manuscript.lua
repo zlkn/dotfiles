@@ -126,7 +126,7 @@ M.all_highlights = {
             String = { fg = palette.ansi.green },
             Character = { link = "String" },
             Number = { fg = palette.ansi.white },
-            Boolean = { bold = true, fg = palette.ansi.white },
+            Boolean = { fg = palette.ansi.white, bold = true, italic = true },
             Float = { link = "Number" },
 
             Identifier = { fg = palette.normal },
@@ -136,7 +136,7 @@ M.all_highlights = {
             Conditional = { fg = palette.ansi.blue },
             Repeat = { link = "Conditional" },
             Label = { link = "Conditional" },
-            Operator = { fg = palette.brights.white },
+            Operator = { fg = palette.ansi.white },
             Keyword = { fg = palette.brights.blue },
             Exception = { link = "Keyword" },
 
@@ -153,7 +153,7 @@ M.all_highlights = {
 
             Special = { fg = palette.ansi.white },
             SpecialChar = { link = "Special" },
-            Tag = { fg = palette.ansi.white },
+            Tag = { fg = palette.ansi.cyan },
             Delimiter = { link = "Special" },
             Debug = { link = "Special" },
 
@@ -554,8 +554,9 @@ M.all_highlights = {
 
     yaml = {
         treesitter = {
-            ["@boolean.yaml"] = { link = "Boolean" },
-            ["@property.yaml"] = { link = "@tag" },
+            -- ["@boolean.yaml"] = { link = "Boolean" },
+            -- ["@property.yaml"] = { link = "@tag" },
+            -- ["@string.yaml"] = { fg = palette.ansi.red },
         },
     },
 }
