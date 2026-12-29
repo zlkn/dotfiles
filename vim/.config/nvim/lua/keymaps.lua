@@ -34,6 +34,10 @@ map("n", "<C-Space>", "van", { remap = true, desc = "Select treesitter node" })
 map("x", "<C-Space>", "an", { remap = true, desc = "Expand treesitter node" })
 map("x", "<BS>", "in", { remap = true, desc = "Shrink treesitter node" })
 
+-- Treesitter inspect
+map("n", "<leader>Ti", "<cmd>Inspect<CR>", { desc = "Inspect under cursor" })
+map("n", "<leader>Tt", "<cmd>InspectTree<CR>", { desc = "Inspect syntax tree" })
+
 local function copy_relative_path()
     local filepath = vim.api.nvim_buf_get_name(0)
     if filepath == "" then

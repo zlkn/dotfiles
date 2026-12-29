@@ -60,6 +60,7 @@ MiniMisc.safely("later", function()
             { mode = "n", keys = "<Leader>r", desc = "+Run" },
             { mode = "x", keys = "<Leader>r", desc = "+Run" },
             { mode = "n", keys = "<Leader>t", desc = "+Toggle" },
+            { mode = "n", keys = "<Leader>T", desc = "+Treesitter" },
             { mode = "n", keys = "<Leader>v", desc = "+Vim pack" },
             { mode = "n", keys = "<Leader>w", desc = "+Write" },
         },
