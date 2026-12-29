@@ -1,0 +1,21 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "ollama": {
+      "baseUrl": "http://localhost:11434/v1",
+      "api": "openai-completions",
+      "apiKey": "ollama",
+      "models": [
+        {
+          "id": "qwen3.6:35b",
+          "name": "Qwen3.6 35B (local)",
+          "reasoning": true,
+          "thinkingLevelMap": { "off": "none", "minimal": null },
+          "input": ["text"],
+          "contextWindow": 64000,
+          "maxTokens": 16000
+        }
+      ]
+    }
+  }
+}
